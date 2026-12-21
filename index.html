@@ -481,7 +481,8 @@ function lgErr(e){const m=(e&&e.message)||'';
   if(/rate limit|too many|security purposes/i.test(m))return en()?'Too many tries. Please wait a minute and try again.':'너무 여러 번 시도했어요. 잠시 후에 다시 해 주세요.';
   if(/password/i.test(m)&&/6|short|weak/i.test(m))return en()?'Use at least 6 characters.':'비밀번호는 6자 이상이어야 해요.';
   return (en()?'Something went wrong: ':'문제가 생겼어요: ')+m}
-const lgVals=()=>({email:$('lgEmail').value.trim(),password:$('lgPw').value});
+const cleanEmail=()=>($('lgEmail').value||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+const lgVals=()=>({email:cleanEmail(),password:$('lgPw').value});
 const okEmail=em=>/^\S+@\S+\.\S+$/.test(em);
 const redirect=()=>location.origin+location.pathname;
 $('lgForm1').addEventListener('submit',async e=>{
@@ -494,7 +495,8 @@ $('lgForm1').addEventListener('submit',async e=>{
 });
 $('lgSignup').onclick=async()=>{
   if(!sb)return;const v=lgVals();
-  if(!okEmail(v.email)){lgSay(en()?'Please check the email address.':'이메일 주소를 확인해 주세요.',1);return}
+  if(!v.email){lgSay(en()?'Type your email and a password above, then tap Sign up.':'위 칸에 이메일이랑 비밀번호를 먼저 쓰고 회원가입을 눌러 주세요.',1);$('lgEmail').focus();return}
+  if(!okEmail(v.email)){lgSay(en()?'Please check the email address.':'이메일 주소를 확인해 주세요. (예: name@gmail.com)',1);return}
   if(v.password.length<6){lgSay(en()?'Use at least 6 characters for the password.':'비밀번호는 6자 이상으로 정해 주세요.',1);return}
   $('lgSignup').disabled=true;lgSay(en()?'Creating your account…':'가입하는 중…');
   const {data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{emailRedirectTo:redirect()}});
@@ -504,13 +506,13 @@ $('lgSignup').onclick=async()=>{
   if(!data.session)lgSay(en()?'Almost done! Tap the confirmation link we emailed you, then log in here.':'거의 다 됐어요! 메일로 온 확인 링크를 누른 다음, 여기서 로그인해 주세요.');
 };
 $('lgForgot').onclick=async()=>{
-  if(!sb)return;const em=$('lgEmail').value.trim();
+  if(!sb)return;const em=cleanEmail();
   if(!okEmail(em)){lgSay(en()?'Type your email above first.':'위에 이메일 주소를 먼저 입력해 주세요.',1);return}
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect()});
   lgSay(error?lgErr(error):(en()?'We emailed you a link to set a new password.':'새 비밀번호를 정하는 링크를 메일로 보냈어요.'),!!error);
 };
 $('lgMagic').onclick=async()=>{
-  if(!sb)return;const em=$('lgEmail').value.trim();
+  if(!sb)return;const em=cleanEmail();
   if(!okEmail(em)){lgSay(en()?'Type your email above first.':'위에 이메일 주소를 먼저 입력해 주세요.',1);return}
   const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect()}});
   lgSay(error?lgErr(error):(en()?'Check your email and tap the login link. (On an iPhone/iPad home-screen app, use the password login instead.)':'메일에 온 로그인 링크를 눌러 주세요. (아이폰, 아이패드 홈 화면 앱에서는 비밀번호 로그인을 써 주세요.)'),!!error);
