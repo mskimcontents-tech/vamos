@@ -251,8 +251,15 @@ h1,h2,h3,.uHead b,.prompt,.big,.btn,.tag,.stat,.endStats b,.bubble,.opt,.tile,.n
   <div id="lgSol"></div>
   <h2>¡Vamos!</h2>
   <p id="lgSub"></p>
-  <form id="lgForm1"><div id="lgStep1"><input id="lgEmail" type="email" autocomplete="email" inputmode="email" required><button class="btn" id="lgSend" type="submit">로그인 코드 받기</button></div></form>
-  <form id="lgForm2"><div id="lgStep2" class="hide"><p id="lgCodeTxt"></p><input id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8"><button class="btn" id="lgVerify" type="submit">로그인</button><button class="lgLink" id="lgBack" type="button"></button></div></form>
+  <form id="lgForm1"><div id="lgStep1">
+    <input id="lgEmail" type="email" autocomplete="email" inputmode="email" required>
+    <input id="lgPw" type="password" autocomplete="current-password" minlength="6" required>
+    <button class="btn" id="lgLogin" type="submit">로그인</button>
+    <button class="btn ghost" id="lgSignup" type="button" style="margin-top:10px">회원가입</button>
+    <button class="lgLink" id="lgForgot" type="button"></button>
+    <button class="lgLink" id="lgMagic" type="button"></button>
+  </div></form>
+  <form id="lgForm3"><div id="lgStep3" class="hide"><p id="lgNewTxt"></p><input id="lgNewPw" type="password" autocomplete="new-password" minlength="6" required><button class="btn" id="lgNewSave" type="submit"></button></div></form>
   <div id="lgMsg" aria-live="polite"></div>
   <div class="lgOr"></div>
   <button class="btn ghost" id="lgGuest" type="button"></button>
@@ -294,7 +301,7 @@ h1,h2,h3,.uHead b,.prompt,.big,.btn,.tag,.stat,.endStats b,.bubble,.opt,.tile,.n
 </aside>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 {
 /* ---------- course content: [spanish, korean, english] ---------- */
@@ -423,7 +430,7 @@ async function initAuth(){
   const ok=window.supabase&&CFG.supabaseUrl&&!/YOUR/i.test(CFG.supabaseUrl)&&CFG.supabaseAnonKey&&!/YOUR/i.test(CFG.supabaseAnonKey);
   if(!ok){mode='guest';afterReady();return}
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
-  sb.auth.onAuthStateChange((ev,s)=>{const u=s&&s.user;if(u&&(!user||u.id!==user.id))onLogin(u);else if(!u&&ev==='SIGNED_OUT'&&user)onLogout()});
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;showLogin();$('lgStep1').classList.add('hide');$('lgStep3').classList.remove('hide');}const u=s&&s.user;if(u&&(!user||u.id!==user.id))onLogin(u);else if(!u&&ev==='SIGNED_OUT'&&user)onLogout()});
   let sess=null;try{sess=(await sb.auth.getSession()).data.session}catch(e){}
   if(sess){if(!user)onLogin(sess.user)}
   else if(!user){let m='';try{m=localStorage.getItem(KEY+':mode')}catch(e){}if(m==='guest'){mode='guest';afterReady()}else showLogin()}
@@ -432,7 +439,7 @@ async function onLogin(u){
   user=u;mode='user';try{localStorage.setItem(KEY+':mode','user')}catch(e){}
   loadLocal();
   const guest=readLocal(null);
-  hideLogin();renderHome();
+  if(!recovering)hideLogin();renderHome();
   try{
     const {data,error}=await sb.from('progress').select('data').eq('user_id',u.id).maybeSingle();
     if(!error){
@@ -448,43 +455,74 @@ async function onLogin(u){
 }
 function onLogout(){user=null;mode='';loadLocal();renderHome();showLogin()}
 function afterReady(){if(!S.onboarded&&$('login').classList.contains('hide'))openOnboard(false)}
-let lgEmail='';
+const en=()=>S.lang==='en';
 function showLogin(){
-  const en=S.lang==='en';
   $('lgSol').innerHTML=sol('happy',130);
-  $('lgSub').textContent=en?'Log in with your email so your progress follows you on any device.':'이메일로 로그인하면 폰, 아이패드, 컴퓨터 어디서든 진도가 이어져요.';
-  $('lgEmail').placeholder=en?'Email address':'이메일 주소';
-  $('lgSend').textContent=en?'Send login code':'로그인 코드 받기';
-  $('lgCodeTxt').textContent=en?'We emailed you a 6-digit code. Type it in, or tap the link in the email.':'메일로 6자리 코드를 보냈어요. 코드를 입력하거나, 메일에 있는 링크를 누르세요.';
-  $('lgCode').placeholder=en?'6-digit code':'6자리 코드';
-  $('lgVerify').textContent=en?'Log in':'로그인';
-  $('lgBack').textContent=en?'Use a different email':'다른 이메일로 하기';
-  $('lgGuest').textContent=en?'Try without logging in':'로그인 없이 써 보기';
-  $('lgGuestTxt').textContent=en?'Progress is then saved on this device only.':'로그인하지 않으면 이 기기에만 진도가 저장돼요.';
-  $('lgMsg').textContent='';
-  $('lgStep1').classList.remove('hide');$('lgStep2').classList.add('hide');
+  $('lgSub').textContent=en()?'Log in so your progress follows you on any device.':'로그인하면 폰, 아이패드, 컴퓨터 어디서든 진도가 이어져요.';
+  $('lgEmail').placeholder=en()?'Email address':'이메일 주소';
+  $('lgPw').placeholder=en()?'Password (6+ characters)':'비밀번호 (6자 이상)';
+  $('lgLogin').textContent=en()?'Log in':'로그인';
+  $('lgSignup').textContent=en()?'Sign up':'처음이에요 · 회원가입';
+  $('lgForgot').textContent=en()?'Forgot password?':'비밀번호를 잊었어요';
+  $('lgMagic').textContent=en()?'Email me a login link instead':'비밀번호 없이 메일 링크로 로그인';
+  $('lgNewTxt').textContent=en()?'Choose a new password.':'새 비밀번호를 정해 주세요.';
+  $('lgNewPw').placeholder=en()?'New password (6+ characters)':'새 비밀번호 (6자 이상)';
+  $('lgNewSave').textContent=en()?'Save password':'비밀번호 저장';
+  $('lgGuest').textContent=en()?'Try without logging in':'로그인 없이 써 보기';
+  $('lgGuestTxt').textContent=en()?'Progress is then saved on this device only.':'로그인하지 않으면 이 기기에만 진도가 저장돼요.';
+  lgSay('');$('lgStep1').classList.remove('hide');$('lgStep3').classList.add('hide');
   $('login').classList.remove('hide');
 }
 function hideLogin(){$('login').classList.add('hide')}
 function lgSay(m,bad){const el=$('lgMsg');el.textContent=m;el.style.color=bad?'var(--coral)':'var(--soft)'}
+function lgErr(e){const m=(e&&e.message)||'';
+  if(/invalid login/i.test(m))return en()?'Email or password is wrong.':'이메일이나 비밀번호가 맞지 않아요.';
+  if(/not confirmed/i.test(m))return en()?'Please tap the confirmation link in your email first.':'메일함에서 가입 확인 링크를 먼저 눌러 주세요.';
+  if(/rate limit|too many|security purposes/i.test(m))return en()?'Too many tries. Please wait a minute and try again.':'너무 여러 번 시도했어요. 잠시 후에 다시 해 주세요.';
+  if(/password/i.test(m)&&/6|short|weak/i.test(m))return en()?'Use at least 6 characters.':'비밀번호는 6자 이상이어야 해요.';
+  return (en()?'Something went wrong: ':'문제가 생겼어요: ')+m}
+const lgVals=()=>({email:$('lgEmail').value.trim(),password:$('lgPw').value});
+const okEmail=em=>/^\S+@\S+\.\S+$/.test(em);
+const redirect=()=>location.origin+location.pathname;
 $('lgForm1').addEventListener('submit',async e=>{
-  e.preventDefault();if(!sb)return;
-  const em=$('lgEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){lgSay(S.lang==='en'?'Please check the email address.':'이메일 주소를 확인해 주세요.',1);return}
-  $('lgSend').disabled=true;lgSay(S.lang==='en'?'Sending…':'보내는 중…');
-  const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
-  $('lgSend').disabled=false;
-  if(error){lgSay((S.lang==='en'?'Could not send: ':'보내지 못했어요: ')+error.message,1);return}
-  lgEmail=em;lgSay('');$('lgStep1').classList.add('hide');$('lgStep2').classList.remove('hide');$('lgCode').focus();
+  e.preventDefault();if(!sb)return;const v=lgVals();
+  if(!okEmail(v.email)){lgSay(en()?'Please check the email address.':'이메일 주소를 확인해 주세요.',1);return}
+  $('lgLogin').disabled=true;lgSay(en()?'Logging in…':'로그인 중…');
+  const {error}=await sb.auth.signInWithPassword(v);
+  $('lgLogin').disabled=false;
+  if(error)lgSay(lgErr(error),1);
 });
-$('lgForm2').addEventListener('submit',async e=>{
-  e.preventDefault();if(!sb)return;
-  const code=$('lgCode').value.replace(/\D/g,'');if(code.length<6){lgSay(S.lang==='en'?'Enter the 6-digit code.':'6자리 코드를 입력해 주세요.',1);return}
-  $('lgVerify').disabled=true;lgSay(S.lang==='en'?'Checking…':'확인 중…');
-  const {error}=await sb.auth.verifyOtp({email:lgEmail,token:code,type:'email'});
-  $('lgVerify').disabled=false;
-  if(error)lgSay(S.lang==='en'?'That code didn\'t work. Check it or send a new one.':'코드가 맞지 않아요. 다시 확인하거나 새 코드를 받아 주세요.',1);
+$('lgSignup').onclick=async()=>{
+  if(!sb)return;const v=lgVals();
+  if(!okEmail(v.email)){lgSay(en()?'Please check the email address.':'이메일 주소를 확인해 주세요.',1);return}
+  if(v.password.length<6){lgSay(en()?'Use at least 6 characters for the password.':'비밀번호는 6자 이상으로 정해 주세요.',1);return}
+  $('lgSignup').disabled=true;lgSay(en()?'Creating your account…':'가입하는 중…');
+  const {data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{emailRedirectTo:redirect()}});
+  $('lgSignup').disabled=false;
+  if(error){lgSay(lgErr(error),1);return}
+  if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){lgSay(en()?'This email already has an account. Please log in.':'이미 가입된 이메일이에요. 로그인해 주세요.',1);return}
+  if(!data.session)lgSay(en()?'Almost done! Tap the confirmation link we emailed you, then log in here.':'거의 다 됐어요! 메일로 온 확인 링크를 누른 다음, 여기서 로그인해 주세요.');
+};
+$('lgForgot').onclick=async()=>{
+  if(!sb)return;const em=$('lgEmail').value.trim();
+  if(!okEmail(em)){lgSay(en()?'Type your email above first.':'위에 이메일 주소를 먼저 입력해 주세요.',1);return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect()});
+  lgSay(error?lgErr(error):(en()?'We emailed you a link to set a new password.':'새 비밀번호를 정하는 링크를 메일로 보냈어요.'),!!error);
+};
+$('lgMagic').onclick=async()=>{
+  if(!sb)return;const em=$('lgEmail').value.trim();
+  if(!okEmail(em)){lgSay(en()?'Type your email above first.':'위에 이메일 주소를 먼저 입력해 주세요.',1);return}
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect()}});
+  lgSay(error?lgErr(error):(en()?'Check your email and tap the login link. (On an iPhone/iPad home-screen app, use the password login instead.)':'메일에 온 로그인 링크를 눌러 주세요. (아이폰, 아이패드 홈 화면 앱에서는 비밀번호 로그인을 써 주세요.)'),!!error);
+};
+let recovering=false;
+$('lgForm3').addEventListener('submit',async e=>{
+  e.preventDefault();const pw=$('lgNewPw').value;
+  if(pw.length<6){lgSay(en()?'Use at least 6 characters.':'비밀번호는 6자 이상이어야 해요.',1);return}
+  const {error}=await sb.auth.updateUser({password:pw});
+  if(error){lgSay(lgErr(error),1);return}
+  recovering=false;hideLogin();renderHome();afterReady();
 });
-$('lgBack').onclick=()=>{$('lgStep2').classList.add('hide');$('lgStep1').classList.remove('hide');lgSay('')};
 $('lgGuest').onclick=()=>{mode='guest';try{localStorage.setItem(KEY+':mode','guest')}catch(e){}hideLogin();renderHome();afterReady()};
 
 /* ---------- voice ---------- */

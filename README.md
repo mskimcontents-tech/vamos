@@ -21,10 +21,10 @@
    - Database Password: 아무거나 정하고 따로 적어 두세요.
    - Region: `Northeast Asia (Seoul)`이나 가까운 곳
    - **Create new project**를 누르고 1~2분 기다려요.
-3. 왼쪽 메뉴 **SQL Editor** → **New query**를 눌러요. `supabase-setup.sql` 내용을 전부 복사해서 붙여 넣고 **Run**을 누르세요. "Success"가 나오면 돼요.
+3. 왼쪽 메뉴 **SQL Editor** → **New query**를 눌러요. `supabase-setup.sql` 내용을 전부 복사해서 붙여 넣고 **Run**을 누르세요. "Success"가 나오면 돼요. (맨 아래 `grant` 줄까지 꼭 실행해야 앱이 진도를 저장할 수 있어요.)
 4. 왼쪽 아래 **Project Settings**(톱니바퀴) → **API**(또는 **Data API**)로 가요.
    - **Project URL**을 복사해요 (예: `https://abcdefgh.supabase.co`).
-   - **anon public** 키를 복사해요 (`eyJ...`로 시작하는 긴 글자).
+   - **Publishable key**(`sb_publishable_...`)나 **anon public** 키(`eyJ...`)를 복사해요.
 5. `config.js`를 메모장으로 열어서 두 값을 붙여 넣고 저장해요.
    ```js
    window.VAMOS_CONFIG = {
@@ -34,16 +34,11 @@
    ```
    > anon 키는 공개돼도 괜찮은 키예요. 3번의 SQL이 "각자 자기 진도만 볼 수 있게" 막아 줘요. **service_role 키는 절대 넣지 마세요.**
 
-### 로그인 메일에 6자리 코드 넣기 (중요!)
+### 로그인 방식
 
-아이폰이나 아이패드에서 홈 화면 앱으로 쓸 때는, 메일의 링크를 누르면 앱이 아니라 사파리가 열려요. 그래서 **코드를 입력해서 로그인**하는 게 편해요.
-
-1. 왼쪽 메뉴 **Authentication** → **Emails**(또는 **Email Templates**)로 가요.
-2. **Magic Link** 템플릿에 아래 한 줄을 추가하고 저장해요.
-   ```html
-   <h2>로그인 코드: {{ .Token }}</h2>
-   ```
-3. **Confirm signup** 템플릿에도 똑같이 추가해요. 처음 가입하는 사람한테는 이 메일이 가요.
+- **이메일 + 비밀번호**로 가입하고 로그인해요. 처음 가입하면 확인 메일이 오는데, 메일의 링크를 한 번 누른 다음 앱에서 로그인하면 돼요.
+- 비밀번호를 잊었으면 로그인 화면의 **비밀번호를 잊었어요**를 누르세요. 메일로 온 링크를 누르면 새 비밀번호를 정할 수 있어요.
+- **메일 링크로 로그인**도 있지만, 아이폰이나 아이패드의 홈 화면 앱에서는 링크가 사파리로 열려서 잘 안 돼요. 거기서는 비밀번호 로그인을 쓰세요.
 
 ---
 

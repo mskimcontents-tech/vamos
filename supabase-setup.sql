@@ -17,3 +17,6 @@ drop policy if exists "update own progress" on public.progress;
 create policy "read own progress"   on public.progress for select using (auth.uid() = user_id);
 create policy "insert own progress" on public.progress for insert with check (auth.uid() = user_id);
 create policy "update own progress" on public.progress for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- 로그인한 사용자가 앱(Data API)에서 이 테이블을 쓸 수 있게 허용 (새 Supabase 프로젝트는 이게 꼭 필요해요)
+grant select, insert, update on public.progress to authenticated;
