@@ -557,9 +557,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797915252"></script>
+<script src="config.js?v=1797915519"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797915252"></script>
+<script src="shim.js?v=1797915519"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1626,6 +1626,8 @@ if(!ALL.ilang){ALL.ilang='ko';for(const k in ALL.p)ALL.p[k].lang='ko'}
 function fixData(o){try{if(o&&o.p&&!o.fix1){const x=o.p.hing;if(x&&JSON.stringify(x.done||{})==='{"u1":2}'&&(x.lastDay||'')<='2026-12-21'){x.done={}}o.fix1=1}}catch(e){}return o}
 fixData(ALL);
 function iLang(){return ALL.ilang||'ko'}
+function applyTheme(){const t=ALL.theme||'light';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t}
+applyTheme();
 function setUiLang(l){ALL.ilang=l;for(const k in ALL.p)ALL.p[k].lang=l;if(S)S.lang=l;S&&(S.updated=Date.now());saveAll()}
 setCourse('hing');
 const TTc={};
@@ -1727,13 +1729,21 @@ function hush(){sayId++;clearTimeout(sayTimer);try{tts&&tts.stop()}catch(e){}try
 let AC=null;
 function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function tone(f,t0,d,type,v){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t0;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.2,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.03)}catch(e){}}
-const sfx={
-  ok:()=>{tone(988,0,.14,'sine',.22);tone(1319,.09,.35,'sine',.22)},
-  bad:()=>{tone(233,0,.18,'triangle',.2);tone(185,.13,.32,'triangle',.18)},
-  pair:()=>tone(1175,0,.12,'sine',.14),
-  miss:()=>tone(196,0,.15,'triangle',.14),
-  done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,i===3?.6:.18,'sine',.2))
-};
+const SFX_DEF={
+  ok:[[988,0,.14,'sine',.22],[1319,.09,.35,'sine',.22]],
+  bad:[[233,0,.18,'triangle',.2],[185,.13,.32,'triangle',.18]],
+  pair:[[1175,0,.12,'sine',.14]],
+  miss:[[196,0,.15,'triangle',.14]],
+  done:[[523,0,.18,'sine',.2],[659,.11,.18,'sine',.2],[784,.22,.18,'sine',.2],[1047,.33,.6,'sine',.2]]};
+const SFX_URL={};
+function sfxWav(list){const sr=22050,len=Math.ceil(sr*Math.max(...list.map(t=>t[1]+t[2]+.05))),buf=new Float32Array(len);
+  for(const [f,t0,d,type,v] of list){const s0=Math.floor(t0*sr),n=Math.floor((d+.04)*sr);for(let i=0;i<n&&s0+i<len;i++){const t=i/sr,ph=2*Math.PI*f*t;let w=type==='triangle'?2/Math.PI*Math.asin(Math.sin(ph)):Math.sin(ph);const env=Math.min(1,t/.012)*Math.exp(-t*4/Math.max(d,.05));buf[s0+i]+=w*env*v*1.4}}
+  const dv=new DataView(new ArrayBuffer(44+len*2)),W=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  W(0,'RIFF');dv.setUint32(4,36+len*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,buf[i]))*32767,true);
+  return URL.createObjectURL(new Blob([dv],{type:'audio/wav'}))}
+function playSfx(k){try{SFX_URL[k]=SFX_URL[k]||sfxWav(SFX_DEF[k]);const a=new Audio(SFX_URL[k]);a.volume=.9;const p=a.play();if(p&&p.catch)p.catch(()=>{SFX_DEF[k].forEach(x=>tone(...x))})}catch(e){SFX_DEF[k].forEach(x=>tone(...x))}}
+const sfx={ok:()=>playSfx('ok'),bad:()=>playSfx('bad'),pair:()=>playSfx('pair'),miss:()=>playSfx('miss'),done:()=>playSfx('done')};
 
 /* ---------- mascot: plush chick ---------- */
 let __pid=0;
@@ -1873,7 +1883,7 @@ function applyFont(){const f=FONTS.find(x=>x.id===S.font)||FONTS[0];const s=docu
 function openSettings(){
   const L1=S.lang==='en';
   $('setH').textContent=L1?'Settings':'설정';
-  $('setB').innerHTML=`<h4>Language · 설명 언어</h4><div class="setRow">${[['ko','한국어'],['en','English']].map(([k,n])=>`<button class="pick ${S.lang===k?'on':''}" data-lang="${k}">${n}${S.lang===k?' ✓':''}</button>`).join('')}</div><h4>${esc(t().goalSet)}</h4><div class="setRow" style="flex-wrap:wrap">${GOALS.map(g=>`<button class="pick ${(S.goalMin||15)===g?'on':''}" data-setgoal="${g}" style="flex:1 1 70px;text-align:center">${g}${esc(t().minU)}</button>`).join('')}</div><h4>${L1?'Voice':'목소리'}</h4><p class="setHint">${esc(L1?'Tap ▶ to hear each one, then pick your favorite.':'▶를 눌러 들어 보고 마음에 드는 걸 고르세요.')}</p>${voiceList().map(v=>`<div class="setRow ${S.voice===v.id?'on':''}"><button class="spk play" data-try="${v.id}" aria-label="play">▶</button><button class="pick" data-voice="${v.id}">${esc(v[S.lang])}${S.voice===v.id?' ✓':''}</button></div>`).join('')}
+  $('setB').innerHTML=`<h4>${L1?'Screen':'화면'}</h4><div class="setRow">${[['light',L1?'Light':'밝게'],['dark',L1?'Dark':'어둡게'],['auto',L1?'Auto':'자동']].map(([k,n])=>`<button class="pick ${(ALL.theme||'light')===k?'on':''}" data-theme="${k}">${n}${(ALL.theme||'light')===k?' ✓':''}</button>`).join('')}</div><h4>Language · 설명 언어</h4><div class="setRow">${[['ko','한국어'],['en','English']].map(([k,n])=>`<button class="pick ${S.lang===k?'on':''}" data-lang="${k}">${n}${S.lang===k?' ✓':''}</button>`).join('')}</div><h4>${esc(t().goalSet)}</h4><div class="setRow" style="flex-wrap:wrap">${GOALS.map(g=>`<button class="pick ${(S.goalMin||15)===g?'on':''}" data-setgoal="${g}" style="flex:1 1 70px;text-align:center">${g}${esc(t().minU)}</button>`).join('')}</div><h4>${L1?'Voice':'목소리'}</h4><p class="setHint">${esc(L1?'Tap ▶ to hear each one, then pick your favorite.':'▶를 눌러 들어 보고 마음에 드는 걸 고르세요.')}</p>${voiceList().map(v=>`<div class="setRow ${S.voice===v.id?'on':''}"><button class="spk play" data-try="${v.id}" aria-label="play">▶</button><button class="pick" data-voice="${v.id}">${esc(v[S.lang])}${S.voice===v.id?' ✓':''}</button></div>`).join('')}
   <h4>${L1?'Font':'글씨체'}</h4>${FONTS.map(f=>`<button class="setFont ${S.font===f.id||(!S.font&&f.id==='jua')?'on':''}" data-font="${f.id}" style="font-family:${f.fun.replace(/"/g,"'")},sans-serif"><b>¡Hola! 안녕하세요</b><span style="font-family:${f.body.replace(/"/g,"'")},sans-serif">${esc(f[S.lang])}</span></button>`).join('')}`;
   $('setClose').textContent=L1?'Done':'완료';
   $('setM').classList.remove('hide');
@@ -1882,6 +1892,7 @@ $('setB').addEventListener('click',e=>{
   const tr=e.target.closest('[data-try]');if(tr){const keep=S.voice;S.voice=tr.dataset.try;say(COURSES[tl].hello);S.voice=keep;return}
   const pv=e.target.closest('[data-voice]');if(pv){S.voice=pv.dataset.voice;save();say('¡Muy bien!');openSettings();return}
   const sg=e.target.closest('[data-setgoal]');if(sg){S.goalMin=+sg.dataset.setgoal;save();renderHome();openSettings();return}
+  const th=e.target.closest('button[data-theme]');if(th){ALL.theme=th.dataset.theme;applyTheme();try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(x){}openSettings();return}
   const pl=e.target.closest('[data-lang]');if(pl){setUiLang(pl.dataset.lang);renderHome();openSettings();return}
   const pf=e.target.closest('[data-font]');if(pf){S.font=pf.dataset.font;save();applyFont();openSettings()}
 });
@@ -2290,7 +2301,7 @@ function drawRiver(here,passed){
   for(let y=70;y<H;y+=150){const x=32+13*Math.sin(y/90);s+=`<path d="M${x-7} ${y}q7-4 14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}
   for(let y=120;y<H;y+=260){s+=`<ellipse cx="${y%520<260?6:58}" cy="${y}" rx="10" ry="5" fill="#9ad85a" opacity=".6"/>`}
   rows.forEach((r,i)=>{const y=r.offsetTop+58,x=32+13*Math.sin(y/90),u=UNITS[i],ok=passed(u),me=i===here;
-    s+=`<ellipse cx="${x}" cy="${y+5}" rx="19" ry="8" fill="#000" opacity=".1"/><ellipse cx="${x}" cy="${y}" rx="18" ry="9" fill="${ok?'#8fdcae':me?'#ffd76a':'#e7ebf2'}"/><ellipse cx="${x-4}" cy="${y-3}" rx="8" ry="3" fill="#fff" opacity=".6"/>`;
+    s+=`<ellipse cx="${x}" cy="${y+5}" rx="19" ry="8" fill="#000" opacity=".1"/><ellipse cx="${x}" cy="${y}" rx="18" ry="9" fill="#e3e7ee"/><ellipse cx="${x-4}" cy="${y-3}" rx="8" ry="3" fill="#fff" opacity=".6"/>`;
     if(me)s+=`<g transform="translate(${x-21} ${y-50}) scale(.21)">${FCHAR(FR(),'happy').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`});
   sv.innerHTML=s}
 addEventListener('resize',()=>{try{if(!$('home').classList.contains('hide'))renderHome()}catch(e){}});
