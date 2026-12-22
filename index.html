@@ -502,9 +502,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912495"></script>
+<script src="config.js?v=1797912521"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912495"></script>
+<script src="shim.js?v=1797912521"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -855,11 +855,11 @@ const LNAMES={ko:['레슨 1','레슨 2','레슨 3','긴 문장'],en:['Lesson 1',
 const NL=4;
 
 const T={
- ko:{greet:'¡Hola!',sub:'오늘도 조금씩, 광고 없이.',goal:(x,g)=>`오늘 ${x}분 공부했어요 (목표 ${g}분)`,goalDone:(x)=>`오늘 목표 달성! 🎉 ${x}분 공부했어요`,goalLbl:'오늘의 목표',goalEdit:m=>`하루 ${m}분 · 바꾸기`,stStreak:'연속 공부',stWords:'배운 단어',stDays:'이번 달 공부한 날',dayU:'일',wordU:'개',keyFull:'목표 달성',keyPart:'조금 했어요',keyToday:'오늘',dow:['일','월','화','수','목','금','토'],month:(y,m)=>`${y}년 ${m}월`,streakChip:n=>`${n}일 연속`,minU:'분',goalSet:'하루 공부 목표',cont:'계속하기',rev:n=>`복습 (${n})`,revNone:'복습',inst:'컴퓨터에 앱 설치',
+ ko:{greet:'¡Hola!',sub:'오늘도 조금씩, 광고 없이.',goal:(x,g)=>`오늘 ${x}분 공부했어요 (목표 ${g}분)`,goalDone:(x)=>`오늘 목표 달성! 🎉 ${x}분 공부했어요`,goalLbl:'오늘의 목표',goalEdit:m=>`하루 ${m}분`,stStreak:'연속 공부',stWords:'배운 단어',stDays:'이번 달 공부한 날',dayU:'일',wordU:'개',keyFull:'목표 달성',keyPart:'조금 했어요',keyToday:'오늘',dow:['일','월','화','수','목','금','토'],month:(y,m)=>`${y}년 ${m}월`,streakChip:n=>`${n}일 연속`,minU:'분',goalSet:'하루 공부 목표',cont:'계속하기',rev:n=>`복습 (${n})`,revNone:'복습',inst:'컴퓨터에 앱 설치',
   check:'확인',next:'계속',gotIt:'알겠어요',newWord:'새 단어',newSent:'새 문장',tipT:'알아 두면 좋은 것',tips:'팁',vocab:'단어장',longH:'긴 문장',example:'예문',wordsH:'단어',sentsH:'문장',good:['좋아요!','완벽해요!','¡Muy bien! (아주 잘했어요)','¡Excelente! (훌륭해요)','잘했어요!'],bad:'정답:',pickM:'이 단어의 뜻은?',pickS:'이 문장은 무슨 뜻일까요?',pickE:'스페인어로 뭐라고 할까요?',listen:'듣고 맞는 걸 고르세요',build:'이 문장을 스페인어로 만들어 보세요',match:'짝을 맞춰 보세요',speak:'소리 내서 말해 보세요',
   tapMic:'마이크를 누르고 말하세요',kbHint:'① 파란 스피커로 발음 듣기  ② 아래 칸을 누르고, 키보드의 마이크 버튼으로 따라 말하기 (직접 써도 돼요)',kbPh:'여기에 말하거나 쓰기',listening:'듣고 있어요…',heard:'들린 말: ',noSpeak:'지금은 말할 수 없어요',done:'레슨 완료!',xp:'얻은 XP',acc:'정확도',streak:'연속 학습',days:'일',home:'홈으로',
   syncOk:'진도가 Claude 계정에 저장돼요. 폰과 컴퓨터에서 이어서 할 수 있어요.',syncLocal:'지금은 이 기기에만 저장돼요.',syncing:'진도 불러오는 중…',lv:'Lv',quitQ:'그만할까요? 이번 레슨 진도는 저장되지 않아요.',yesQuit:'그만하기',keep:'계속 하기',review:'복습',locked:'잠김'},
- en:{greet:'¡Hola!',sub:'A little every day, no ads.',goal:(x,g)=>`${x} min studied today (goal ${g} min)`,goalDone:(x)=>`Goal reached! 🎉 ${x} min today`,goalLbl:'Today\'s goal',goalEdit:m=>`${m} min a day · change`,stStreak:'Day streak',stWords:'Words learned',stDays:'Days studied this month',dayU:'',wordU:'',keyFull:'Goal reached',keyPart:'Some practice',keyToday:'Today',dow:['S','M','T','W','T','F','S'],month:(y,m)=>new Date(y,m-1,1).toLocaleString('en',{month:'long',year:'numeric'}),streakChip:n=>`${n}-day streak`,minU:'min',goalSet:'Daily study goal',cont:'Continue',rev:n=>`Review (${n})`,revNone:'Review',inst:'Install on computer',
+ en:{greet:'¡Hola!',sub:'A little every day, no ads.',goal:(x,g)=>`${x} min studied today (goal ${g} min)`,goalDone:(x)=>`Goal reached! 🎉 ${x} min today`,goalLbl:'Today\'s goal',goalEdit:m=>`${m} min a day`,stStreak:'Day streak',stWords:'Words learned',stDays:'Days studied this month',dayU:'',wordU:'',keyFull:'Goal reached',keyPart:'Some practice',keyToday:'Today',dow:['S','M','T','W','T','F','S'],month:(y,m)=>new Date(y,m-1,1).toLocaleString('en',{month:'long',year:'numeric'}),streakChip:n=>`${n}-day streak`,minU:'min',goalSet:'Daily study goal',cont:'Continue',rev:n=>`Review (${n})`,revNone:'Review',inst:'Install on computer',
   check:'Check',next:'Continue',gotIt:'Got it',newWord:'New word',newSent:'New sentence',tipT:'Good to know',tips:'Tips',vocab:'Words',longH:'Long sentences',example:'Example',wordsH:'Words',sentsH:'Sentences',good:['Nice!','Perfect!','¡Muy bien! (very good)','¡Excelente! (excellent)','Great job!'],bad:'Correct answer:',pickM:'What does this mean?',pickS:'What does this sentence mean?',pickE:'How do you say this in Spanish?',listen:'Listen and choose',build:'Build this sentence in Spanish',match:'Match the pairs',speak:'Say it out loud',
   tapMic:'Tap the mic and speak',kbHint:'① Tap the blue speaker to listen  ② Tap the box below and use your keyboard mic to repeat it (typing works too)',kbPh:'Say or type it here',listening:'Listening…',heard:'Heard: ',noSpeak:'Can\'t speak now',done:'Lesson complete!',xp:'XP earned',acc:'Accuracy',streak:'Streak',days:'days',home:'Home',
   syncOk:'Progress saves to your Claude account, so you can continue on phone or computer.',syncLocal:'Saving on this device only for now.',syncing:'Loading progress…',lv:'Lv',quitQ:'Quit? This lesson\'s progress won\'t be saved.',yesQuit:'Quit',keep:'Keep going',review:'Review',locked:'Locked'}
@@ -1211,7 +1211,7 @@ function renderHome(){
   $('setBtn').textContent=S.lang==='en'?'Settings':'설정';
   const tm=todayMin(),gm=S.goalMin||15;
   $('goalLbl').textContent=t().goalLbl;
-  $('goalEdit').textContent=t().goalEdit(gm);
+  $('goalEdit').textContent=t().goalEdit(gm);$('goalEdit').setAttribute('aria-label',S.lang==='en'?'Change daily goal':'하루 목표 바꾸기');
   $('goalBar').style.width=Math.min(100,tm/gm*100)+'%';
   $('goalTxt').textContent=tm>=gm?t().goalDone(tm):t().goal(tm,gm);
   renderStats();renderCal();
