@@ -246,6 +246,13 @@ small.rd{display:block;font-size:12px}
 #units .uHead>.uEmo{width:66px;height:66px;padding:2px;overflow:visible}#units .uEmo svg{width:100%;height:100%;overflow:visible}
 .tok{border-bottom:0!important;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--blue) 70%,transparent);text-decoration-thickness:2.5px;text-underline-offset:6px}
 #lb .big{padding-bottom:8px}
+
+#units .node.test button{background:linear-gradient(160deg,#ffcf5a,#f59f00)!important;box-shadow:0 5px 0 #c47c00!important;font-size:15px;letter-spacing:.04em}
+#units .node.test.lock button{background:var(--card)!important;box-shadow:0 5px 0 var(--line)!important;color:var(--soft)}
+#units .node.test.done button{background:linear-gradient(160deg,#ffcf5a,#f59f00)!important;font-size:20px}
+#units .node.test .ring{background:conic-gradient(#f59f00 var(--p),var(--line) 0)}
+.testScore{font:800 64px/1 var(--fun,"Baloo 2"),Jua,sans-serif;color:var(--blue);margin:6px 0}.testScore small{font-size:22px;margin-left:4px}
+.testMsg{color:var(--soft);font-size:17px}
 </style>
 </head>
 <body data-p="hing">
@@ -511,9 +518,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797914653"></script>
+<script src="config.js?v=1797914777"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797914653"></script>
+<script src="shim.js?v=1797914777"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1929,7 +1936,8 @@ function renderHome(){
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
         const rg=ip||dn;return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${rg?'prog':''}">${rg?`<span class="ring" style="--p:${dn?100:pc}%">`:''}<button data-u="${ui}" data-l="${li}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'100%':ip?pc+'%':li+1}</button>${rg?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
-      }).join('')}</div></section>`
+      }).join('')}${(()=>{const ok=d>=NL,sc=(S.tests||{})[u.id],ipT=S.inprog&&S.inprog.ui===ui&&S.inprog.li===-2;
+        return `<div class="node test ${ok?'':'lock'} ${sc!=null?'done':''}">${sc!=null?`<span class="ring" style="--p:${sc}%">`:''}<button data-u="${ui}" data-l="-2" ${ok?'':'disabled aria-disabled="true"'} aria-label="unit test">${sc!=null?sc+'':ipT?'…':'TEST'}</button>${sc!=null?'</span>':''}${esc(S.lang==='en'?(sc!=null?'Best score':'Unit test'):(sc!=null?'최고 점수':'단원 테스트'))}</div>`})()}</div></section>`
   }).join('');
 }
 $('units').addEventListener('click',e=>{const us=e.target.closest('.uSay');if(us){say(us.dataset.say);return}const tb=e.target.closest('[data-tip]');if(tb){openTip(tb.dataset.tip);return}const vb=e.target.closest('[data-vocab]');if(vb){openVocab(vb.dataset.vocab);return}const b=e.target.closest('button[data-u]');if(b&&!b.disabled)startLesson(+b.dataset.u,+b.dataset.l)});
@@ -1974,7 +1982,11 @@ function tipFmt(x){let main=x,ex='';const m=x.match(/^(.*?)[:：]\s+(.+)$/);if(m
   return `<div class="tMain">${hl(main)}</div>${ex?`<div class="tEx">${hl(ex)}</div>`:''}`}
 function tipHTML(id){return `<ol class="tipList">${(TIPS[id]?.[S.lang]||[]).map((x,i)=>`<li><span class="tNum">${i+1}</span><div>${tipFmt(x)}</div></li>`).join('')}</ol>`}
 function sentEx(s,pool){return {k:'sm',w:s,o:optsFor(s,pool,1)}}
-function makeLesson(ui,li){
+function makeTest(ui){
+  const u=UNITS[ui],pool=u.w.length>=6?u.w:ALLW,spool=u.s.length>=4?u.s:ALLS,kinds=['pm','pe','li'];
+  const ex=[...pick(u.w,6).map((w,i)=>wordEx(w,pool,kinds[i%3])),...pick(u.s,2).map(s=>sentEx(s,spool)),...pick(u.s,2).map(s=>({k:'bu',s,...tilesFor(s)})),...pick([...u.s,...u.ls],2).map(s=>sentEx(s,[...spool,...u.ls]))];
+  const q=shuf(ex);return {ui,li:-2,test:1,q,total:q.length,pos:0,right:0,firstTry:0,tries:0,xp:0}}
+function makeLesson(ui,li){if(li===-2)return makeTest(ui);
   const u=UNITS[ui],half=Math.ceil(u.w.length/2);
   const pool=u.w.length>=6?u.w:ALLW;
   const spool=u.s.length>=4?u.s:ALLS;
@@ -2199,13 +2211,15 @@ function finish(){
   const td=day();
   S.inprog=null;
   if(S.lastDay!==td){S.streak=S.lastDay===day(-1)?S.streak+1:1;S.lastDay=td}
-  if(L.ui>=0){const id=UNITS[L.ui].id;S.done[id]=Math.max(S.done[id]||0,L.li+1)}
+  let tsc=null;if(L.test){const id=UNITS[L.ui].id;tsc=Math.round(L.firstTry/Math.max(1,L.total)*100);S.tests=S.tests||{};S.tests[id]=Math.max(S.tests[id]||0,tsc)}
+  else if(L.ui>=0){const id=UNITS[L.ui].id;S.done[id]=Math.max(S.done[id]||0,L.li+1)}
   ensureStones();S.stones.push({d:td,m:Math.min(60,Math.max(1,Math.round((Date.now()-(L.t0||Date.now()))/60000))),k:L.ui>=0?'les':'rev',u:L.ui>=0?UNITS[L.ui].id:'',l:L.li+1,ts:Date.now()});
   save();
   sfx.done();
   const acc=Math.round(L.firstTry/Math.max(1,L.tries)*100);
   $('pbar').style.width='100%';
-  $('lb').innerHTML=`<div class="end"><div class="confetti">${sol('party',150)}</div><h2>${esc(t().done)}</h2><div class="endStats"><div><b>${acc}%</b>${esc(t().acc)}</div><div><b>${todayMin()}${esc(t().minU)}</b>${esc(S.lang==='en'?'Studied today':'오늘 공부')}</div><div><b>${curStreak()}${esc(t().dayU)}</b>${esc(t().stStreak)}</div></div></div>`;
+  if(tsc!=null){const en=S.lang==='en',pass=tsc>=80;$('lb').innerHTML=`<div class="end"><div class="confetti">${sol(pass?'party':'happy',150)}</div><h2>${esc(en?(pass?'Unit test passed!':'Nice try!'):(pass?'단원 테스트 통과!':'잘했어요!'))}</h2><div class="testScore">${tsc}<small>${en?'points':'점'}</small></div><p class="testMsg">${esc(en?(pass?'You really know this unit.':'Review the words and try again for 80+.'):(pass?'이 단원은 완벽해요.':'단어장을 한 번 보고 다시 도전해 봐요. 80점 넘으면 통과예요.'))}</p></div>`}
+  else $('lb').innerHTML=`<div class="end"><div class="confetti">${sol('party',150)}</div><h2>${esc(t().done)}</h2><div class="endStats"><div><b>${acc}%</b>${esc(t().acc)}</div><div><b>${todayMin()}${esc(t().minU)}</b>${esc(S.lang==='en'?'Studied today':'오늘 공부')}</div><div><b>${curStreak()}${esc(t().dayU)}</b>${esc(t().stStreak)}</div></div></div>`;
   const foot=$('foot');foot.className='foot';$('fb').classList.add('hide');
   const cb=$('checkBtn');cb.disabled=false;cb.className='btn';cb.textContent=t().home;
   phase='end';cb.onclick=null;
