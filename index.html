@@ -238,6 +238,10 @@ small.rd{display:block;font-size:12px}
 #units .node.prog:not(.done) button{background:var(--bg)!important;color:var(--blue);box-shadow:none!important;border:3px solid var(--line)}
 .lEditBtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--soft);font:600 14px inherit;text-decoration:underline;cursor:pointer;min-height:40px}
 #units .uHead>.uEmo{background:var(--card);width:48px;height:48px;font-size:26px;border-radius:14px}
+
+.race{--step:34px}
+.race .lad .rungs{bottom:0!important;background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 7px),#e9b47a calc(var(--step) - 7px) var(--step))!important}
+#intro .race.climb .racer{bottom:calc(var(--n,0) * var(--step))}
 </style>
 </head>
 <body data-p="hing">
@@ -503,9 +507,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912771"></script>
+<script src="config.js?v=1797912806"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912771"></script>
+<script src="shim.js?v=1797912806"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1652,12 +1656,14 @@ function showIntro(){
   const lead=mx>0&&ns.filter(n=>n===mx).length===1?ns.indexOf(mx):-1;
   $('profiles').style.setProperty('--n',ALL.friends.length);
   $('profiles').innerHTML=ALL.friends.map((f,i)=>{const n=ns[i],pct=Math.round(n/top*72);
-    return `<div class="lane" style="--d:${(i*.12).toFixed(2)}s"><div class="lad"><i class="rungs"></i><button class="racer" data-prof="${esc(f.id)}" style="--pct:${pct}%" aria-label="${esc(f.name)}">${i===lead?`<span class="crown">👑</span>`:''}${FCHAR(f,i===lead?'happy':'normal')}</button></div><span class="tag">${esc(f.name)}</span><small>${f.langs.map(l=>COURSES[l]?COURSES[l].flag:'').join('')} · ${esc(T.rung(n))}${i===lead?' · '+esc(T.lead):''}</small></div>`}).join('')
+    return `<div class="lane" style="--d:${(i*.12).toFixed(2)}s"><div class="lad"><i class="rungs"></i><button class="racer" data-prof="${esc(f.id)}" style="--n:${n}" aria-label="${esc(f.name)}">${i===lead?`<span class="crown">👑</span>`:''}${FCHAR(f,i===lead?'happy':'normal')}</button></div><span class="tag">${esc(f.name)}</span><small>${f.langs.map(l=>COURSES[l]?COURSES[l].flag:'').join('')} · ${esc(T.rung(n))}${i===lead?' · '+esc(T.lead):''}</small></div>`}).join('')
    +`<div class="lane addLane"><div class="lad ghost"><button class="addF" data-ac="add" aria-label="${esc(T.add)}">＋</button></div><span class="tag">${esc(T.add)}</span><small>&nbsp;</small></div>`;
   $('whoSub').textContent=climbView?(il==='en'?'Go up one step for every lesson':'레슨 하나 끝낼 때마다 한 칸씩 올라가요'):(il==='en'?'Tap a character to start':'캐릭터를 눌러서 시작해요');
   $('vAll').textContent=il==='en'?'Friends':'친구들';$('vRace').textContent=il==='en'?'Ladder ranking':'사다리 순위';
   $('vAll').setAttribute('aria-selected',!climbView);$('vRace').setAttribute('aria-selected',climbView);
   $('profiles').classList.toggle('climb',climbView);
+  requestAnimationFrame(()=>{const lad=document.querySelector('#profiles .lane:not(.addLane) .lad'),ch=document.querySelector('#profiles .racer');if(!lad||!ch)return;
+    const room=lad.clientHeight-ch.offsetHeight*.85;const st=Math.max(10,Math.min(34,room/Math.max(1,mx)));$('profiles').style.setProperty('--step',st+'px')});
   const el=$('intro');el.style.display='';el.classList.remove('leave');
   $('top').classList.add('hide');$('home').classList.add('hide');
 }
