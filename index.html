@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797914000"></script>
+<script src="config.js?v=1797914129"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797914000"></script>
+<script src="shim.js?v=1797914129"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1915,7 +1915,7 @@ function renderHome(){
   $('revBtn').innerHTML=`<b>${esc(S.lang==='en'?'Review':'복습')}</b><small>${esc(mc?(S.lang==='en'?`${mc} to fix`:`틀린 것 ${mc}개`):(S.lang==='en'?'words I learned':'배운 단어 다시'))}</small>`;
   $('revBtn').disabled=!canReview();
   $('instBtn').textContent=t().inst;
-  ensureStones();$('ladBtn').innerHTML=`<b>${esc(S.lang==='en'?'Ladder':'사다리')}</b><small>${esc(S.lang==='en'?`${S.stones.length} ${S.stones.length===1?'step':'steps'} up`:`${S.stones.length}칸 올라감`)}</small>`;
+  {const gn=goalDaysOf(FR()).length;$('ladBtn').innerHTML=`<b>${esc(S.lang==='en'?'Ladder':'사다리')}</b><small>${esc(S.lang==='en'?`${gn} ${gn===1?'step':'steps'} up`:`${gn}칸 올라감`)}</small>`}
   $('quit').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.5 11.1a1 1 0 0 0 1.3 1.5l.7-.6V20a1.5 1.5 0 0 0 1.5 1.5h3.8v-5.8h4.4v5.8H18A1.5 1.5 0 0 0 19.5 20v-8l.7.6a1 1 0 0 0 1.3-1.5z"/></svg><span>'+(S.lang==='en'?'Home':'홈')+'</span>';
   $('prevBtn').textContent='‹ '+(S.lang==='en'?'Back':'이전');
   $('askTop').textContent=ct().ask;$('askLesson').textContent=ct().askS;
@@ -2213,14 +2213,17 @@ function finish(){
 }
 
 /* ---------- ladder ---------- */
+function goalDaysOf(f){const g=(ALL.p[f.id]&&ALL.p[f.id].goalMin)||S.goalMin||15,by={};
+  for(const l of f.langs){const s=ALL.p[slotOf(f,l)];if(!s)continue;for(const d in s.sec||{})by[d]=(by[d]||0)+s.sec[d]}
+  return Object.keys(by).filter(d=>by[d]>=g*60).sort().map(d=>({d,m:Math.round(by[d]/60)}))}
 function ensureStones(){if(Array.isArray(S.stones))return;S.stones=Object.keys(S.sec||{}).filter(d=>S.sec[d]>=60).sort().map((d,i)=>({d,m:Math.round(S.sec[d]/60),k:'old',ts:new Date(d+'T12:00').getTime()+i}))}
 const LZ=[0,9,21,36,51];
 function ladTxt(){const en=S.lang==='en';return{title:en?'My ladder':'내 사다리',close:en?'Close':'닫기',btn:n=>en?`🪜 My ladder · ${n}`:`🪜 내 사다리 · ${n}칸`,
  zones:en?['Start','Sky','Clouds','High up','Space']:['출발','하늘','구름 위','더 높이','우주'],from:n=>en?`from ${n}`:`${n}칸부터`,
- rungs:en?'Steps up':'올라간 칸',min:en?'Total time':'총 공부',words:en?'Words learned':'외운 단어',streak:en?'Streak':'연속',now:en?'You are here!':'지금 여기!',none:en?'Finish a lesson to climb!':'레슨을 끝내면 한 칸 올라가요!',
+ rungs:en?'Steps up':'올라간 칸',min:en?'Total time':'총 공부',words:en?'Words learned':'외운 단어',streak:en?'Streak':'연속',now:en?'You are here!':'지금 여기!',none:en?'Reach your daily goal to climb!':'하루 목표를 채우면 한 칸 올라가요!',
  rev:en?'Review':'복습',old:en?'Studied':'공부한 날',les:(u,l)=>en?`${u} · Lesson ${l}`:`${u} · 레슨 ${l}`,minU:en?'min':'분',fmt:d=>{const [,m,dd]=d.split('-');return en?`${+m}/${+dd}`:`${+m}월 ${+dd}일`}}}
 function renderLadder(){
- ensureStones();const T=ladTxt(),st=S.stones,n=st.length;
+ const T=ladTxt(),st=goalDaysOf(FR()),n=st.length;
  const tot=Math.round(Object.values(S.sec||{}).reduce((a,b)=>a+b,0)/60);
  const words=new Set(learnedPool().filter(x=>ALLW.includes(x)).map(x=>x[0])).size;
  $('ladTitle').textContent=T.title;$('ladClose').textContent=T.close;
@@ -2237,7 +2240,7 @@ function renderLadder(){
  o+=zs.map((z,i)=>`<span class="zl" style="bottom:${y(z)+(i?18:40)}px">${esc(T.zones[i])}<small>${i?esc(T.from(z)):''}</small></span>`).join('');
  o+=`<i class="rail" style="left:calc(50% - 65px)"></i><i class="rail" style="left:calc(50% + 53px)"></i>`;
  for(let i=1;i<=rungs;i++){const s=st[i-1];o+=`<div class="rung ${s?'':'fut'}" style="bottom:${y(i)}px"></div>`;
-  if(s){const u=s.k==='les'&&UNITS.find(x=>x.id===s.u);const what=s.k==='rev'?T.rev:u?T.les(S.lang==='en'?u.en:u.ko,s.l):T.old;
+  if(s){const what=S.lang==='en'?'Goal reached':'목표 달성';
    o+=`<span class="rl" style="bottom:${y(i)}px">${esc(T.fmt(s.d))}${s.m?` · ${s.m}${T.minU}`:''}<small>${esc(what)}</small></span>`}}
  o+=`<div class="climber" id="climber" style="bottom:${n?y(n)+6:46}px">${FCHAR(FR(),'happy')}<span class="here">${esc(n?T.now:T.none)}</span></div>`;
  $('ladSky').innerHTML=`<div class="sky" style="height:${H}px">${o}</div>`;
@@ -2327,7 +2330,7 @@ let started=false;
 $('defs').innerHTML=CHAR_DEFS;
 
 const slotStones=s=>!s?0:Array.isArray(s.stones)?s.stones.length:Object.keys(s.sec||{}).filter(d=>s.sec[d]>=60).length;
-const rungsOf=f=>f.langs.reduce((a,l)=>a+slotStones(ALL.p[slotOf(f,l)]),0);
+const rungsOf=f=>goalDaysOf(f).length;
 const IT=()=>iLang()==='en'?{who:"Who's studying?",add:'Add',rung:n=>`${n} ${n===1?'step':'steps'}`,lead:'Winning!',acct:'Account',out:'Log out',login:'Log in',notIn:'Not logged in (this device only)',claude:'',menu:'Menu',addF:'Add a friend',name:'Name',look:'Look',lang:'Language to learn',make:'Add',cancel:'Cancel',del:'Remove a friend',delQ:n=>`Remove ${n}? Their records will be hidden.`,needName:'Please type a name.'}
  :{who:'누가 공부할까요?',add:'추가',rung:n=>`${n}칸`,lead:'1등!',acct:'계정',out:'로그아웃',login:'로그인하기',notIn:'로그인 안 함 (이 기기에만 저장)',claude:'',menu:'메뉴',addF:'새 친구 만들기',name:'이름',look:'모습',lang:'배울 언어',make:'만들기',cancel:'취소',del:'친구 지우기',delQ:n=>{const c=n.charCodeAt(n.length-1);const j=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'을':'를';return `${n}${j} 지울까요?`},needName:'이름을 써 주세요.'};
 const auth=()=>window.yohoAuth||null;
@@ -2347,7 +2350,7 @@ function showIntro(){
   $('profiles').innerHTML=ALL.friends.map((f,i)=>{const n=ns[i],pct=Math.round(n/top*72);
     return `<div class="lane" style="--d:${(i*.12).toFixed(2)}s"><div class="lad"><i class="rungs"></i><button class="racer" data-prof="${esc(f.id)}" style="--n:${n}" aria-label="${esc(f.name)}">${i===lead?`<span class="crown">👑</span>`:''}${FCHAR(f,i===lead?'happy':'normal')}</button></div><span class="tag">${esc(f.name)}</span><small>${f.langs.map(l=>COURSES[l]?COURSES[l].flag:'').join('')} · ${esc(T.rung(n))}${i===lead?' · '+esc(T.lead):''}</small></div>`}).join('')
    +`<div class="lane addLane"><div class="lad ghost"><button class="addF" data-ac="add" aria-label="${esc(T.add)}">＋</button></div><span class="tag">${esc(T.add)}</span><small>&nbsp;</small></div>`;
-  $('whoSub').textContent=climbView?(il==='en'?'Go up one step for every lesson':'레슨 하나 끝낼 때마다 한 칸씩 올라가요'):(il==='en'?'Tap a character to start':'캐릭터를 눌러서 시작해요');
+  $('whoSub').textContent=climbView?(il==='en'?'Go up one step each day you reach your goal':'하루 목표를 채운 날마다 한 칸씩 올라가요'):(il==='en'?'Tap a character to start':'캐릭터를 눌러서 시작해요');
   $('vAll').textContent=il==='en'?'Friends':'친구들';$('vRace').textContent=il==='en'?'Ladder ranking':'사다리 순위';
   $('vAll').setAttribute('aria-selected',!climbView);$('vRace').setAttribute('aria-selected',climbView);
   $('profiles').classList.toggle('climb',climbView);
