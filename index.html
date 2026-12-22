@@ -60,6 +60,35 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
 .ilang button[aria-pressed=true]{background:#2a5fa6;color:#fff}
 .logo{position:absolute;left:0;right:0;bottom:6vh;z-index:2;text-align:center;font-family:Jua,Fredoka;font-size:clamp(30px,7vw,54px);color:#fff;text-shadow:0 3px 0 rgba(40,110,20,.35),0 0 18px rgba(255,255,255,.35);letter-spacing:.02em;animation:fade 1s .6s both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ladder */
+.sky{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 8px 24px rgba(20,30,80,.18)}
+.band{position:absolute;left:0;right:0}
+.zl{position:absolute;right:12px;z-index:3;background:rgba(255,255,255,.9);color:#1f2340;border-radius:99px;padding:4px 14px;font-family:Fredoka,Jua;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.zl small{font-family:"Noto Sans KR";font-size:12px;color:#6a6f8f;margin-left:6px}
+.rail{position:absolute;bottom:60px;top:20px;width:12px;border-radius:6px;background:linear-gradient(90deg,#c98a4e,#e9b47a,#b5743c);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rung{position:absolute;left:50%;width:118px;margin-left:-59px;height:12px;border-radius:6px;background:linear-gradient(#f0c48e,#c98a4e);box-shadow:0 3px 0 #9c6232}
+.rung.fut{background:rgba(255,255,255,.35);box-shadow:none;border:2px dashed rgba(255,255,255,.75)}
+.rl{position:absolute;right:calc(50% + 72px);transform:translateY(40%);background:rgba(255,255,255,.88);color:#1f2340;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap;text-align:end}
+.rl small{display:block;font-weight:500;color:#6a6f8f;font-size:11px}
+.rgift{position:absolute;left:calc(50% + 70px);width:56px;transform:translateY(30%)}
+.rgift small{display:block;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.climber{position:absolute;left:50%;width:92px;margin-left:-46px;z-index:4}
+.climber .here{max-width:60vw;white-space:normal;position:absolute;left:50%;transform:translateX(-50%);top:-26px;text-align:center;width:max-content;background:var(--acc);color:var(--on);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.star{position:absolute;border-radius:50%;background:#fff}
+.cloudp{position:absolute;background:#fff;border-radius:99px;opacity:.9;filter:blur(1px)}
+#ladder{position:fixed;inset:0;z-index:12;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#ladder .lwrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+#ladder .lhead{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0 10px}
+#ladder .lhead h2{margin:0;font-size:26px;flex:1}
+#ladder .lstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#ladder .lstats div{border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+#ladder .lstats b{display:block;font-size:22px;font-family:var(--fun,"Baloo 2"),Jua,sans-serif}
+#ladder .lstats span{font-size:12px;color:var(--soft)}
+.climber svg{width:92px;height:auto;display:block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.climber .here{background:#fff;color:#1f2340;border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.climber svg{animation:none}}
+
 </style>
 </head>
 <body data-p="hing">
@@ -169,6 +198,7 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
   <div class="tools">
     <button class="btn" id="contBtn">계속하기</button>
     <button class="btn ghost" id="revBtn">복습</button>
+    <button class="btn ghost" id="ladBtn">🪜 내 사다리</button>
     <button class="btn ghost hide" id="instBtn">컴퓨터에 앱 설치</button>
   </div>
   <section class="me">
@@ -288,6 +318,7 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
 <div id="ob" class="hide"><div id="obBody"></div></div>
 <div id="setM" class="hide"><div class="box" role="dialog" aria-modal="true"><h3 id="setH"></h3><div id="setB"></div><button class="btn" id="setClose">완료</button></div></div>
 <div id="tipM" class="hide"><div class="box" role="dialog" aria-modal="true"><h3 id="tipH"></h3><div id="tipB"></div><button class="btn" id="tipClose">OK</button></div></div>
+<section id="ladder" class="hide" aria-label="ladder"><div class="lwrap"><div class="lhead"><h2 id="ladTitle">내 사다리</h2><button class="btn ghost" id="ladClose" style="flex:none;padding:0 18px">닫기</button></div><div class="lstats" id="ladStats"></div><div id="ladSky"></div></div></section>
 <section id="lesson" class="hide" aria-live="polite">
   <div class="lTop"><div class="navCol"><button class="homeBtn" id="quit"></button><button class="homeBtn small" id="prevBtn" aria-label="previous">‹ 이전</button></div><div class="bar"><i id="pbar"></i></div><button class="askBtn dark" id="askLesson">질문</button></div>
   <div class="lBody" id="lb"></div>
@@ -769,6 +800,7 @@ function renderHome(){
   $('revBtn').textContent=mc?t().rev(mc):t().revNone;
   $('revBtn').disabled=!canReview();
   $('instBtn').textContent=t().inst;
+  ensureStones();$('ladBtn').textContent=ladTxt().btn(S.stones.length);
   $('quit').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.5 11.1a1 1 0 0 0 1.3 1.5l.7-.6V20a1.5 1.5 0 0 0 1.5 1.5h3.8v-5.8h4.4v5.8H18A1.5 1.5 0 0 0 19.5 20v-8l.7.6a1 1 0 0 0 1.3-1.5z"/></svg><span>'+(S.lang==='en'?'Home':'홈')+'</span>';
   $('prevBtn').textContent='‹ '+(S.lang==='en'?'Back':'이전');
   $('askTop').textContent=ct().ask;$('askLesson').textContent=ct().askS;
@@ -886,7 +918,7 @@ function startReview(){
 /* ---------- lesson runtime ---------- */
 let L=null,sel=null,phase='answer',built=[],matchState=null,heardTxt='';
 function startLesson(ui,li){const ip=S.inprog;L=ip&&ip.ui===ui&&ip.li===li?ip:makeLesson(ui,li);openLesson()}
-function openLesson(){$('home').classList.add('hide');$('top').classList.add('hide');$('lesson').classList.remove('hide');showEx()}
+function openLesson(){if(L&&!L.t0)L.t0=Date.now();$('home').classList.add('hide');$('top').classList.add('hide');$('lesson').classList.remove('hide');showEx()}
 function closeLesson(){hush();L=null;$('lesson').classList.add('hide');$('home').classList.remove('hide');$('top').classList.remove('hide');renderHome();window.scrollTo(0,0)}
 $('prevBtn').onclick=()=>{if(!L||L.pos===0||phase==='end')return;stopMic();L.pos--;showEx()};
 function addXP(n){if(n<=0)return;S.xp+=n;const td=day();if(S.dayXP.d!==td)S.dayXP={d:td,x:0};S.dayXP.x+=n}
@@ -1041,6 +1073,7 @@ function finish(){
   S.inprog=null;
   if(S.lastDay!==td){S.streak=S.lastDay===day(-1)?S.streak+1:1;S.lastDay=td}
   if(L.ui>=0){const id=UNITS[L.ui].id;S.done[id]=Math.max(S.done[id]||0,L.li+1)}
+  ensureStones();S.stones.push({d:td,m:Math.min(60,Math.max(1,Math.round((Date.now()-(L.t0||Date.now()))/60000))),k:L.ui>=0?'les':'rev',u:L.ui>=0?UNITS[L.ui].id:'',l:L.li+1,ts:Date.now()});
   save();
   sfx.done();
   const acc=Math.round(L.firstTry/Math.max(1,L.tries)*100);
@@ -1051,6 +1084,41 @@ function finish(){
   phase='end';cb.onclick=null;
   cb.addEventListener('click',function h(){cb.removeEventListener('click',h);closeLesson();rebindCheck()},{once:true});
 }
+
+/* ---------- ladder ---------- */
+function ensureStones(){if(Array.isArray(S.stones))return;S.stones=Object.keys(S.sec||{}).filter(d=>S.sec[d]>=60).sort().map((d,i)=>({d,m:Math.round(S.sec[d]/60),k:'old',ts:new Date(d+'T12:00').getTime()+i}))}
+const LZ=[0,9,21,36,51];
+function ladTxt(){const en=S.lang==='en';return{title:en?'My ladder':'내 사다리',close:en?'Close':'닫기',btn:n=>en?`🪜 My ladder · ${n}`:`🪜 내 사다리 · ${n}칸`,
+ zones:en?['Meadow','Sky','Above the clouds','High sky','Space']:['풀밭','하늘','구름 위','높은 하늘','우주'],from:n=>en?`from ${n}`:`${n}칸부터`,
+ rungs:en?'Rungs':'올라간 칸',min:en?'Total time':'총 공부',words:en?'Words':'외운 단어',streak:en?'Streak':'연속',now:en?'You are here!':'지금 여기!',none:en?'Finish a lesson to climb!':'레슨을 끝내면 한 칸 올라가요!',
+ rev:en?'Review':'복습',old:en?'Studied':'공부한 날',les:(u,l)=>en?`${u} · Lesson ${l}`:`${u} · 레슨 ${l}`,minU:en?'min':'분',fmt:d=>{const [,m,dd]=d.split('-');return en?`${+m}/${+dd}`:`${+m}월 ${+dd}일`}}}
+function renderLadder(){
+ ensureStones();const T=ladTxt(),st=S.stones,n=st.length;
+ const tot=Math.round(Object.values(S.sec||{}).reduce((a,b)=>a+b,0)/60);
+ const words=new Set(learnedPool().filter(x=>ALLW.includes(x)).map(x=>x[0])).size;
+ $('ladTitle').textContent=T.title;$('ladClose').textContent=T.close;
+ $('ladStats').innerHTML=[[n,T.rungs],[tot+T.minU,T.min],[words,T.words],[curStreak()+t().dayU,T.streak]].map(([b,s])=>`<div><b>${esc(String(b))}</b><span>${esc(s)}</span></div>`).join('');
+ const RH=66,base=90,rungs=Math.max(n+8,30),H=base+rungs*RH+60,y=i=>base+i*RH;
+ const zcol=[['#7ccf5a','#bfe6ff'],['#bfe6ff','#7fc4f6'],['#7fc4f6','#3f7fe0'],['#3f7fe0','#5a3f9e'],['#5a3f9e','#0b0d2a']];
+ const zs=LZ.filter(z=>z<rungs),zb=zs.map((z,i)=>[y(z),i+1<zs.length?y(zs[i+1]):H]);
+ let o=zb.map(([a,b],i)=>`<div class="band" style="bottom:${a}px;height:${b-a}px;background:linear-gradient(to top,${zcol[i][0]},${zcol[i][1]})"></div>`).join('');
+ o+=`<div class="band" style="bottom:0;height:${base+30}px;background:radial-gradient(120% 90% at 50% 100%,#3f9a3a,#6cc24f 55%,#8fd85a 70%,transparent 71%)"></div>`;
+ let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ if(zb[1]){const top=(zb[2]||zb[1])[1];for(let i=0;i<10;i++){const yy=zb[1][0]+rnd()*(top-zb[1][0]);o+=`<i class="cloudp" style="bottom:${yy|0}px;left:${(rnd()*80)|0}%;width:${60+rnd()*90|0}px;height:${26+rnd()*20|0}px"></i>`}}
+ if(zb[3]){for(let i=0;i<70;i++){const yy=zb[3][0]+rnd()*(H-zb[3][0]);const sz=1+rnd()*3;o+=`<i class="star" style="bottom:${yy|0}px;left:${(rnd()*96)|0}%;width:${sz}px;height:${sz}px;opacity:${.4+rnd()*.6}"></i>`}
+  o+=`<i class="star" style="bottom:${H-150}px;left:12%;width:70px;height:70px;background:radial-gradient(circle at 35% 35%,#fff7d6,#f1d98a);box-shadow:0 0 30px rgba(255,240,180,.6)"></i>`}
+ o+=zs.map((z,i)=>`<span class="zl" style="bottom:${y(z)+(i?18:40)}px">${esc(T.zones[i])}<small>${i?esc(T.from(z)):''}</small></span>`).join('');
+ o+=`<i class="rail" style="left:calc(50% - 65px)"></i><i class="rail" style="left:calc(50% + 53px)"></i>`;
+ for(let i=1;i<=rungs;i++){const s=st[i-1];o+=`<div class="rung ${s?'':'fut'}" style="bottom:${y(i)}px"></div>`;
+  if(s){const u=s.k==='les'&&UNITS.find(x=>x.id===s.u);const what=s.k==='rev'?T.rev:u?T.les(S.lang==='en'?u.en:u.ko,s.l):T.old;
+   o+=`<span class="rl" style="bottom:${y(i)}px">${esc(T.fmt(s.d))}${s.m?` · ${s.m}${T.minU}`:''}<small>${esc(what)}</small></span>`}}
+ o+=`<div class="climber" id="climber" style="bottom:${n?y(n)+6:46}px">${CHAR(who,'happy')}<span class="here">${esc(n?T.now:T.none)}</span></div>`;
+ $('ladSky').innerHTML=`<div class="sky" style="height:${H}px">${o}</div>`;
+}
+function openLadder(){renderLadder();$('ladder').classList.remove('hide');document.body.style.overflow='hidden';requestAnimationFrame(()=>$('climber')?.scrollIntoView({block:'center'}))}
+function closeLadder(){$('ladder').classList.add('hide');document.body.style.overflow=''}
+$('ladBtn').onclick=openLadder;$('ladClose').onclick=closeLadder;
+
 const checkHandler=$('checkBtn').onclick;
 function rebindCheck(){$('checkBtn').onclick=checkHandler}
 
