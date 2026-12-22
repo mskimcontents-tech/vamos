@@ -72,6 +72,12 @@
       const r = await sb.from('family_members').insert({ code, user_id: user.id }); if (r.error) throw r.error;
       famCode = code; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
     },
+    async switchTo(code) {
+      code = String(code || '').trim().toUpperCase(); if (!code) throw new Error('code');
+      const r = await sb.from('family_members').insert({ code, user_id: user.id }); if (r.error) throw r.error;
+      if (famCode && famCode !== code) await sb.from('family_members').delete().eq('code', famCode).eq('user_id', user.id);
+      famCode = code; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
+    },
     async leave() {
       if (!famCode) return; await sb.from('family_members').delete().eq('code', famCode).eq('user_id', user.id);
       famCode = null; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
