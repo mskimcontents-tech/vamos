@@ -236,6 +236,7 @@ small.rd{display:block;font-size:12px}
 #units .node.done .ring{background:conic-gradient(#2fae64 100%,var(--line) 0)}
 #units .node.lock button{background:var(--card)!important;color:var(--soft);box-shadow:0 5px 0 var(--line)!important}
 #units .node.prog:not(.done) button{background:var(--bg)!important;color:var(--blue);box-shadow:none!important;border:3px solid var(--line)}
+.lEditBtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--soft);font:600 14px inherit;text-decoration:underline;cursor:pointer;min-height:40px}
 </style>
 </head>
 <body data-p="hing">
@@ -501,9 +502,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912326"></script>
+<script src="config.js?v=1797912495"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912326"></script>
+<script src="shim.js?v=1797912495"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1704,17 +1705,19 @@ $('intro').addEventListener('click',e=>{
 });
 $('intro').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fName')makeFriend()});
 const lessonsOf=s=>Object.values((s&&s.done)||{}).reduce((a,b)=>a+Math.min(b,4),0);
-function openLangs(){const f=FR(),L1=S.lang==='en';
+let lEdit=false;
+function openLangs(edit){lEdit=!!edit;const f=FR(),L1=S.lang==='en';
   $('tipH').textContent=L1?`${f.name}'s languages`:`${f.name}의 언어`;
   $('tipB').innerHTML=`<div class="lList">${LORDER.map(l=>{const c=COURSES[l],has=f.langs.includes(l),n=has?lessonsOf(ALL.p[slotOf(f,l)]):0;
     const st=has?(l===tl?(L1?'Studying now':'지금 공부 중'):(L1?`${n} ${n===1?'lesson':'lessons'} done`:`레슨 ${n}개 완료`)):(L1?'+ Add':'+ 추가하기');
-    return `<div class="lRowW"><button class="lRow ${l===tl?'on':''} ${has?'':'add'}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${esc(st)}</span></button>${has&&f.langs.length>1?`<button class="lDel" data-dell="${l}" aria-label="${L1?'remove':'빼기'}">${L1?'Remove':'빼기'}</button>`:''}</div>`}).join('')}</div>`;
+    return `<div class="lRowW"><button class="lRow ${l===tl?'on':''} ${has?'':'add'}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${esc(st)}</span></button>${lEdit&&has&&f.langs.length>1?`<button class="lDel" data-dell="${l}" aria-label="${L1?'remove':'빼기'}">${L1?'Remove':'빼기'}</button>`:''}</div>`}).join('')}</div>${f.langs.length>1?`<button class="lEditBtn" data-ledit="1">${lEdit?(L1?'Done':'완료'):(L1?'Edit languages':'언어 편집')}</button>`:''}`;
   $('tipClose').textContent=L1?'Close':'닫기';$('tipM').classList.remove('hide')}
+$('tipB').addEventListener('click',e=>{if(e.target.closest('[data-ledit]')){e.stopImmediatePropagation();openLangs(!lEdit)}});
 $('tipB').addEventListener('click',e=>{const d=e.target.closest('[data-dell]');if(!d)return;e.stopImmediatePropagation();const l=d.dataset.dell,f=FR(),L1=S.lang==='en',c=COURSES[l];
   $('tipB').innerHTML=`<p style="font-size:18px;font-weight:700;margin:0 0 6px">${esc(L1?`Remove ${c.en}?`:`${c.ko}를 뺄까요?`)}</p><p style="color:var(--soft);margin:0 0 14px">${esc(L1?'Your progress stays saved. Add it again anytime to continue.':'공부한 기록은 그대로 남아요. 다시 추가하면 이어서 할 수 있어요.')}</p><div style="display:flex;gap:10px"><button class="btn ghost" data-nol="1" style="flex:1">${L1?'Cancel':'취소'}</button><button class="btn" data-yesl="${l}" style="flex:1;background:#d6336c;box-shadow:0 4px 0 #a51f4d">${L1?'Remove':'빼기'}</button></div>`});
-$('tipB').addEventListener('click',e=>{if(e.target.closest('[data-nol]')){openLangs();return}const y=e.target.closest('[data-yesl]');if(!y)return;const l=y.dataset.yesl,f=FR();
+$('tipB').addEventListener('click',e=>{if(e.target.closest('[data-nol]')){openLangs(true);return}const y=e.target.closest('[data-yesl]');if(!y)return;const l=y.dataset.yesl,f=FR();
   f.langs=f.langs.filter(x=>x!==l);f.mt=Date.now();if(!f.langs.length)f.langs=[f.base];
-  if(tl===l){setCourse(f.id,f.langs[0]);renderHome();scrollTo(0,0)}else saveAll();save();openLangs()});
+  if(tl===l){setCourse(f.id,f.langs[0]);renderHome();scrollTo(0,0)}else saveAll();save();openLangs(true)});
 $('tipB').addEventListener('click',e=>{
   const s=e.target.closest('[data-swl]');if(s){const l=s.dataset.swl;$('tipM').classList.add('hide');if(l!==tl){setCourse(fid,l);saveAll();renderHome();scrollTo(0,0)}return}
   if(e.target.closest('#swFriend')){$('tipM').classList.add('hide');showIntro()}});
