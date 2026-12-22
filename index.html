@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913152"></script>
+<script src="config.js?v=1797913280"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913152"></script>
+<script src="shim.js?v=1797913280"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -922,6 +922,7 @@ if(!ALL.ilang){ALL.ilang='ko';for(const k in ALL.p)ALL.p[k].lang='ko'}
 function fixData(o){try{if(o&&o.p&&!o.fix1){const x=o.p.hing;if(x&&JSON.stringify(x.done||{})==='{"u1":2}'&&(x.lastDay||'')<='2026-12-21'){x.done={}}o.fix1=1}}catch(e){}return o}
 fixData(ALL);
 function iLang(){return ALL.ilang||'ko'}
+function setUiLang(l){ALL.ilang=l;for(const k in ALL.p)ALL.p[k].lang=l;if(S)S.lang=l;S&&(S.updated=Date.now());saveAll()}
 setCourse('hing');
 const TTc={};
 function mkT(base,l){const c=COURSES[l];const Rx=s=>typeof s==='string'?s.replace(/스페인어/g,c.ko).replace(/Spanish/g,c.en).replace(/¡Hola!/g,c.hi):s;const o={};for(const lg of ['ko','en']){const x={};for(const k in base[lg]){const v=base[lg][k];x[k]=Array.isArray(v)?v.map(Rx):Rx(v)}o[lg]=x}return o}
@@ -1174,7 +1175,7 @@ $('setB').addEventListener('click',e=>{
   const tr=e.target.closest('[data-try]');if(tr){const keep=S.voice;S.voice=tr.dataset.try;say(COURSES[tl].hello);S.voice=keep;return}
   const pv=e.target.closest('[data-voice]');if(pv){S.voice=pv.dataset.voice;save();say('¡Muy bien!');openSettings();return}
   const sg=e.target.closest('[data-setgoal]');if(sg){S.goalMin=+sg.dataset.setgoal;save();renderHome();openSettings();return}
-  const pl=e.target.closest('[data-lang]');if(pl){S.lang=pl.dataset.lang;save();renderHome();openSettings();return}
+  const pl=e.target.closest('[data-lang]');if(pl){setUiLang(pl.dataset.lang);renderHome();openSettings();return}
   const pf=e.target.closest('[data-font]');if(pf){S.font=pf.dataset.font;save();applyFont();openSettings()}
 });
 $('setClose').onclick=()=>{$('setM').classList.add('hide');renderHome()};
@@ -1214,7 +1215,7 @@ function openOnboard(goalOnly){
   $('ob').classList.remove('hide');
 }
 $('obBody').addEventListener('click',e=>{
-  const l=e.target.closest('[data-oblang]');if(l){S.lang=l.dataset.oblang;renderHome();openOnboard(false);return}
+  const l=e.target.closest('[data-oblang]');if(l){setUiLang(l.dataset.oblang);renderHome();openOnboard(false);return}
   const g=e.target.closest('[data-obgoal]');if(g){S.goalMin=+g.dataset.obgoal;document.querySelectorAll('[data-obgoal]').forEach(b=>b.classList.toggle('on',b===g));return}
   if(e.target.closest('#obGo')){S.onboarded=true;save();$('ob').classList.add('hide');renderHome()}
 });
@@ -1275,7 +1276,7 @@ $('contBtn').onclick=()=>{if(S.inprog){startLesson(S.inprog.ui,S.inprog.li);retu
 $('revBtn').onclick=()=>startReview();
 $('hGreet').onclick=()=>say('¡Hola!');
 $('setBtn').onclick=openSettings;
-$('langBtn').onclick=()=>{S.lang=S.lang==='ko'?'en':'ko';save();renderHome()};
+$('langBtn').onclick=()=>{setUiLang(S.lang==='ko'?'en':'ko');renderHome()};
 
 function openTip(id){const u=UNITS.find(x=>x.id===id);$('tipH').textContent=u.es+' · '+u[S.lang];$('tipB').innerHTML=tipHTML(id);$('tipClose').textContent=t().gotIt;$('tipM').classList.remove('hide')}
 function openVocab(id){const u=UNITS.find(x=>x.id===id);
@@ -1493,8 +1494,13 @@ function speakOk(h){
   const a=norm(cur().w[0]),b=norm(h);
   if(!b)return false;
   if(b.includes(a))return true;
-  return 1-lev(a,b)/Math.max(a.length,b.length)>=(CJK()?.5:.7);
+  if(CJK())return 1-lev(a,b)/Math.max(a.length,b.length)>=.6&&b.length>=a.length*.8;
+  const tw=a.split(' ').filter(Boolean),hw=b.split(' ').filter(Boolean);
+  const sim=(x,y)=>1-lev(x,y)/Math.max(x.length,y.length);
+  let hit=0;for(const w of tw){if(hw.some(v=>sim(w,v)>=(w.length<=3?.66:.75)))hit++}
+  return hit===tw.length||(tw.length>=5&&hit>=tw.length-1&&hw.length>=tw.length-1);
 }
+
 $('checkBtn').onclick=()=>{
   if(!L)return;
   if(phase==='feedback'||phase==='info'){L.pos++;return showEx()}
@@ -1517,7 +1523,7 @@ function grade(ok){
   if(!redo)L.tries++;
   if(e.k==='ma'){L.pos++;return showEx()}
   $('pbar').style.width=Math.min(100,L.right/L.total*100)+'%';
-  if(e.k==='pm'||e.k==='pe'||e.k==='li'||e.k==='sm')document.querySelectorAll('#lb .opt').forEach(b=>{b.classList.toggle('dim',b.dataset.v!==e.w[0]&&b.dataset.v!==sel);if(b.dataset.v===e.w[0])b.classList.add('good');else if(b.dataset.v===sel)b.classList.add('wrong')});
+  if(e.k==='pm'||e.k==='pe'||e.k==='li'||e.k==='sm')document.querySelectorAll('#lb .opt').forEach(b=>{b.classList.toggle('dim',b.dataset.v!==e.w[0]&&b.dataset.v!==sel);{const it=ALLW.find(w=>w[0]===b.dataset.v)||ALLS.find(s=>s[0]===b.dataset.v);if(it&&!b.querySelector('.optHint')){const shows=b.textContent.trim().startsWith(it[0]);b.insertAdjacentHTML('beforeend',`<small class="optHint">${esc(shows?mean(it):it[0])}</small>`)}}if(b.dataset.v===e.w[0])b.classList.add('good');else if(b.dataset.v===sel)b.classList.add('wrong')});
   const foot=$('foot');foot.className='foot '+(ok?'ok':'bad');
   const ansEs=e.k==='bu'?e.s[0]:e.w[0],ansM=e.k==='bu'?mean(e.s):mean(e.w);
   const fb=$('fb');fb.classList.remove('hide');
@@ -1735,7 +1741,7 @@ $('intro').addEventListener('click',e=>{
     $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.delQ(f.name))}</h3><div style="width:120px;margin:6px auto">${FCHAR(f,'sad')}</div><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button><button class="fMake" id="fDelYes" data-yes="${esc(f.id)}" style="background:#d6336c">${esc(iLang()==='en'?'Remove':'지우기')}</button></div></div>`}return}
   const dy=e.target.closest('#fDelYes');if(dy){const id=dy.dataset.yes;ALL.friends=ALL.friends.filter(x=>x.id!==id);(ALL.gone=ALL.gone||[]).push(id);saveAll();showIntro();return}
   const p=e.target.closest('[data-prof]');if(p){pickProfile(p.dataset.prof,p);return}
-  const l=e.target.closest('[data-ilang]');if(l){ALL.ilang=l.dataset.ilang;for(const k in ALL.p)ALL.p[k].lang=l.dataset.ilang;saveAll();showIntro()}
+  const l=e.target.closest('[data-ilang]');if(l){setUiLang(l.dataset.ilang);showIntro()}
 });
 $('intro').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fName')makeFriend()});
 const lessonsOf=s=>Object.values((s&&s.done)||{}).reduce((a,b)=>a+Math.min(b,4),0);
