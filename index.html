@@ -503,9 +503,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912641"></script>
+<script src="config.js?v=1797912771"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912641"></script>
+<script src="shim.js?v=1797912771"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -919,7 +919,11 @@ function mergeSlot(a,b){if(!a)return Object.assign(fresh(),JSON.parse(JSON.strin
   r.onboarded=!!(a.onboarded||b.onboarded);if((o.lastDay||'')>(r.lastDay||'')){r.lastDay=o.lastDay;r.streak=o.streak}
   r.updated=Math.max(a.updated||0,b.updated||0);return r}
 const used=s=>!!s&&(Object.keys(s.done||{}).length>0||Object.keys(s.sec||{}).length>0||(s.stones||[]).length>0);
+function wipeSlot(s){if(!s)return;Object.assign(s,{done:{},sec:{},stones:[],mist:{},inprog:null,xp:0,streak:0,lastDay:'',dayXP:{d:'',x:0}})}
 function mergeAll(r){let ch=false;if(!r||!r.p)return false;r=fixData(JSON.parse(JSON.stringify(r)));
+  const ra=r.resetAt||0,la=ALL.resetAt||0;
+  if(ra>la){for(const k in ALL.p)wipeSlot(ALL.p[k]);ALL.resetAt=ra;ch=true}
+  else if(la>ra){for(const k in r.p)wipeSlot(r.p[k])}
   for(const k in r.p){const x=r.p[k],me=ALL.p[k];if(!x)continue;
     const m=mergeSlot(me,x);if(JSON.stringify(m)!==JSON.stringify(me)){ALL.p[k]=m;if(ALL.ilang)m.lang=ALL.ilang;ch=true}}
   if(Array.isArray(r.friends))for(const rf of r.friends){const f=ALL.friends.find(x=>x.id===rf.id);
