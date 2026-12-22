@@ -242,6 +242,7 @@ small.rd{display:block;font-size:12px}
 .race{--step:34px}
 .race .lad .rungs{bottom:0!important;background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 7px),#e9b47a calc(var(--step) - 7px) var(--step))!important}
 #intro .race.climb .racer{bottom:calc(var(--n,0) * var(--step))}
+.spk.slow{font-size:14px!important;font-weight:800;width:auto!important;min-width:48px;padding:0 10px}
 </style>
 </head>
 <body data-p="hing">
@@ -507,9 +508,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912806"></script>
+<script src="config.js?v=1797912938"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912806"></script>
+<script src="shim.js?v=1797912938"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -983,12 +984,13 @@ let tts=null,dict=null;
 use('tts').then(x=>tts=x);
 use('dictation').then(x=>dict=x);
 let sayId=0,sayTimer=0;
+const spdLbl=()=>(S.spd||1)+'x';
 function say(text,slow){
-  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=slow?.45:.82;u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=(slow?.45:.82)*(S.spd||1);u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
   const v=S.voice||'airy',id=++sayId;
   clearTimeout(sayTimer);
   try{speechSynthesis.cancel()}catch(e){}
-  if(tts&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:slow?.5:.92}).catch(e=>{if(id===sayId&&/not_granted|unavailable|not_supported|failed/.test(e?.code||''))fallback()})}
+  if(tts&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:(slow?.5:.92)*(S.spd||1)}).catch(e=>{if(id===sayId&&/not_granted|unavailable|not_supported|failed/.test(e?.code||''))fallback()})}
   else{try{tts&&tts.stop()}catch(e){}fallback()}
 }
 function hush(){sayId++;clearTimeout(sayTimer);try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
@@ -1384,7 +1386,7 @@ function showEx(){if(L&&L.pos>0)keepInprog();
   if(INFO[e.k]){
     phase='info';cb.disabled=false;cb.textContent=t().gotIt;
     if(e.k==='tip'){const u=UNITS.find(x=>x.id===e.u);lb.innerHTML=`<div class="tag">${esc(t().tipT)}</div>${scene(`<button class="spk" data-say="${esc(u.es)}" aria-label="play">${ICON_SPK}</button><div><span class="big">${esc(u.es)}</span><div class="nwMean">${esc(u[S.lang])}</div></div>`,'happy')}${tipHTML(e.u)}`}
-    else{lb.innerHTML=`<div class="tag">${esc(e.k==='nw'?t().newWord:t().newSent)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div style="flex:1"><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div class="nwMean">${esc(mean(e.w))}</div></div><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">🐢</button>`,'talk','nw')}${(()=>{const x=e.k==='nw'?exampleFor(e.w):null;return x?`<div class="exBox"><div class="exT">${esc(t().example)}</div><div class="exRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><div><div class="exEs">${TX(x[0])}</div>${rdH(x)}<div class="exM">${esc(mean(x))}</div></div></div></div>`:''})()}`;say(e.w[0])}
+    else{lb.innerHTML=`<div class="tag">${esc(e.k==='nw'?t().newWord:t().newSent)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div style="flex:1"><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div class="nwMean">${esc(mean(e.w))}</div></div><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="speed">${spdLbl()}</button>`,'talk','nw')}${(()=>{const x=e.k==='nw'?exampleFor(e.w):null;return x?`<div class="exBox"><div class="exT">${esc(t().example)}</div><div class="exRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><div><div class="exEs">${TX(x[0])}</div>${rdH(x)}<div class="exM">${esc(mean(x))}</div></div></div></div>`:''})()}`;say(e.w[0])}
     lb.scrollTop=0;return;
   }
   if(e.k==='sm'){
@@ -1396,7 +1398,7 @@ function showEx(){if(L&&L.pos>0)keepInprog();
   }else if(e.k==='pe'){
     lb.innerHTML=`<div class="prompt">${esc(t().pickE)}</div>${scene(`<span class="big">${esc(mean(e.w))}</span>`,'think')}<div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}" data-tap-say="1">${esc(o)}${RD(o)?`<small class="rd">${esc(RD(o))}</small>`:''}</button>`).join('')}</div>`;
   }else if(e.k==='li'){
-    lb.innerHTML=`<div class="prompt">${esc(t().listen)}</div><div style="display:flex;justify-content:center;gap:14px;align-items:center">${sol('talk',90)}<button class="spk bigspk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">🐢</button></div><div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}${RD(o)?`<small class="rd">${esc(RD(o))}</small>`:''}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().listen)}</div><div style="display:flex;justify-content:center;gap:14px;align-items:center">${sol('talk',90)}<button class="spk bigspk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="speed">${spdLbl()}</button></div><div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}${RD(o)?`<small class="rd">${esc(RD(o))}</small>`:''}</button>`).join('')}</div>`;
     say(e.w[0]);
   }else if(e.k==='bu'){
     lb.innerHTML=`<div class="prompt">${esc(t().build)}</div>${scene(`<span class="big" style="font-size:22px">${esc(mean(e.s))}</span>`,'think')}<div class="ans" id="ansRow"></div><div class="bank" id="bank">${e.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div>`;
@@ -1413,7 +1415,7 @@ function showEx(){if(L&&L.pos>0)keepInprog();
   lb.scrollTop=0;
 }
 $('lb').addEventListener('click',ev=>{
-  const sp=ev.target.closest('[data-say]');if(sp){say(sp.dataset.say,!!sp.dataset.slow);return}
+  const sp=ev.target.closest('[data-say]');if(sp){if(sp.dataset.slow){const o=[1,.75,.5],i=o.indexOf(S.spd||1);S.spd=o[(i+1)%o.length];save();document.querySelectorAll('[data-slow]').forEach(b=>b.textContent=spdLbl())}say(sp.dataset.say);return}
   if(!L||phase!=='answer')return;
   const e=cur();
   const op=ev.target.closest('.opt');
