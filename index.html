@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797914434"></script>
+<script src="config.js?v=1797914567"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797914434"></script>
+<script src="shim.js?v=1797914567"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1666,7 +1666,7 @@ let sayId=0,sayTimer=0;
 const spdLbl=()=>(S.spd||1)+'x';
 const SAY_AS={es:{y:'i',o:'o',a:'a',e:'e',u:'u'},en:{a:'uh'},fr:{y:'i',a:'a',à:'a'},de:{}};
 function say(text,slow,fast){{const k=String(text).trim().toLowerCase(),m=(SAY_AS[tl]||{})[k];if(m)text=m}
-  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=(slow?.45:.82)*(S.spd||1);u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const bcp=COURSES[tl].bcp.toLowerCase(),bad=/^es-(ar|uy|py)/;const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL())&&!bad.test(x.lang.toLowerCase().replace('_','-'))).sort((a,b)=>(a.lang.toLowerCase().replace('_','-')===bcp?0:1)-(b.lang.toLowerCase().replace('_','-')===bcp?0:1));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const ex=x=>x.lang.toLowerCase().replace('_','-')===bcp;const f=vs.find(x=>x.name===want)||vs.find(x=>ex(x)&&genderOf(x.name)==='f')||vs.find(ex)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=(slow?.45:.82)*(S.spd||1);u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
   const v=S.voice||'airy',id=++sayId;
   clearTimeout(sayTimer);
   try{speechSynthesis.cancel()}catch(e){}
