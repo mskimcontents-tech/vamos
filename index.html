@@ -501,9 +501,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912274"></script>
+<script src="config.js?v=1797912326"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912274"></script>
+<script src="shim.js?v=1797912326"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1661,7 +1661,7 @@ function openAddFriend(){const T=IT();nf={kind:'bunny',hue:0,lang:'ja',name:''};
 function drawAddFriend(){const T=IT(),il=iLang();
   $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.addF)}</h3>
    <label class="fL" for="fName">${esc(T.name)}</label><input id="fName" maxlength="12" value="${esc(nf.name||'')}" autocomplete="off">
-   <div class="fL">${esc(T.look)}</div><div class="fLooks f6">${KINDS.map(([k,ko,en])=>`<button class="fLook ${nf.kind===k?'on':''}" data-k="${k}" data-h="${nf.hue}" aria-label="${esc(il==='en'?en:ko)}">${FCHAR({kind:k,hue:nf.hue},'normal')}<small>${esc(il==='en'?en:ko)}</small></button>`).join('')}</div>
+   <div class="fL">${esc(T.look)}</div><div class="fLooks f6">${KINDS.map(([k,ko,en])=>`<button class="fLook ${nf.kind===k?'on':''}" data-k="${k}" data-h="${nf.hue}" aria-label="${esc(il==='en'?en:ko)}">${FCHAR({kind:k,hue:nf.hue},'normal')}</button>`).join('')}</div>
    <div class="fL">${esc(il==='en'?'Color':'색깔')}</div><div class="fHues">${HUES.map(hu=>`<button class="fHue ${nf.hue===hu?'on':''}" data-k="${nf.kind}" data-h="${hu}" aria-label="color">${FCHAR({kind:nf.kind,hue:hu},'happy')}</button>`).join('')}</div>
    <div class="fL">${esc(T.lang)}</div><div class="fLangs">${LORDER.map(l=>`<button class="fLang ${nf.lang===l?'on':''}" data-l="${l}">${COURSES[l].flag} ${esc(COURSES[l][il==='en'?'en':'ko'])}</button>`).join('')}</div>
    <p class="fErr" id="fErr"></p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button><button class="fMake" id="fMake">${esc(T.make)}</button></div></div>`}
