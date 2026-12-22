@@ -52,7 +52,7 @@
           (async () => { try { cb(snap(await read())); } catch (e) { err && err(e); } })();
           const again = async () => { if (document.visibilityState !== 'visible') return; try { const v = await read(); if (v) cb(snap(v)); } catch (e) {} };
           document.addEventListener('visibilitychange', again);
-          const t = setInterval(() => { if (famCode) again(); }, 20000);
+          const t = setInterval(() => { if (famCode) again(); }, 5000);
           return () => { document.removeEventListener('visibilitychange', again); clearInterval(t); };
         }
       };
