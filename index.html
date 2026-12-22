@@ -197,6 +197,21 @@ small.rd{display:block;font-size:12px}
 .race{bottom:calc(17vh + 60px)}
 .tools .btn{min-height:76px}.tools .btn b{font-size:18px}
 @media (max-width:520px){#top .in{flex-wrap:nowrap;gap:6px}#top .askBtn{padding:0 11px;font-size:14px;min-height:40px;white-space:nowrap}#top .stat{padding:0 9px}.meChip{padding-right:10px}.meChip b{font-size:15px}}
+
+.hi{top:calc(68px + env(safe-area-inset-top))}
+.hi h1{margin:0;font-family:Jua,Fredoka;font-weight:400;font-size:clamp(30px,6.5vw,46px);color:#fff;text-shadow:0 3px 0 rgba(30,80,160,.35),0 6px 18px rgba(20,60,140,.25);letter-spacing:.01em;animation:fade .8s .2s both}
+.hi #whoSub{display:block;margin:4px 0 0;background:none;box-shadow:none;padding:0;font:600 clamp(13px,2.6vw,16px) "Noto Sans KR",sans-serif;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(20,60,140,.35);animation:fade .8s .35s both}
+.viewSw{display:inline-flex;margin-top:12px;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px;border-radius:99px;gap:2px;animation:fade .8s .45s both}
+#intro .viewSw button{min-height:38px;padding:0 18px;border-radius:99px;font:700 14px "Noto Sans KR",sans-serif;color:#fff}
+#intro .viewSw button[aria-selected=true]{background:#fff;color:#2a5fa6;box-shadow:0 2px 8px rgba(20,60,140,.2)}
+.race{top:calc(210px + env(safe-area-inset-top));bottom:calc(10vh + 58px)}
+
+.hi h1{color:#1d3f7c;text-shadow:0 0 2px #fff,0 0 14px rgba(255,255,255,.95),0 2px 0 rgba(255,255,255,.9)}
+.hi #whoSub{color:#2b4f8f;text-shadow:0 0 8px rgba(255,255,255,.95),0 0 2px #fff}
+.viewSw{background:rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(30,80,150,.18)}
+#intro .viewSw button{color:#4a5a80}
+#intro .viewSw button[aria-selected=true]{background:#2a5fa6;color:#fff}
+.race{top:calc(236px + env(safe-area-inset-top))}
 </style>
 </head>
 <body data-p="hing">
@@ -213,12 +228,11 @@ small.rd{display:block;font-size:12px}
  <svg class="hillsv" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
   <linearGradient id="hG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad85a"/><stop offset=".35" stop-color="#6cbf3e"/><stop offset="1" stop-color="#3d8f2a"/></linearGradient>
   <pattern id="gr" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M.5 4L1 1M1.5 4L2.3 .5M2.4 4L2.8 1.6" stroke="rgba(255,255,255,.16)" stroke-width=".25"/><path d="M1 4L1.6 2M2 4L1.7 1.2" stroke="rgba(20,70,10,.18)" stroke-width=".25"/></pattern></defs>
-  <path d="M0 34Q50 4 100 34V100H0z" fill="url(#hG)"/><path d="M0 34Q50 4 100 34V100H0z" fill="url(#gr)"/>
+  <path d="M0 34Q50 4 100 34V100H0z" fill="url(#hG)"/>
   <path d="M0 34Q50 4 100 34" stroke="#b8ec7a" stroke-width=".8" fill="none" opacity=".7"/></svg>
- <div class="hi"><p id="who">누가 공부할까요?</p></div>
+ <div class="hi"><h1 id="who">누가 공부할까요?</h1><p id="whoSub">캐릭터를 눌러서 시작해요</p><div class="viewSw" role="tablist"><button id="vAll" role="tab"></button><button id="vRace" role="tab"></button></div></div>
  <div class="itop"><div class="acctW"><button class="acct" id="acctBtn" aria-haspopup="menu"></button><div class="acMenu hide" id="acMenu" role="menu"></div></div><div class="ilang" role="group" aria-label="language"><button data-ilang="ko">한국어</button><button data-ilang="en">English</button></div></div>
  <div class="race" id="profiles"></div>
- <button class="raceBtn" id="raceBtn"></button>
  <div class="fMod hide" id="fMod"></div>
  <div class="logo">요호 &amp; 힝끼꼬꼬</div>
 </section>
@@ -239,6 +253,7 @@ small.rd{display:block;font-size:12px}
   <button class="meChip" id="meBtn" aria-label="switch profile"><span class="av" id="meAv"></span><span style="display:grid;text-align:start;line-height:1.15"><b id="meName"></b><small id="meLang"></small></span></button><span class="sp"></span>
   <span class="stat" title="streak"><svg viewBox="0 0 24 24" fill="#ffc21a"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg><span id="sStreak">0</span></span>
   <button id="langBtn" class="hide">EN</button>
+  <button id="loginTop" class="askBtn hide" style="background:#2a5fa6;color:#fff">로그인</button>
   <button id="tlBtn" class="askBtn" style="background:rgba(255,255,255,.6);color:#1f2340"></button>
   <button id="setBtn" class="askBtn" style="background:rgba(255,255,255,.6);color:#1f2340">설정</button>
   <button class="askBtn" id="askTop">질문하기</button>
@@ -462,9 +477,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797911676"></script>
+<script src="config.js?v=1797911806"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797911676"></script>
+<script src="shim.js?v=1797911806"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -866,11 +881,19 @@ function save(){
   try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}
   push();
 }
+function mergeSlot(a,b){if(!a)return Object.assign(fresh(),JSON.parse(JSON.stringify(b)));
+  const nb=(b.updated||0)>(a.updated||0),base=JSON.parse(JSON.stringify(nb?b:a)),o=nb?a:b,r=Object.assign(fresh(),base);
+  r.done=Object.assign({},a.done||{});for(const k in b.done||{})r.done[k]=Math.max(r.done[k]||0,b.done[k]);
+  r.sec=Object.assign({},a.sec||{});for(const k in b.sec||{})r.sec[k]=Math.max(r.sec[k]||0,b.sec[k]);
+  r.mist=Object.assign({},o.mist||{},base.mist||{});r.xp=Math.max(a.xp||0,b.xp||0);
+  if(Array.isArray(a.stones)||Array.isArray(b.stones)){const seen=new Set(),all=[...(a.stones||[]),...(b.stones||[])].filter(s=>!seen.has(s.ts)&&seen.add(s.ts)).sort((x,y)=>x.ts-y.ts);r.stones=all}
+  if(!r.inprog&&o.inprog)r.inprog=o.inprog;
+  r.onboarded=!!(a.onboarded||b.onboarded);if((o.lastDay||'')>(r.lastDay||'')){r.lastDay=o.lastDay;r.streak=o.streak}
+  r.updated=Math.max(a.updated||0,b.updated||0);return r}
 const used=s=>!!s&&(Object.keys(s.done||{}).length>0||Object.keys(s.sec||{}).length>0||(s.stones||[]).length>0);
 function mergeAll(r){let ch=false;if(!r||!r.p)return false;
   for(const k in r.p){const x=r.p[k],me=ALL.p[k];if(!x)continue;
-    const take=!me||(used(x)&&!used(me))||((x.updated||0)>(me.updated||0)&&!(used(me)&&!used(x)));
-    if(take&&JSON.stringify(x)!==JSON.stringify(me)){ALL.p[k]=Object.assign(fresh(),JSON.parse(JSON.stringify(x)));if(ALL.ilang)ALL.p[k].lang=ALL.ilang;ch=true}}
+    const m=mergeSlot(me,x);if(JSON.stringify(m)!==JSON.stringify(me)){ALL.p[k]=m;if(ALL.ilang)m.lang=ALL.ilang;ch=true}}
   if(Array.isArray(r.friends))for(const rf of r.friends){const f=ALL.friends.find(x=>x.id===rf.id);
     if(!f){if(!(ALL.gone||[]).includes(rf.id)){ALL.friends.push(JSON.parse(JSON.stringify(rf)));ch=true}}
     else{for(const l of rf.langs||[])if(!f.langs.includes(l)){f.langs.push(l);ch=true}if((rf.mt||0)>(f.mt||0)){Object.assign(f,{name:rf.name,kind:rf.kind,hue:rf.hue,mt:rf.mt});ch=true}}}
@@ -1117,6 +1140,7 @@ function nextLesson(){
 }
 function renderHome(){
   document.documentElement.lang=S.lang;
+  try{renderLoginTop()}catch(e){}
   $('meAv').innerHTML=FCHAR(FR(),'happy');$('meName').textContent=FR().name;$('meLang').textContent=COURSES[tl][S.lang==='en'?'en':'ko'];$('tlBtn').textContent=COURSES[tl][S.lang==='en'?'en':'ko']+' ▾';$('tlBtn').setAttribute('aria-label',S.lang==='en'?'Change language':'언어 바꾸기');
   applyFont();
   $('langBtn').textContent=S.lang==='ko'?'EN':'한국어';
@@ -1563,7 +1587,9 @@ function showIntro(){
   $('profiles').innerHTML=ALL.friends.map((f,i)=>{const n=ns[i],pct=Math.round(n/top*72);
     return `<div class="lane" style="--d:${(i*.12).toFixed(2)}s"><div class="lad"><i class="rungs"></i><button class="racer" data-prof="${esc(f.id)}" style="--pct:${pct}%" aria-label="${esc(f.name)}">${i===lead?`<span class="crown">👑</span>`:''}${FCHAR(f,i===lead?'happy':'normal')}</button></div><span class="tag">${esc(f.name)}</span><small>${f.langs.map(l=>COURSES[l]?COURSES[l].flag:'').join('')} · ${esc(T.rung(n))}${i===lead?' · '+esc(T.lead):''}</small></div>`}).join('')
    +`<div class="lane addLane"><div class="lad ghost"><button class="addF" data-ac="add" aria-label="${esc(T.add)}">＋</button></div><span class="tag">${esc(T.add)}</span><small>&nbsp;</small></div>`;
-  $('raceBtn').textContent=climbView?(il==='en'?'🏠 Back':'🏠 돌아가기'):(il==='en'?'🪜 Who climbed higher?':'🪜 누가 더 높이 올라갔나 보기');
+  $('whoSub').textContent=climbView?(il==='en'?'One rung for every lesson you finish':'레슨 하나 끝낼 때마다 한 칸씩 올라가요'):(il==='en'?'Tap a character to start':'캐릭터를 눌러서 시작해요');
+  $('vAll').textContent=il==='en'?'Friends':'친구들';$('vRace').textContent=il==='en'?'Ladder ranking':'사다리 순위';
+  $('vAll').setAttribute('aria-selected',!climbView);$('vRace').setAttribute('aria-selected',climbView);
   $('profiles').classList.toggle('climb',climbView);
   const el=$('intro');el.style.display='';el.classList.remove('leave');
   $('top').classList.add('hide');$('home').classList.add('hide');
@@ -1599,7 +1625,7 @@ function enterProfile(k){
 }
 $('intro').addEventListener('click',e=>{
   const T=IT();
-  if(e.target.closest('#raceBtn')){climbView=!climbView;showIntro();return}
+  if(e.target.closest('#vAll')){climbView=false;showIntro();return}if(e.target.closest('#vRace')){climbView=true;showIntro();return}
   if(e.target.closest('#acctBtn')){renderAcct();$('acMenu').classList.toggle('hide');return}
   const ac=e.target.closest('[data-ac]');
   if(ac){$('acMenu').classList.add('hide');const v=ac.dataset.ac,a=auth();
@@ -1623,7 +1649,9 @@ function openLangs(){const f=FR(),L1=S.lang==='en';
 $('tipB').addEventListener('click',e=>{
   const s=e.target.closest('[data-swl]');if(s){const l=s.dataset.swl;$('tipM').classList.add('hide');if(l!==tl){setCourse(fid,l);saveAll();renderHome();scrollTo(0,0)}return}
   if(e.target.closest('#swFriend')){$('tipM').classList.add('hide');showIntro()}});
-$('meBtn').onclick=()=>showIntro();$('tlBtn').onclick=()=>openLangs();
+$('meBtn').onclick=()=>showIntro();$('loginTop').onclick=()=>{const a=auth();if(a)a.signIn()};
+function renderLoginTop(){const a=auth();$('loginTop').classList.toggle('hide',!(a&&!a.email));$('loginTop').textContent=S&&S.lang==='en'?'Log in':'로그인'}
+window.addEventListener('yoho-auth',()=>{try{renderLoginTop()}catch(e){}});$('tlBtn').onclick=()=>openLangs();
 const start=d=>{showIntro()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 initSync();
