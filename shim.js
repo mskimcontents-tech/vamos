@@ -30,19 +30,51 @@
     if (again) { again = false; write(); }
   }
   const snap = v => ({ exists: !!v, data: () => v, metadata: { fromCache: false } });
+  /* ---------- shared family (several accounts see the same characters) ---------- */
+  let famCode = null, famChecked = false;
+  async function famLoad() {
+    if (famChecked) return famCode;
+    try { const { data } = await sb.from('family_members').select('code').eq('user_id', user.id).limit(1); famCode = data && data[0] ? data[0].code : null; } catch (e) { famCode = null; }
+    famChecked = true; return famCode;
+  }
+  async function famRead() { const { data, error } = await sb.from('family').select('data').eq('code', famCode).maybeSingle(); if (error) throw error; return (data && data.data) || {}; }
+  let famBusy = Promise.resolve();
+  function famSet(name, obj) { famBusy = famBusy.then(async () => { const d = await famRead(); d[name] = obj; await sb.from('family').update({ data: d, updated_at: new Date().toISOString() }).eq('code', famCode); }).catch(() => {}); return famBusy; }
+  const shared = name => name === 'study' && famCode;
   const dbApi = {
     doc(path) {
       const name = String(path).split('/').pop();
+      const read = async () => { await famLoad(); if (shared(name)) return (await famRead())[name]; return (await load())[name]; };
       return {
-        async get() { const d = await load(); return snap(d[name]); },
-        async set(obj) { if (!cache) { try { await load(); } catch (e) { cache = {}; } } cache[name] = obj; await write(); },
+        async get() { return snap(await read()); },
+        async set(obj) { await famLoad(); if (shared(name)) return famSet(name, obj); if (!cache) { try { await load(); } catch (e) { cache = {}; } } cache[name] = obj; await write(); },
         onSnapshot(cb, err) {
-          (async () => { try { const d = await load(); cb(snap(d[name])); } catch (e) { err && err(e); } })();
-          const again = async () => { if (document.visibilityState !== 'visible') return; try { const d = await load(); if (d[name]) cb(snap(d[name])); } catch (e) {} };
+          (async () => { try { cb(snap(await read())); } catch (e) { err && err(e); } })();
+          const again = async () => { if (document.visibilityState !== 'visible') return; try { const v = await read(); if (v) cb(snap(v)); } catch (e) {} };
           document.addEventListener('visibilitychange', again);
-          return () => document.removeEventListener('visibilitychange', again);
+          const t = setInterval(() => { if (famCode) again(); }, 20000);
+          return () => { document.removeEventListener('visibilitychange', again); clearInterval(t); };
         }
       };
+    }
+  };
+  const famApi = {
+    get code() { return famCode; },
+    async create() {
+      const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let code = ''; for (let i = 0; i < 6; i++) code += abc[Math.floor(Math.random() * abc.length)];
+      let mine = {}; try { mine = await load(); } catch (e) {}
+      const { error } = await sb.from('family').insert({ code, data: { study: mine.study || null } }); if (error) throw error;
+      const r = await sb.from('family_members').insert({ code, user_id: user.id }); if (r.error) throw r.error;
+      famCode = code; return code;
+    },
+    async join(code) {
+      code = String(code || '').trim().toUpperCase(); if (!code) throw new Error('code');
+      const r = await sb.from('family_members').insert({ code, user_id: user.id }); if (r.error) throw r.error;
+      famCode = code; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
+    },
+    async leave() {
+      if (!famCode) return; await sb.from('family_members').delete().eq('code', famCode).eq('user_id', user.id);
+      famCode = null; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
     }
   };
 
@@ -186,12 +218,13 @@
     };
 
     // account info for the app's own menu (top right of the first screen)
+    window.yohoFamily = famApi;
     window.yohoAuth = {
       get email() { return user ? user.email : null; },
       async signOut() { try { await sb.auth.signOut(); } catch (e) {} wipeLocal(); try { localStorage.removeItem(MODE_KEY); } catch (e) {} location.reload(); },
       signIn() { try { localStorage.removeItem(MODE_KEY); } catch (e) {} showLogin(); }
     };
-    if (!sb) window.yohoAuth = null;
+    if (!sb) { window.yohoAuth = null; window.yohoFamily = null; }
     window.dispatchEvent(new Event('yoho-auth'));
   }
 

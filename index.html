@@ -269,6 +269,11 @@ small.rd{display:block;font-size:12px}
 .uRow{display:block}
 #units .uRow .unit{margin-top:0}
 .bridge{display:block;width:100%;max-width:520px;height:120px;margin:8px auto -4px;overflow:visible}
+
+#units{position:relative;padding-left:62px}
+#river{position:absolute;left:0;top:0;width:64px;pointer-events:none;overflow:visible}
+@media (max-width:520px){#units{padding-left:52px}#river{left:-6px}}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 </head>
 <body data-p="hing">
@@ -305,6 +310,7 @@ small.rd{display:block;font-size:12px}
 #top .askBtn,.askBtn{border:0;background:var(--sun);color:#1a1300;border-radius:999px;padding:5px 14px;font-weight:700;min-height:36px}
 .askBtn.dark{background:var(--blue);color:#fff}
 #langBtn{border:2px solid rgba(255,255,255,.5);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-weight:700;min-height:36px}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <header id="top"><div class="in">
   <button class="meChip" id="meBtn" aria-label="switch profile"><span class="av" id="meAv"></span><span style="display:grid;text-align:start;line-height:1.15"><b id="meName"></b><small id="meLang"></small></span></button><span class="sp"></span>
@@ -367,6 +373,7 @@ small.rd{display:block;font-size:12px}
 .node.next{color:var(--ink)}
 .node.next button{animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <main id="home">
   <section class="hero">
@@ -464,6 +471,7 @@ small.rd{display:block;font-size:12px}
 .endStats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}
 .endStats div{border:2px solid var(--sun);border-radius:18px;padding:12px 18px;min-width:120px}
 .endStats b{display:block;font-size:30px}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <style>
 #tipM{position:fixed;inset:0;z-index:15;background:rgba(5,10,30,.55);display:grid;place-items:center;padding:16px}
@@ -474,6 +482,7 @@ small.rd{display:block;font-size:12px}
 .vRow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 12px}
 .vSpk{width:40px;height:40px;border-radius:12px;box-shadow:0 3px 0 var(--blue2)}.vSpk svg{width:20px;height:20px}
 .vEs{font-weight:800;font-size:18px;flex:1 1 40%}.vM{color:var(--soft);flex:1 1 40%;text-align:end}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <style>
 #setM{position:fixed;inset:0;z-index:16;background:rgba(5,10,30,.55);display:grid;place-items:center;padding:16px}
@@ -487,6 +496,7 @@ small.rd{display:block;font-size:12px}
 .setFont{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;margin-bottom:8px;min-height:56px}
 .setFont b{font-size:24px;font-weight:700}.setFont span{color:var(--soft);font-size:15px}
 #setM .btn{width:100%;margin-top:16px}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <style>
 #ob{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
@@ -497,6 +507,7 @@ small.rd{display:block;font-size:12px}
 .obOpt b{font-size:22px}.obOpt span{font-size:13px;color:var(--soft)}
 .obOpt.on{border-color:var(--blue);background:light-dark(#e6ecff,#1b2a6b)}
 #obBody .btn{width:100%;margin-top:28px}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <div id="ob" class="hide"><div id="obBody"></div></div>
 <div id="setM" class="hide"><div class="box" role="dialog" aria-modal="true"><h3 id="setH"></h3><div id="setB"></div><button class="btn" id="setClose">완료</button></div></div>
@@ -527,6 +538,7 @@ small.rd{display:block;font-size:12px}
 :root{--cw:min(380px,42vw)}
 @media(min-width:760px){body.chatOpen #top,body.chatOpen #home{margin-right:var(--cw)}body.chatOpen #home{margin-left:max(16px,calc((100vw - var(--cw) - 760px)/2))}body.chatOpen #lesson{right:var(--cw)}}
 @media(max-width:759px){#chat{width:100%;border-left:0}}
+#units .uRow+.uRow{margin-top:22px}
 </style>
 <aside id="chat" class="hide" aria-label="chat">
   <div class="cHead"><b id="cTitle">스페인어 질문</b><button class="x" id="cClose" aria-label="close">×</button></div>
@@ -534,9 +546,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797915034"></script>
+<script src="config.js?v=1797915137"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797915034"></script>
+<script src="shim.js?v=1797915137"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1957,7 +1969,7 @@ function renderHome(){
     return `<svg class="bridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${grass}${water}${st}${ch}</svg>`};let here=UNITS.findIndex(u=>!passed(u));if(here<0)here=UNITS.length-1;
   $('units').innerHTML=UNITS.map((u,ui)=>{
     const d=S.done[u.id]||0;
-    return `<div class="uRow">${bridgeSVG(ui,here)}<section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${UNITART(u)}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
+    return `<div class="uRow" data-ui="${ui}"><section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${UNITART(u)}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
@@ -1965,6 +1977,7 @@ function renderHome(){
       }).join('')}${(()=>{const ok=d>=NL,sc=(S.tests||{})[u.id],ipT=S.inprog&&S.inprog.ui===ui&&S.inprog.li===-2;
         return `<div class="node test ${ok?'':'lock'} ${sc!=null?'done':''}">${sc!=null?`<span class="ring" style="--p:${sc}%">`:''}<button data-u="${ui}" data-l="-2" ${ok?'':'disabled aria-disabled="true"'} aria-label="unit test">${sc!=null?sc+'':ipT?'…':'TEST'}</button>${sc!=null?'</span>':''}${esc(S.lang==='en'?(sc!=null?'Best score':'Unit test'):(sc!=null?'최고 점수':'단원 테스트'))}</div>`})()}</div></section></div>`
   }).join('');
+  requestAnimationFrame(()=>drawRiver(here,passed));
 }
 $('units').addEventListener('click',e=>{const us=e.target.closest('.uSay');if(us){say(us.dataset.say);return}const tb=e.target.closest('[data-tip]');if(tb){openTip(tb.dataset.tip);return}const vb=e.target.closest('[data-vocab]');if(vb){openVocab(vb.dataset.vocab);return}const b=e.target.closest('button[data-u]');if(b&&!b.disabled)startLesson(+b.dataset.u,+b.dataset.l)});
 $('contBtn').onclick=()=>{if(S.inprog){startLesson(S.inprog.ui,S.inprog.li);return}const [u,l]=nextLesson();startLesson(u,l)};
@@ -2253,6 +2266,22 @@ function finish(){
 }
 
 /* ---------- ladder ---------- */
+
+function drawRiver(here,passed){
+  const box=$('units');if(!box)return;let sv=$('river');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='river';sv.setAttribute('aria-hidden','true');box.prepend(sv)}
+  const rows=[...box.querySelectorAll('.uRow')];if(!rows.length)return;const H=box.scrollHeight,W=64;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+  const pts=rows.map((r,i)=>[i%2?44:20,r.offsetTop+58]);
+  const xs=[];for(let y=0;y<=H;y+=40)xs.push([32+13*Math.sin(y/90),y]);
+  const path=xs.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1]).join(' ');
+  let s=`<path d="${path}" stroke="#cfe9ff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" stroke="#e6f4ff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(let y=70;y<H;y+=150){const x=32+13*Math.sin(y/90);s+=`<path d="M${x-7} ${y}q7-4 14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}
+  for(let y=120;y<H;y+=260){s+=`<ellipse cx="${y%520<260?6:58}" cy="${y}" rx="10" ry="5" fill="#9ad85a" opacity=".6"/>`}
+  rows.forEach((r,i)=>{const y=r.offsetTop+58,x=32+13*Math.sin(y/90),u=UNITS[i],ok=passed(u),me=i===here;
+    s+=`<ellipse cx="${x}" cy="${y+5}" rx="19" ry="8" fill="#000" opacity=".1"/><ellipse cx="${x}" cy="${y}" rx="18" ry="9" fill="${ok?'#8fdcae':me?'#ffd76a':'#e7ebf2'}"/><ellipse cx="${x-4}" cy="${y-3}" rx="8" ry="3" fill="#fff" opacity=".6"/>`;
+    if(me)s+=`<g transform="translate(${x-21} ${y-50}) scale(.21)">${FCHAR(FR(),'happy').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`});
+  sv.innerHTML=s}
+addEventListener('resize',()=>{try{if(!$('home').classList.contains('hide'))renderHome()}catch(e){}});
 function goalDaysOf(f){const g=(ALL.p[f.id]&&ALL.p[f.id].goalMin)||S.goalMin||15,by={};
   for(const l of f.langs){const s=ALL.p[slotOf(f,l)];if(!s)continue;for(const d in s.sec||{})by[d]=(by[d]||0)+s.sec[d]}
   return Object.keys(by).filter(d=>by[d]>=g*60).sort().map(d=>({d,m:Math.round(by[d]/60)}))}
