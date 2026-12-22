@@ -565,9 +565,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797915766"></script>
+<script src="config.js?v=1797915779"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797915766"></script>
+<script src="shim.js?v=1797915779"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2439,7 +2439,7 @@ function renderAcct(){const a=auth(),T=IT();const em=a&&a.email;
   $('acctBtn').innerHTML=a||wait?`<span aria-hidden="true">👤</span><span class="em">${esc(wait?'…':(em||T.login))}</span><span aria-hidden="true">▾</span>`:`<span aria-hidden="true">☰</span><span class="em">${esc(T.menu)}</span>`;
   $('acMenu').innerHTML=`${a||wait?`<div class="acHead">${esc(wait?'…':(em||T.notIn))}</div>`:''}${!a&&!window.VAMOS_CONFIG?`<button data-ac="web">🌐 ${esc(iLang()==='en'?'Open the app (login, share with family)':'앱에서 열기 (로그인, 가족 공유)')}</button>`:''}${a&&em&&window.yohoFamily?`<button data-ac="fam">👨‍👩‍👧 ${esc(iLang()==='en'?'Share with family':'가족이랑 같이 쓰기')}</button>`:''}${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
 window.addEventListener('yoho-auth',()=>{try{renderAcct()}catch(e){}
-  try{const fc=new URLSearchParams(location.search).get('fam'),F=window.yohoFamily,a=auth();if(fc&&F&&a&&a.email&&F.code!==fc.toUpperCase()){setTimeout(()=>{openFamily();const i=$('famIn');if(i)i.value=fc.toUpperCase()},600)}}catch(e){}});
+  try{const fc=new URLSearchParams(location.search).get('fam'),F=window.yohoFamily,a=auth();if(fc&&F&&a&&a.email){setTimeout(()=>{if(F.code===fc.toUpperCase())return;openFamily();const i=$('famIn');if(i)i.value=fc.toUpperCase()},2500)}}catch(e){}});
 function showIntro(){
   const il=iLang(),T=IT();
   $('who').textContent=T.who;
