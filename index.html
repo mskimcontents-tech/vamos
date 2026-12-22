@@ -265,6 +265,10 @@ small.rd{display:block;font-size:12px}
 .stoneMe{position:relative;z-index:2;width:50px;margin-top:-62px;animation:bob 2s ease-in-out infinite;order:-1}
 .stoneMe svg{width:100%;height:auto;display:block}
 @media (max-width:520px){.uRow{grid-template-columns:40px minmax(0,1fr);gap:6px}.stone{width:36px;height:27px;font-size:13px}.stoneMe{width:40px;margin-top:-50px}}
+
+.uRow{display:block}
+#units .uRow .unit{margin-top:0}
+.bridge{display:block;width:100%;max-width:520px;height:120px;margin:8px auto -4px;overflow:visible}
 </style>
 </head>
 <body data-p="hing">
@@ -530,9 +534,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797914922"></script>
+<script src="config.js?v=1797915034"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797914922"></script>
+<script src="shim.js?v=1797915034"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1941,10 +1945,19 @@ function renderHome(){
   if(!$('chat').classList.contains('hide')){$('cTitle').textContent=ct().title;$('cIn').placeholder=ct().ph}
   setSync(syncState);
   const [nu,nl]=nextLesson();
-  const passed=u=>((S.tests||{})[u.id]||0)>=80;let here=UNITS.findIndex(u=>!passed(u));if(here<0)here=UNITS.length-1;
+  const passed=u=>((S.tests||{})[u.id]||0)>=80;
+  const bridgeSVG=(i,here)=>{const flip=i%2===1,done=i<here,me=i===here;
+    const P=flip?[[330,34],[250,58],[160,66],[78,92]]:[[70,34],[150,58],[240,66],[322,92]];
+    const water=`<path d="M-20 70 C70 40 150 96 230 66 S350 40 420 64" stroke="#bfe3ff" stroke-width="54" fill="none" stroke-linecap="round"/><path d="M-20 70 C70 40 150 96 230 66 S350 40 420 64" stroke="#d9efff" stroke-width="30" fill="none" stroke-linecap="round"/>
+     <path d="M30 62q14-6 28 0M200 78q14-6 28 0M300 54q14-6 28 0M110 74q12-5 24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
+    const grass=`<ellipse cx="${flip?392:8}" cy="104" rx="40" ry="16" fill="#9ad85a" opacity=".55"/><ellipse cx="${flip?8:392}" cy="22" rx="40" ry="14" fill="#9ad85a" opacity=".55"/>`;
+    const st=P.map(([x,y],k)=>`<ellipse cx="${x}" cy="${y+5}" rx="27" ry="11" fill="#000" opacity=".1"/><ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="${done?'#8fdcae':'#e7ebf2'}"/><ellipse cx="${x-6}" cy="${y-4}" rx="12" ry="4" fill="#fff" opacity=".6"/>`).join('');
+    const ch=me?`<g transform="translate(${P[1][0]-28} ${P[1][1]-62}) scale(.28)">${FCHAR(FR(),'happy').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`:'';
+    const lbl=`<text x="${flip?28:372}" y="${flip?30:108}" text-anchor="middle" font-family="Fredoka,Jua,sans-serif" font-weight="700" font-size="15" fill="${done?'#2fae64':'#8a93ad'}">${done?'✓':'UNIT '+(i+1)}</text>`;
+    return `<svg class="bridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${grass}${water}${st}${ch}</svg>`};let here=UNITS.findIndex(u=>!passed(u));if(here<0)here=UNITS.length-1;
   $('units').innerHTML=UNITS.map((u,ui)=>{
     const d=S.done[u.id]||0;
-    return `<div class="uRow ${passed(u)?"pass":""} ${ui===here?"here":""} ${ui<here?"past":""}"><div class="stoneCol" aria-hidden="true"><span class="stone">${passed(u)?"✓":ui+1}</span>${ui===here?`<span class="stoneMe">${FCHAR(FR(),"happy")}</span>`:""}</div><section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${UNITART(u)}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
+    return `<div class="uRow">${bridgeSVG(ui,here)}<section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${UNITART(u)}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
