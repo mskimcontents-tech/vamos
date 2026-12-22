@@ -237,6 +237,7 @@ small.rd{display:block;font-size:12px}
 #units .node.lock button{background:var(--card)!important;color:var(--soft);box-shadow:0 5px 0 var(--line)!important}
 #units .node.prog:not(.done) button{background:var(--bg)!important;color:var(--blue);box-shadow:none!important;border:3px solid var(--line)}
 .lEditBtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--soft);font:600 14px inherit;text-decoration:underline;cursor:pointer;min-height:40px}
+#units .uHead>.uEmo{background:var(--card);width:48px;height:48px;font-size:26px;border-radius:14px}
 </style>
 </head>
 <body data-p="hing">
@@ -502,9 +503,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912521"></script>
+<script src="config.js?v=1797912611"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912521"></script>
+<script src="shim.js?v=1797912611"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -934,6 +935,7 @@ async function push(){
   if(!ref)return;
   if(writing){pending=true;return}
   writing=true;
+  try{const sn=await ref.get();if(sn&&sn.exists){const ch=mergeAll(sn.data());if(ch&&started&&!L)try{renderHome()}catch(e){}}}catch(e){}
   try{await ref.set(JSON.parse(JSON.stringify(ALL)))}catch(e){}
   writing=false;
   if(pending){pending=false;push()}
@@ -963,7 +965,7 @@ async function initSync(){
     if(!started&&document.getElementById('intro').style.display!=='none')showIntro();
     r.onSnapshot(sn=>{
       if(!sn.exists)return;
-      if(!L&&mergeAll(sn.data())){if(started)renderHome();else showIntro()}
+      if(mergeAll(sn.data())&&!L){if(started)renderHome();else showIntro()}
     });
   }catch(e){clearTimeout(timer);setSync('local')}
 }
@@ -1230,7 +1232,7 @@ function renderHome(){
   const [nu,nl]=nextLesson();
   $('units').innerHTML=UNITS.map((u,ui)=>{
     const d=S.done[u.id]||0;
-    return `<section class="unit"><div class="uHead"><span class="uNo">${esc(S.lang==='en'?'UNIT':'단원')} ${ui+1}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
+    return `<section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${u.emo||''}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
@@ -1517,7 +1519,7 @@ function finish(){
 function ensureStones(){if(Array.isArray(S.stones))return;S.stones=Object.keys(S.sec||{}).filter(d=>S.sec[d]>=60).sort().map((d,i)=>({d,m:Math.round(S.sec[d]/60),k:'old',ts:new Date(d+'T12:00').getTime()+i}))}
 const LZ=[0,9,21,36,51];
 function ladTxt(){const en=S.lang==='en';return{title:en?'My ladder':'내 사다리',close:en?'Close':'닫기',btn:n=>en?`🪜 My ladder · ${n}`:`🪜 내 사다리 · ${n}칸`,
- zones:en?['Meadow','Sky','Above the clouds','High sky','Space']:['풀밭','하늘','구름 위','높은 하늘','우주'],from:n=>en?`from ${n}`:`${n}칸부터`,
+ zones:en?['Start','Sky','Clouds','High up','Space']:['출발','하늘','구름 위','더 높이','우주'],from:n=>en?`from ${n}`:`${n}칸부터`,
  rungs:en?'Rungs':'올라간 칸',min:en?'Total time':'총 공부',words:en?'Words':'외운 단어',streak:en?'Streak':'연속',now:en?'You are here!':'지금 여기!',none:en?'Finish a lesson to climb!':'레슨을 끝내면 한 칸 올라가요!',
  rev:en?'Review':'복습',old:en?'Studied':'공부한 날',les:(u,l)=>en?`${u} · Lesson ${l}`:`${u} · 레슨 ${l}`,minU:en?'min':'분',fmt:d=>{const [,m,dd]=d.split('-');return en?`${+m}/${+dd}`:`${+m}월 ${+dd}일`}}}
 function renderLadder(){
