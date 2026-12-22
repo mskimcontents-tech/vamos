@@ -133,7 +133,10 @@
   const errMsg = e => { const m = (e && e.message) || '';
     if (/invalid login/i.test(m)) return '이메일이나 비밀번호가 맞지 않아요.';
     if (/not confirmed/i.test(m)) return '메일함에서 가입 확인 링크를 먼저 눌러 주세요.';
-    if (/rate limit|too many|security purposes/i.test(m)) return '너무 여러 번 시도했어요. 잠시 후에 다시 해 주세요.';
+    const sec = (m.match(/after (\d+) seconds?/i) || [])[1];
+    if (sec) return `보안 때문에 ${sec}초 뒤에 다시 할 수 있어요.`;
+    if (/email.*rate limit|over_email_send_rate_limit/i.test(m + ' ' + (e && e.code))) return '지금은 메일을 더 보낼 수 없어요. 무료 메일은 한 시간에 몇 통만 보낼 수 있어요. 이미 가입했다면 비밀번호로 그냥 로그인하세요. 아니면 1시간쯤 뒤에 다시 해 주세요.';
+    if (/rate limit|too many/i.test(m)) return '짧은 시간에 너무 여러 번 시도했어요. 몇 분 뒤에 다시 해 주세요.';
     if (/password/i.test(m) && /6|short|weak/i.test(m)) return '비밀번호는 6자 이상이어야 해요.';
     return '문제가 생겼어요: ' + m; };
 
