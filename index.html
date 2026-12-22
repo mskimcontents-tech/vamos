@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913326"></script>
+<script src="config.js?v=1797913350"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913326"></script>
+<script src="shim.js?v=1797913350"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1512,7 +1512,7 @@ $('checkBtn').onclick=()=>{
   grade(ok);
 };
 function grade(ok){
-  const e=cur();phase='feedback';
+  const e=cur();phase='feedback';{const sk=$('skipSp');if(sk)sk.style.display='none'}
   const redo=!!e.answered;e.answered=true;
   if(e.k==='ma')sfx.ok();else ok?sfx.ok():sfx.bad();
   const first=!e.again;
