@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913662"></script>
+<script src="config.js?v=1797913860"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913662"></script>
+<script src="shim.js?v=1797913860"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1521,11 +1521,11 @@ function glossOf(tok){const k=norm(tok);if(!k)return null;
   if(tl==='ja'){const st=String(tok).replace(/(から|まで|を|は|が|に|で|と|も|の|へ|ね|よ|か)$/,'');const w1=ALLW.find(x=>x[0]===st);if(w1)return w1}
   return ALLW.find(x=>norm(x[0])===k)||ALLW.find(x=>norm(x[0]).split(' ').includes(k))||ALLW.find(x=>{const a=norm(x[0]);return a.length>2&&(k.startsWith(a)||a.startsWith(k))&&Math.abs(a.length-k.length)<=2})||null}
 function showGloss(el,item){const tok=item?item[0]:el.dataset.tok,g=item||glossOf(tok);
-  if(!g){document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const bb=$('gloss');if(bb)bb.style.display='none';say(tok);return}let b=$('gloss');if(!b){b=document.createElement('div');b.id='gloss';document.body.appendChild(b)}
+  if(!g){document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const bb=$('gloss');if(bb)bb.style.display='none';say(tok,false,true);return}let b=$('gloss');if(!b){b=document.createElement('div');b.id='gloss';document.body.appendChild(b)}
   document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
   b.innerHTML=`<b>${esc(tok)}</b>${g&&g[3]&&CJK()?`<small>${esc(g[3])}</small>`:''}<span>${g?esc(mean(g)):'🔊'}</span>`;
   b.style.display='block';const r=el.getBoundingClientRect();const bw=b.offsetWidth,bh=b.offsetHeight;
-  let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(innerWidth-bw-8,x));let y=r.top-bh-10;if(y<8)y=r.bottom+10;b.style.left=x+'px';b.style.top=y+'px';say(tok)}
+  let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(innerWidth-bw-8,x));let y=r.top-bh-10;if(y<8)y=r.bottom+10;b.style.left=x+'px';b.style.top=y+'px';say(tok,false,true)}
 document.addEventListener('click',e=>{const t0=e.target.closest('.tok');if(t0){e.stopPropagation();showGloss(t0);return}
   const op=typeof phase!=='undefined'&&phase==='feedback'&&e.target.closest('#lb .opt[data-v]');
   if(op){const v=op.dataset.v,it=ALLW.find(w=>w[0]===v)||ALLS.find(s=>s[0]===v);if(it){e.stopPropagation();showGloss(op,it);return}}const b=$('gloss');if(b&&b.style.display==='block'){b.style.display='none';document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'))}},true);
@@ -1664,13 +1664,13 @@ use('tts').then(x=>tts=x);
 use('dictation').then(x=>dict=x);
 let sayId=0,sayTimer=0;
 const spdLbl=()=>(S.spd||1)+'x';
-function say(text,slow){
+function say(text,slow,fast){
   const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=(slow?.45:.82)*(S.spd||1);u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
   const v=S.voice||'airy',id=++sayId;
   clearTimeout(sayTimer);
   try{speechSynthesis.cancel()}catch(e){}
   try{tts&&tts.stop&&Promise.resolve(tts.stop()).catch(()=>{})}catch(e){}
-  const tiny=String(text).replace(/[^\p{L}\p{N}]/gu,'').length<=3;
+  const tiny=fast||String(text).replace(/[^\p{L}\p{N}]/gu,'').length<=3;
   if(tts&&!tiny&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:(slow?.5:.92)*(S.spd||1)}).then(r=>{if(r===false&&id===sayId)fallback()}).catch(e=>{if(id===sayId&&!/abort|cancel|interrupt/i.test((e&&(e.code||e.message))||''))fallback()})}
   else{try{tts&&tts.stop()}catch(e){}fallback()}
 }
@@ -2104,7 +2104,7 @@ $('lb').addEventListener('click',ev=>{
   if(op){document.querySelectorAll('#lb .opt').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');sel=op.dataset.v;$('checkBtn').disabled=false;if(op.dataset.tapSay||e.k==='li')say(sel);return}
   const tile=ev.target.closest('.tile');
   if(tile&&e.k==='bu'){
-    if(tile.closest('#bank')){if(tile.classList.contains('used'))return;tile.classList.add('used');built.push(+tile.dataset.i);say(e.tiles[+tile.dataset.i])}
+    if(tile.closest('#bank')){if(tile.classList.contains('used'))return;tile.classList.add('used');built.push(+tile.dataset.i);say(e.tiles[+tile.dataset.i],false,true)}
     else{const i=+tile.dataset.i;built=built.filter(x=>x!==i);$('bank').querySelector(`[data-i="${i}"]`).classList.remove('used')}
     $('ansRow').innerHTML=built.map(i=>`<button class="tile" data-i="${i}">${esc(e.tiles[i])}</button>`).join('');
     $('checkBtn').disabled=!built.length;return;
