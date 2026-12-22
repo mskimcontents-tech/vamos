@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913860"></script>
+<script src="config.js?v=1797913948"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913860"></script>
+<script src="shim.js?v=1797913948"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2110,7 +2110,7 @@ $('lb').addEventListener('click',ev=>{
     $('checkBtn').disabled=!built.length;return;
   }
   if(ev.target.closest('#micBtn'))return micTap();
-  if(ev.target.closest('#skipSp')){stopMic();L.q.splice(L.pos,1);L.total=Math.max(1,L.total-1);showEx()}
+  if(ev.target.closest('#skipSp')){stopMic();const w=cur().w;let nx=null;try{nx=ALLW.includes(w)?wordEx(w,ALLW,'li'):ALLS.includes(w)?sentEx(w,ALLS):(ALLW.find(x=>x[0]===w[0])?wordEx(ALLW.find(x=>x[0]===w[0]),ALLW,'li'):null)}catch(e){}if(nx){L.q[L.pos]=nx}else{L.q.splice(L.pos,1);L.total=Math.max(1,L.total-1)}showEx()}
 });
 function matchTap(b){
   if(b.disabled)return;
