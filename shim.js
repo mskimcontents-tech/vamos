@@ -4,7 +4,7 @@
 (function () {
   const CFG = window.VAMOS_CONFIG || {};
   const MODE_KEY = 'yoho-auth-mode';
-  const APP_KEYS = ['yoho-study-v2', 'vamos-espanol-v1', 'yoho-english-v1'];
+  const APP_KEYS = ['yoho-hing-v1', 'yoho-study-v2', 'vamos-espanol-v1', 'yoho-english-v1'];
   const ok = window.supabase && CFG.supabaseUrl && CFG.supabaseAnonKey && !/YOUR/i.test(CFG.supabaseUrl + CFG.supabaseAnonKey);
   const sb = ok ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } }) : null;
 
