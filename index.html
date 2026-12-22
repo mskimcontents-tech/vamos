@@ -89,6 +89,103 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
 .climber .here{background:#fff;color:#1f2340;border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.climber svg{animation:none}}
 
+
+/* race + account + friends */
+.itop{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:8;display:flex;gap:8px;align-items:center}
+.itop .ilang{position:static}
+.acctW{position:relative}
+#intro .acct{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.9);color:#1f2340;font:700 14px "Noto Sans KR",sans-serif;box-shadow:0 4px 14px rgba(30,80,150,.18)}
+.acct .em{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;color:#1f2340;border-radius:18px;box-shadow:0 10px 30px rgba(20,40,90,.25);padding:8px;display:grid;gap:2px;font-family:"Noto Sans KR",sans-serif}
+.acMenu.hide{display:none}
+.acHead{font-size:12px;color:#6a6f8f;padding:8px 10px;border-bottom:1px solid #eef0f8;margin-bottom:4px;word-break:break-all}
+#intro .acMenu button{text-align:start;padding:10px;border-radius:12px;font-weight:700;font-size:15px;min-height:44px}
+#intro .acMenu button:hover{background:#f0f4ff}
+.hi{top:calc(70px + env(safe-area-inset-top))}
+.race{position:absolute;left:0;right:0;top:calc(128px + env(safe-area-inset-top));bottom:calc(17vh + 20px);z-index:4;display:flex;justify-content:safe center;align-items:stretch;gap:clamp(6px,3vw,36px);padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.race::-webkit-scrollbar{display:none}
+.lane{flex:0 0 clamp(92px,24vw,170px);display:flex;flex-direction:column;align-items:center;gap:4px;animation:pop .8s var(--d,0s) cubic-bezier(.2,1.5,.4,1) both;transition:opacity .4s,transform .4s}
+.lane.away{opacity:0;transform:scale(.85)}
+.lad{position:relative;flex:1;width:100%;min-height:160px}
+.lad .rungs{position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:8%;width:52%;border-left:7px solid #c98a4e;border-right:7px solid #c98a4e;border-radius:4px;background:repeating-linear-gradient(to top,transparent 0 26px,#e9b47a 26px 33px);box-shadow:0 3px 8px rgba(0,0,0,.15);opacity:.95}
+.lad.ghost{border:3px dashed rgba(255,255,255,.75);border-radius:24px;display:grid;place-items:center;min-height:120px;margin-top:auto;flex:0 0 46%}
+#intro .addF{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:#2a5fa6;font:700 36px/1 Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+#intro .racer{position:absolute;left:50%;width:100%;margin-left:-50%;transition:bottom 1s cubic-bezier(.3,1.3,.5,1),transform .8s cubic-bezier(.3,1.3,.5,1),opacity .3s;z-index:2}
+.racer .char{filter:drop-shadow(0 8px 6px rgba(20,60,10,.25));animation:bob 3s ease-in-out infinite}
+.lane:nth-child(2n) .racer .char{animation-delay:1.2s}
+.racer:hover .char{transform:translateY(-6px)}
+.racer.picked{z-index:9}
+.crown{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-8deg);font-size:28px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.lane .tag{background:#fff;color:#1f2340;border-radius:99px;padding:5px 14px;font-family:Fredoka,Jua;font-size:clamp(14px,2.6vw,19px);box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lane small{display:block;white-space:nowrap;font-family:"Noto Sans KR";font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,60,0,.6);text-align:center}
+.logo{bottom:calc(3vh + env(safe-area-inset-bottom));font-size:clamp(24px,5.5vw,44px)}
+.fMod{position:absolute;inset:0;z-index:20;background:rgba(5,10,30,.5);display:grid;place-items:center;padding:16px}
+.fMod.hide{display:none}
+.fBox{background:#fff;color:#1f2340;border-radius:24px;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;padding:20px;font-family:"Noto Sans KR",sans-serif}
+.fBox h3{margin:0 0 10px;font-family:Jua,Fredoka;font-size:24px}
+.fL{display:block;font-weight:700;font-size:14px;color:#5a6080;margin:12px 0 6px}
+#fName{width:100%;box-sizing:border-box;border:2px solid #dfe3f2;border-radius:14px;padding:12px;font:700 17px "Noto Sans KR",sans-serif;color:#1f2340}
+.fLooks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#intro .fLook,#intro .fDel{border:3px solid #eef0f8;border-radius:16px;padding:4px;background:#f7f9ff}
+#intro .fLook.on{border-color:#2a5fa6;background:#e8f0ff}
+#intro .fDel{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:13px}
+.fLangs{display:flex;flex-wrap:wrap;gap:8px}
+#intro .fLang{border:2px solid #dfe3f2;border-radius:99px;padding:8px 14px;font-weight:700;min-height:42px}
+#intro .fLang.on{background:#2a5fa6;border-color:#2a5fa6;color:#fff}
+.fErr{color:#d6336c;font-weight:700;min-height:1em;margin:10px 0 0}
+.fBtns{display:flex;gap:10px;margin-top:10px}
+#intro .fBtns button{flex:1;min-height:50px;border-radius:16px;font-weight:700;font-size:17px}
+#intro .fCancel{background:#eef0f8;color:#5a6080}#intro .fMake{background:#2a5fa6;color:#fff}
+/* home tiles */
+.tools{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+.tools .btn{min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:22px;padding:10px 8px;font-size:16px;line-height:1.2}
+.tools .btn .ti{font-size:24px;line-height:1}
+.tools .btn.tileS{background:var(--card);border:0;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.tools .btn .cnt{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:0 7px;font-size:13px;margin-left:2px}
+#instBtn{grid-column:1/-1;min-height:52px}
+.rd{font-size:.62em;font-weight:600;color:var(--soft);letter-spacing:.02em;margin-top:2px}
+small.rd{display:block;font-size:12px}
+.lList{display:grid;gap:8px}
+.lRow{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg);color:var(--ink);min-height:56px;font:inherit;text-align:start;cursor:pointer}
+.lRow.on{border-color:var(--blue);background:var(--card)}
+.lRow .fl{font-size:26px}.lRow .nm{flex:1;font-weight:700;font-size:17px}.lRow .st{font-size:13px;color:var(--soft);font-weight:700}
+
+.tipList{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.tipList li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:16px;font-size:17px;line-height:1.6;border:0}
+.tNum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#1a1300;display:grid;place-items:center;font-weight:800;font-size:15px;font-family:var(--fun,"Baloo 2"),Jua,sans-serif}
+.tMain{font-weight:600}
+.tEx{margin-top:8px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px}
+.tw{color:var(--blue2);font-weight:800}
+.tools .btn b{font-size:17px}.tools .btn small{font-size:12px;font-weight:600;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools .btn.tile1 small{opacity:.95}
+.spk.slow{font-size:22px!important}
+
+.tok{cursor:pointer;border-bottom:2px dotted color-mix(in srgb,var(--blue) 55%,transparent);border-radius:4px;padding:0 1px;transition:background .15s}
+.tok:hover,.tok.on{background:color-mix(in srgb,var(--sun) 45%,transparent)}
+#gloss{position:fixed;z-index:80;display:none;background:#1f2340;color:#fff;border-radius:14px;padding:8px 14px;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:"Noto Sans KR",sans-serif;pointer-events:none;text-align:center}
+#gloss b{display:block;font-size:17px}#gloss small{display:block;font-size:12px;opacity:.75}#gloss span{display:block;font-size:15px;color:#ffe27a;font-weight:700}
+
+.race{--lw:min(170px,max(78px,calc((100vw - 40px) / (var(--n,2) + .6) - 10px)))}
+.lane{flex:0 0 var(--lw)}
+.lane.addLane{flex:0 0 calc(var(--lw) * .6)}
+#intro .addF{width:52px;height:52px;font-size:30px}
+.lane .tag{font-size:clamp(13px,2.4vw,18px);padding:4px 10px}
+
+.node .ring{display:grid;place-items:center;padding:6px;border-radius:50%;background:conic-gradient(var(--ok,#3bb54a) var(--p),var(--line) 0)}
+.node.prog button{font-size:18px;box-shadow:0 0 0 4px var(--bg)}
+.node .pgT{font-size:12px;font-weight:800;color:var(--ok,#3bb54a);margin-top:-4px}
+#lb .opt[data-v]{position:relative}
+.optHint{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-top:2px}
+.opt.dim{opacity:.45}.opt.dim:hover{opacity:.8}
+
+@media (max-width:560px){
+ .scene{gap:6px}.scene .mascot{width:62px!important}
+ .bubble{gap:10px;padding:12px 12px}.scene.nw .bubble{padding:16px 12px}
+ .bubble .spk.slow{position:absolute;right:-8px;top:-16px;width:40px;height:40px;z-index:2}
+}
+#home .tools{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+#home .tools .btn{margin:0}
+.goalHead{flex-wrap:nowrap!important;white-space:nowrap}.goalHead span{white-space:nowrap}.goalEdit{white-space:nowrap;font-size:13px!important}
 </style>
 </head>
 <body data-p="hing">
@@ -108,8 +205,9 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
   <path d="M0 34Q50 4 100 34V100H0z" fill="url(#hG)"/><path d="M0 34Q50 4 100 34V100H0z" fill="url(#gr)"/>
   <path d="M0 34Q50 4 100 34" stroke="#b8ec7a" stroke-width=".8" fill="none" opacity=".7"/></svg>
  <div class="hi"><p id="who">누가 공부할까요?</p></div>
- <div class="ilang" role="group" aria-label="language"><button data-ilang="ko">한국어</button><button data-ilang="en">English</button></div>
- <div class="profiles" id="profiles"></div>
+ <div class="itop"><div class="acctW"><button class="acct" id="acctBtn" aria-haspopup="menu"></button><div class="acMenu hide" id="acMenu" role="menu"></div></div><div class="ilang" role="group" aria-label="language"><button data-ilang="ko">한국어</button><button data-ilang="en">English</button></div></div>
+ <div class="race" id="profiles"></div>
+ <div class="fMod hide" id="fMod"></div>
  <div class="logo">요호 &amp; 힝끼꼬꼬</div>
 </section>
 
@@ -196,13 +294,13 @@ body[data-p=hing]{--blue:#f59f00;--blue2:#c47c00;--hero:linear-gradient(150deg,#
     <div id="heroSol"></div>
   </section>
   <div class="tools">
-    <button class="btn" id="contBtn">계속하기</button>
-    <button class="btn ghost" id="revBtn">복습</button>
-    <button class="btn ghost" id="ladBtn">🪜 내 사다리</button>
+    <button class="btn tile1" id="contBtn">계속하기</button>
+    <button class="btn ghost tileS" id="revBtn">복습</button>
+    <button class="btn ghost tileS" id="ladBtn">사다리</button>
     <button class="btn ghost hide" id="instBtn">컴퓨터에 앱 설치</button>
   </div>
   <section class="me">
-    <div class="meStats" id="meStats"></div>
+    <div class="meStats hide" id="meStats"></div>
     <div class="cal">
       <div class="calHead"><button class="calNav" id="calPrev" aria-label="previous month">‹</button><b id="calTitle"></b><button class="calNav" id="calNext" aria-label="next month">›</button></div>
       <div class="calGrid" id="calGrid"></div>
@@ -492,11 +590,214 @@ const TIPS_EN={
 
 UNITS_ES.forEach(u=>u.ls=LONG_ES[u.id]||[]);
 UNITS_EN.forEach(u=>u.ls=(LONG_EN[u.id]||[]).map(x=>x.length<3?[x[0],x[1],x[1]]:x));
-const PROF={yoho:{name:'요호',lang:['영어','English'],tl:'en',units:UNITS_EN,tips:TIPS_EN},hing:{name:'힝끼꼬꼬',lang:['스페인어','Spanish'],tl:'es',units:UNITS_ES,tips:TIPS_ES}};
-let who='hing',UNITS=UNITS_ES,TIPS=TIPS_ES,ALLW=[],ALLS=[];
-const TL=()=>PROF[who].tl;
-function setCourse(k){who=k;UNITS=PROF[k].units;TIPS=PROF[k].tips;ALLW=UNITS.flatMap(u=>u.w);ALLS=UNITS.flatMap(u=>[...u.s,...u.ls]);document.body.dataset.p=k}
-setCourse('hing');
+/* ---------- extra courses: words/sentences [target, ko, en, reading?] ---------- */
+const META8=[['👋','인사','Greetings','#2d8fd6'],['☕','카페에서','At the café','#c2410c'],['🙋','자기소개','Introductions','#e0507e'],['🔢','숫자','Numbers','#7c3aed'],['🍎','음식','Food','#16a34a'],['👪','가족','Family','#db2777'],['🎨','색깔','Colors','#0891b2'],['🧭','길 찾기','Directions','#ca8a04']];
+function mkCourse(pre,titles,data,long,tips){
+  return data.map((d,i)=>({id:pre+(i+1),emo:META8[i][0],es:titles[i],ko:META8[i][1],en:META8[i][2],c:META8[i][3],w:d[0],s:d[1],ls:long[i]||[]}))
+    .map(u=>(TIPS_X[u.id]=tips[u.id.slice(pre.length)-1],u));
+}
+const TIPS_X={};
+
+/* ===== Japanese ===== */
+const UNITS_JA=mkCourse('ja',['あいさつ','カフェで','じこしょうかい','かず','たべもの','かぞく','いろ','みち'],[
+ [[['こんにちは','안녕하세요','hello','konnichiwa'],['おはよう','좋은 아침','good morning','ohayō'],['こんばんは','안녕하세요 (저녁)','good evening','konbanwa'],['さようなら','안녕히 가세요','goodbye','sayōnara'],['ありがとう','고마워요','thank you','arigatō'],['すみません','실례합니다, 죄송해요','excuse me, sorry','sumimasen'],['はい','네','yes','hai'],['いいえ','아니요','no','iie']],
+  [['こんにちは、げんきですか？','안녕하세요, 잘 지내요?','Hello, how are you?','konnichiwa, genki desu ka?'],['はい、げんきです。','네, 잘 지내요.','Yes, I\'m fine.','hai, genki desu.'],['ありがとうございます。','감사합니다.','Thank you very much.','arigatō gozaimasu.'],['おやすみなさい。','안녕히 주무세요.','Good night.','oyasumi nasai.'],['すみません、おそくなりました。','늦어서 죄송해요.','Sorry I\'m late.','sumimasen, osoku narimashita.'],['また あした。','내일 또 만나요.','See you tomorrow.','mata ashita.']]],
+ [[['コーヒー','커피','coffee','kōhī'],['おちゃ','차','tea','ocha'],['みず','물','water','mizu'],['ぎゅうにゅう','우유','milk','gyūnyū'],['パン','빵','bread','pan'],['ください','주세요','please give me','kudasai'],['いくら','얼마','how much','ikura'],['おかいけい','계산','the bill','okaikei']],
+  [['コーヒーを ください。','커피 주세요.','Coffee, please.','kōhī o kudasai.'],['みずを ください。','물 주세요.','Water, please.','mizu o kudasai.'],['いくらですか？','얼마예요?','How much is it?','ikura desu ka?'],['これは なんですか？','이건 뭐예요?','What is this?','kore wa nan desu ka?'],['おいしいです。','맛있어요.','It\'s delicious.','oishii desu.'],['おかいけい おねがいします。','계산해 주세요.','The bill, please.','okaikei onegai shimasu.']]],
+ [[['わたし','나, 저','I','watashi'],['あなた','당신','you','anata'],['なまえ','이름','name','namae'],['がくせい','학생','student','gakusei'],['かんこく','한국','Korea','kankoku'],['にほん','일본','Japan','nihon'],['〜じん','〜 사람','person from ~','~jin'],['よろしく','잘 부탁해요','nice to meet you','yoroshiku']],
+  [['はじめまして。','처음 뵙겠습니다.','Nice to meet you.','hajimemashite.'],['わたしは ヒユンです。','저는 휘윤이에요.','I am Hwiyoon.','watashi wa hyun desu.'],['かんこくじんです。','한국 사람이에요.','I\'m Korean.','kankokujin desu.'],['わたしは がくせいです。','저는 학생이에요.','I am a student.','watashi wa gakusei desu.'],['おなまえは？','이름이 뭐예요?','What\'s your name?','onamae wa?'],['よろしく おねがいします。','잘 부탁드립니다.','Pleased to meet you.','yoroshiku onegai shimasu.']]],
+ [[['いち','1, 하나','one','ichi'],['に','2, 둘','two','ni'],['さん','3, 셋','three','san'],['よん','4, 넷','four','yon'],['ご','5, 다섯','five','go'],['ろく','6, 여섯','six','roku'],['なな','7, 일곱','seven','nana'],['じゅう','10, 열','ten','jū']],
+  [['いま なんじですか？','지금 몇 시예요?','What time is it now?','ima nanji desu ka?'],['さんじです。','3시예요.','It\'s three o\'clock.','sanji desu.'],['なんさいですか？','몇 살이에요?','How old are you?','nansai desu ka?'],['にじゅうごさいです。','스물다섯 살이에요.','I\'m twenty-five.','nijūgo sai desu.'],['りんごを みっつ ください。','사과 세 개 주세요.','Three apples, please.','ringo o mittsu kudasai.'],['でんわばんごうは？','전화번호는요?','Your phone number?','denwa bangō wa?']]],
+ [[['ごはん','밥','rice, meal','gohan'],['りんご','사과','apple','ringo'],['たまご','달걀','egg','tamago'],['さかな','생선','fish','sakana'],['にく','고기','meat','niku'],['すし','초밥','sushi','sushi'],['すき','좋아해요','like','suki'],['たべます','먹어요','eat','tabemasu']],
+  [['すしが すきです。','초밥을 좋아해요.','I like sushi.','sushi ga suki desu.'],['にくを たべます。','고기를 먹어요.','I eat meat.','niku o tabemasu.'],['さかなは すきじゃないです。','생선은 안 좋아해요.','I don\'t like fish.','sakana wa suki ja nai desu.'],['いただきます。','잘 먹겠습니다.','Let\'s eat. (before meals)','itadakimasu.'],['ごちそうさまでした。','잘 먹었습니다.','Thanks for the meal.','gochisōsama deshita.'],['おなかが すきました。','배고파요.','I\'m hungry.','onaka ga sukimashita.']]],
+ [[['かぞく','가족','family','kazoku'],['おかあさん','어머니','mother','okāsan'],['おとうさん','아버지','father','otōsan'],['おねえさん','언니, 누나','older sister','onēsan'],['おにいさん','오빠, 형','older brother','onīsan'],['いもうと','여동생','younger sister','imōto'],['おとうと','남동생','younger brother','otōto'],['ともだち','친구','friend','tomodachi']],
+  [['かぞくは よにんです。','가족은 네 명이에요.','There are four in my family.','kazoku wa yonin desu.'],['あねが ひとり います。','언니가 한 명 있어요.','I have one older sister.','ane ga hitori imasu.'],['ははは やさしいです。','엄마는 다정해요.','My mother is kind.','haha wa yasashii desu.'],['ともだちと あそびます。','친구랑 놀아요.','I hang out with friends.','tomodachi to asobimasu.'],['ごきょうだいは いますか？','형제가 있어요?','Do you have siblings?','gokyōdai wa imasu ka?'],['おとうとは がくせいです。','남동생은 학생이에요.','My younger brother is a student.','otōto wa gakusei desu.']]],
+ [[['あか','빨강','red','aka'],['あお','파랑','blue','ao'],['しろ','하양','white','shiro'],['くろ','검정','black','kuro'],['きいろ','노랑','yellow','kiiro'],['みどり','초록','green','midori'],['いろ','색깔','color','iro'],['かわいい','귀여워요','cute','kawaii']],
+  [['あかい りんごです。','빨간 사과예요.','It\'s a red apple.','akai ringo desu.'],['そらは あおいです。','하늘은 파래요.','The sky is blue.','sora wa aoi desu.'],['なにいろが すきですか？','무슨 색을 좋아해요?','What color do you like?','nani iro ga suki desu ka?'],['しろが すきです。','하얀색을 좋아해요.','I like white.','shiro ga suki desu.'],['この ねこは くろいです。','이 고양이는 까매요.','This cat is black.','kono neko wa kuroi desu.'],['とても かわいいです。','정말 귀여워요.','It\'s very cute.','totemo kawaii desu.']]],
+ [[['えき','역','station','eki'],['みぎ','오른쪽','right','migi'],['ひだり','왼쪽','left','hidari'],['まっすぐ','똑바로','straight','massugu'],['どこ','어디','where','doko'],['ちかい','가까워요','near','chikai'],['とおい','멀어요','far','tōi'],['トイレ','화장실','restroom','toire']],
+  [['えきは どこですか？','역은 어디예요?','Where is the station?','eki wa doko desu ka?'],['まっすぐ いって ください。','똑바로 가세요.','Go straight.','massugu itte kudasai.'],['みぎに まがって ください。','오른쪽으로 도세요.','Turn right.','migi ni magatte kudasai.'],['トイレは どこですか？','화장실은 어디예요?','Where is the restroom?','toire wa doko desu ka?'],['ちかいですか？','가까워요?','Is it near?','chikai desu ka?'],['ここから とおいです。','여기서 멀어요.','It\'s far from here.','koko kara tōi desu.']]]
+],[
+ [['はじめまして、どうぞ よろしく おねがいします。','처음 뵙겠습니다, 잘 부탁드립니다.','Nice to meet you, I look forward to knowing you.','hajimemashite, dōzo yoroshiku onegai shimasu.'],['きょうは いい てんきですね。','오늘 날씨가 좋네요.','Nice weather today, isn\'t it?','kyō wa ii tenki desu ne.'],['また らいしゅう あいましょう。','다음 주에 또 만나요.','Let\'s meet again next week.','mata raishū aimashō.']],
+ [['ホットコーヒーを ひとつ ください。','따뜻한 커피 하나 주세요.','One hot coffee, please.','hotto kōhī o hitotsu kudasai.'],['ここで たべます。','여기서 먹을게요.','I\'ll eat here.','koko de tabemasu.'],['カードで はらっても いいですか？','카드로 계산해도 돼요?','Can I pay by card?','kādo de haratte mo ii desu ka?']],
+ [['わたしは かんこくから きました。','저는 한국에서 왔어요.','I came from Korea.','watashi wa kankoku kara kimashita.'],['にほんごを べんきょうしています。','일본어를 공부하고 있어요.','I am studying Japanese.','nihongo o benkyō shite imasu.'],['しゅみは りょうりです。','취미는 요리예요.','My hobby is cooking.','shumi wa ryōri desu.']],
+ [['いま ごご にじ はんです。','지금 오후 2시 반이에요.','It\'s 2:30 p.m. now.','ima gogo niji han desu.'],['この りんごは ひゃくえんです。','이 사과는 100엔이에요.','This apple is 100 yen.','kono ringo wa hyaku en desu.'],['わたしの へやは さんがいです。','제 방은 3층이에요.','My room is on the third floor.','watashi no heya wa sangai desu.']],
+ [['あさごはんに パンと たまごを たべます。','아침으로 빵이랑 달걀을 먹어요.','I eat bread and eggs for breakfast.','asagohan ni pan to tamago o tabemasu.'],['この ラーメンは とても おいしいです。','이 라멘 정말 맛있어요.','This ramen is very delicious.','kono rāmen wa totemo oishii desu.'],['からい ものは にがてです。','매운 건 잘 못 먹어요.','I\'m not good with spicy food.','karai mono wa nigate desu.']],
+ [['ちちは かいしゃいんで、ははは せんせいです。','아빠는 회사원이고 엄마는 선생님이에요.','My father is an office worker and my mother is a teacher.','chichi wa kaishain de, haha wa sensei desu.'],['あねと いっしょに りょこうを します。','언니랑 같이 여행해요.','I travel together with my older sister.','ane to issho ni ryokō o shimasu.'],['しゅうまつは かぞくと すごします。','주말은 가족이랑 보내요.','I spend weekends with my family.','shūmatsu wa kazoku to sugoshimasu.']],
+ [['あおい シャツと しろい くつを かいました。','파란 셔츠랑 하얀 신발을 샀어요.','I bought a blue shirt and white shoes.','aoi shatsu to shiroi kutsu o kaimashita.'],['さくらの はなは ピンクです。','벚꽃은 분홍색이에요.','Cherry blossoms are pink.','sakura no hana wa pinku desu.'],['この かばんの ほかの いろは ありますか？','이 가방 다른 색 있어요?','Do you have this bag in another color?','kono kaban no hoka no iro wa arimasu ka?']],
+ [['すみません、えきまで どうやって いきますか？','실례합니다, 역까지 어떻게 가요?','Excuse me, how do I get to the station?','sumimasen, eki made dōyatte ikimasu ka?'],['ふたつめの かどを ひだりに まがって ください。','두 번째 모퉁이에서 왼쪽으로 도세요.','Turn left at the second corner.','futatsume no kado o hidari ni magatte kudasai.'],['あるいて ごふんぐらいです。','걸어서 5분 정도예요.','It\'s about five minutes on foot.','aruite gofun gurai desu.']]
+],[
+ {ko:['일본어는 히라가나, 가타카나, 한자 세 가지 글자를 써요. 지금은 소리 나는 대로 읽는 히라가나부터 익혀요.','윗사람한테는 です·ます를 붙여서 말하면 공손해요.'],en:['Japanese uses hiragana, katakana and kanji. Start with hiragana.','Add です/ます to sound polite.']},
+ {ko:['〜を ください는 "〜 주세요"예요. を는 "~을/를"이에요.','가타카나는 외래어에 써요: コーヒー(커피), パン(빵).'],en:['〜を ください means "~, please".','Katakana is used for loanwords: コーヒー, パン.']},
+ {ko:['は는 "~은/는"이라는 뜻일 때 "와(wa)"로 읽어요.','나라 이름 뒤에 じん을 붙이면 "~ 사람"이에요: かんこくじん.'],en:['は is read "wa" when it marks the topic.','Country + じん = a person from there.']},
+ {ko:['4는 よん, 7은 なな라고 많이 말해요.','물건을 셀 때는 ひとつ, ふたつ, みっつ...를 써요.'],en:['4 is often よん and 7 is often なな.','Count objects with ひとつ, ふたつ, みっつ...']},
+ {ko:['〜が すきです는 "~을 좋아해요"예요. 좋아하는 대상 뒤에 が를 써요.','밥 먹기 전에는 いただきます, 먹은 뒤에는 ごちそうさまでした라고 해요.'],en:['〜が すきです = I like ~.','Say いただきます before and ごちそうさまでした after eating.']},
+ {ko:['내 가족을 남에게 말할 때는 はは(엄마), ちち(아빠), あね(언니)처럼 낮춰 말해요.','남의 가족은 おかあさん, おとうさん처럼 높여 말해요.'],en:['Your own family: はは, ちち, あね (humble).','Someone else\'s family: おかあさん, おとうさん (polite).']},
+ {ko:['あか, あお, しろ, くろ는 명사 앞에 올 때 い를 붙여요: あかい りんご.','"무슨 색"은 なにいろ예요.'],en:['Add い before a noun: あかい りんご.','なにいろ = what color.']},
+ {ko:['〜は どこですか？는 "~는 어디예요?"예요. 길 물을 때 정말 많이 써요.','길 물어보기 전에는 すみません으로 시작하면 좋아요.'],en:['〜は どこですか？ = Where is ~?','Start with すみません to be polite.']}
+]);
+
+/* ===== Chinese (Mandarin) ===== */
+const UNITS_ZH=mkCourse('zh',['问候','在咖啡店','自我介绍','数字','食物','家人','颜色','问路'],[
+ [[['你好','안녕하세요','hello','nǐ hǎo'],['早上好','좋은 아침이에요','good morning','zǎoshang hǎo'],['晚上好','안녕하세요 (저녁)','good evening','wǎnshang hǎo'],['再见','안녕히 가세요','goodbye','zàijiàn'],['谢谢','고마워요','thank you','xièxie'],['对不起','미안해요','sorry','duìbuqǐ'],['不客气','천만에요','you\'re welcome','bú kèqi'],['是','네, ~이다','yes, to be','shì']],
+  [['你好吗？','잘 지내요?','How are you?','nǐ hǎo ma?'],['我很好，谢谢。','잘 지내요, 고마워요.','I\'m fine, thanks.','wǒ hěn hǎo, xièxie.'],['你呢？','당신은요?','And you?','nǐ ne?'],['明天见！','내일 봐요!','See you tomorrow!','míngtiān jiàn!'],['对不起，我来晚了。','미안해요, 늦었어요.','Sorry, I\'m late.','duìbuqǐ, wǒ lái wǎn le.'],['晚安。','잘 자요.','Good night.','wǎn\'ān.']]],
+ [[['咖啡','커피','coffee','kāfēi'],['茶','차','tea','chá'],['水','물','water','shuǐ'],['牛奶','우유','milk','niúnǎi'],['面包','빵','bread','miànbāo'],['要','원해요, 주세요','want','yào'],['多少钱','얼마예요','how much','duōshao qián'],['一杯','한 잔','one cup','yì bēi']],
+  [['我要一杯咖啡。','커피 한 잔 주세요.','I\'d like a coffee.','wǒ yào yì bēi kāfēi.'],['请给我水。','물 좀 주세요.','Water, please.','qǐng gěi wǒ shuǐ.'],['多少钱？','얼마예요?','How much?','duōshao qián?'],['这是什么？','이건 뭐예요?','What is this?','zhè shì shénme?'],['很好喝。','맛있어요. (음료)','It tastes good.','hěn hǎohē.'],['买单！','계산해 주세요!','The bill, please!','mǎidān!']]],
+ [[['我','나','I','wǒ'],['你','너, 당신','you','nǐ'],['名字','이름','name','míngzi'],['叫','~라고 불리다','to be called','jiào'],['学生','학생','student','xuésheng'],['韩国人','한국 사람','Korean person','Hánguó rén'],['中国','중국','China','Zhōngguó'],['认识','알다, 만나다','to know, meet','rènshi']],
+  [['你叫什么名字？','이름이 뭐예요?','What\'s your name?','nǐ jiào shénme míngzi?'],['我叫休允。','저는 휘윤이라고 해요.','My name is Hwiyoon.','wǒ jiào Xiūyǔn.'],['我是韩国人。','저는 한국 사람이에요.','I\'m Korean.','wǒ shì Hánguó rén.'],['我是学生。','저는 학생이에요.','I\'m a student.','wǒ shì xuésheng.'],['认识你很高兴。','만나서 반가워요.','Nice to meet you.','rènshi nǐ hěn gāoxìng.'],['你是哪国人？','어느 나라 사람이에요?','Where are you from?','nǐ shì nǎ guó rén?']]],
+ [[['一','1, 하나','one','yī'],['二','2, 둘','two','èr'],['三','3, 셋','three','sān'],['四','4, 넷','four','sì'],['五','5, 다섯','five','wǔ'],['六','6, 여섯','six','liù'],['八','8, 여덟','eight','bā'],['十','10, 열','ten','shí']],
+  [['现在几点？','지금 몇 시예요?','What time is it?','xiànzài jǐ diǎn?'],['三点。','3시예요.','Three o\'clock.','sān diǎn.'],['你几岁？','몇 살이에요?','How old are you?','nǐ jǐ suì?'],['我二十五岁。','저는 스물다섯 살이에요.','I\'m twenty-five.','wǒ èrshíwǔ suì.'],['我要两个苹果。','사과 두 개 주세요.','I want two apples.','wǒ yào liǎng ge píngguǒ.'],['你的电话号码是多少？','전화번호가 뭐예요?','What\'s your phone number?','nǐ de diànhuà hàomǎ shì duōshao?']]],
+ [[['米饭','밥','rice','mǐfàn'],['苹果','사과','apple','píngguǒ'],['鸡蛋','달걀','egg','jīdàn'],['鱼','생선','fish','yú'],['肉','고기','meat','ròu'],['饺子','만두','dumplings','jiǎozi'],['喜欢','좋아하다','to like','xǐhuan'],['吃','먹다','to eat','chī']],
+  [['我喜欢吃饺子。','저는 만두를 좋아해요.','I like eating dumplings.','wǒ xǐhuan chī jiǎozi.'],['我不吃肉。','저는 고기를 안 먹어요.','I don\'t eat meat.','wǒ bù chī ròu.'],['你吃饭了吗？','밥 먹었어요?','Have you eaten?','nǐ chī fàn le ma?'],['很好吃！','정말 맛있어요!','It\'s delicious!','hěn hǎochī!'],['我饿了。','배고파요.','I\'m hungry.','wǒ è le.'],['不要辣。','맵지 않게 해 주세요.','Not spicy, please.','bú yào là.']]],
+ [[['家','집, 가족','home, family','jiā'],['妈妈','엄마','mom','māma'],['爸爸','아빠','dad','bàba'],['姐姐','언니, 누나','older sister','jiějie'],['哥哥','오빠, 형','older brother','gēge'],['妹妹','여동생','younger sister','mèimei'],['弟弟','남동생','younger brother','dìdi'],['朋友','친구','friend','péngyou']],
+  [['我家有四口人。','우리 가족은 네 명이에요.','There are four people in my family.','wǒ jiā yǒu sì kǒu rén.'],['我有一个姐姐。','언니가 한 명 있어요.','I have an older sister.','wǒ yǒu yí ge jiějie.'],['我妈妈很温柔。','우리 엄마는 다정해요.','My mom is gentle.','wǒ māma hěn wēnróu.'],['他是我的朋友。','그는 제 친구예요.','He is my friend.','tā shì wǒ de péngyou.'],['你有兄弟姐妹吗？','형제자매 있어요?','Do you have siblings?','nǐ yǒu xiōngdì jiěmèi ma?'],['我弟弟是学生。','제 남동생은 학생이에요.','My younger brother is a student.','wǒ dìdi shì xuésheng.']]],
+ [[['红色','빨간색','red','hóngsè'],['蓝色','파란색','blue','lánsè'],['白色','하얀색','white','báisè'],['黑色','검은색','black','hēisè'],['黄色','노란색','yellow','huángsè'],['绿色','초록색','green','lǜsè'],['颜色','색깔','color','yánsè'],['可爱','귀여워요','cute','kě\'ài']],
+  [['这是红色的苹果。','이건 빨간 사과예요.','This is a red apple.','zhè shì hóngsè de píngguǒ.'],['天空是蓝色的。','하늘은 파래요.','The sky is blue.','tiānkōng shì lánsè de.'],['你喜欢什么颜色？','무슨 색을 좋아해요?','What color do you like?','nǐ xǐhuan shénme yánsè?'],['我喜欢白色。','하얀색을 좋아해요.','I like white.','wǒ xǐhuan báisè.'],['这只猫是黑色的。','이 고양이는 까매요.','This cat is black.','zhè zhī māo shì hēisè de.'],['太可爱了！','너무 귀여워요!','So cute!','tài kě\'ài le!']]],
+ [[['地铁站','지하철역','subway station','dìtiě zhàn'],['右','오른쪽','right','yòu'],['左','왼쪽','left','zuǒ'],['一直走','쭉 가다','go straight','yìzhí zǒu'],['哪里','어디','where','nǎlǐ'],['近','가깝다','near','jìn'],['远','멀다','far','yuǎn'],['洗手间','화장실','restroom','xǐshǒujiān']],
+  [['地铁站在哪里？','지하철역은 어디예요?','Where is the subway station?','dìtiě zhàn zài nǎlǐ?'],['一直走。','쭉 가세요.','Go straight.','yìzhí zǒu.'],['往右拐。','오른쪽으로 도세요.','Turn right.','wǎng yòu guǎi.'],['洗手间在哪里？','화장실은 어디예요?','Where is the restroom?','xǐshǒujiān zài nǎlǐ?'],['远吗？','멀어요?','Is it far?','yuǎn ma?'],['很近。','아주 가까워요.','It\'s very close.','hěn jìn.']]]
+],[
+ [['你好，认识你很高兴。','안녕하세요, 만나서 반가워요.','Hello, nice to meet you.','nǐ hǎo, rènshi nǐ hěn gāoxìng.'],['今天天气很好。','오늘 날씨가 좋아요.','The weather is nice today.','jīntiān tiānqì hěn hǎo.'],['我们下个星期再见吧。','다음 주에 또 만나요.','Let\'s meet again next week.','wǒmen xià ge xīngqī zàijiàn ba.']],
+ [['我要一杯热咖啡，不要糖。','따뜻한 커피 한 잔, 설탕은 빼 주세요.','A hot coffee, no sugar.','wǒ yào yì bēi rè kāfēi, bú yào táng.'],['在这儿喝还是带走？','여기서 드세요, 가져가세요?','For here or to go?','zài zhèr hē háishi dài zǒu?'],['可以用手机付钱吗？','휴대폰으로 결제해도 돼요?','Can I pay by phone?','kěyǐ yòng shǒujī fù qián ma?']],
+ [['我从韩国来，现在住在美国。','한국에서 왔고 지금은 미국에 살아요.','I\'m from Korea and now live in the US.','wǒ cóng Hánguó lái, xiànzài zhù zài Měiguó.'],['我在学中文。','중국어를 배우고 있어요.','I\'m learning Chinese.','wǒ zài xué Zhōngwén.'],['我的爱好是做饭。','제 취미는 요리예요.','My hobby is cooking.','wǒ de àihào shì zuò fàn.']],
+ [['现在下午两点半。','지금 오후 2시 반이에요.','It\'s 2:30 p.m. now.','xiànzài xiàwǔ liǎng diǎn bàn.'],['这个苹果五块钱。','이 사과는 5위안이에요.','This apple is five yuan.','zhège píngguǒ wǔ kuài qián.'],['我住在三楼。','저는 3층에 살아요.','I live on the third floor.','wǒ zhù zài sān lóu.']],
+ [['早饭我吃面包和鸡蛋。','아침으로 빵이랑 달걀을 먹어요.','For breakfast I eat bread and eggs.','zǎofàn wǒ chī miànbāo hé jīdàn.'],['这家饭馆的饺子很好吃。','이 식당 만두가 맛있어요.','This restaurant\'s dumplings are delicious.','zhè jiā fànguǎn de jiǎozi hěn hǎochī.'],['我不太能吃辣的。','저는 매운 걸 잘 못 먹어요.','I can\'t really eat spicy food.','wǒ bú tài néng chī là de.']],
+ [['我爸爸是上班族，妈妈是老师。','아빠는 회사원이고 엄마는 선생님이에요.','My dad is an office worker and my mom is a teacher.','wǒ bàba shì shàngbān zú, māma shì lǎoshī.'],['我和姐姐一起去旅行。','언니랑 같이 여행 가요.','I go traveling with my older sister.','wǒ hé jiějie yìqǐ qù lǚxíng.'],['周末我跟家人在一起。','주말에는 가족이랑 함께 있어요.','On weekends I\'m with my family.','zhōumò wǒ gēn jiārén zài yìqǐ.']],
+ [['我买了蓝色的衬衫和白色的鞋。','파란 셔츠랑 하얀 신발을 샀어요.','I bought a blue shirt and white shoes.','wǒ mǎi le lánsè de chènshān hé báisè de xié.'],['红色在中国代表好运。','중국에서 빨간색은 행운을 뜻해요.','Red means good luck in China.','hóngsè zài Zhōngguó dàibiǎo hǎoyùn.'],['这个包有别的颜色吗？','이 가방 다른 색 있어요?','Does this bag come in other colors?','zhège bāo yǒu bié de yánsè ma?']],
+ [['请问，去地铁站怎么走？','실례지만, 지하철역 어떻게 가요?','Excuse me, how do I get to the subway?','qǐngwèn, qù dìtiě zhàn zěnme zǒu?'],['到第二个路口往左拐。','두 번째 사거리에서 왼쪽으로 도세요.','Turn left at the second intersection.','dào dì èr ge lùkǒu wǎng zuǒ guǎi.'],['走路大概五分钟。','걸어서 5분쯤 걸려요.','About five minutes on foot.','zǒulù dàgài wǔ fēnzhōng.']]
+],[
+ {ko:['중국어는 성조가 네 개예요. 같은 ma도 성조에 따라 엄마(mā), 말(mǎ)처럼 뜻이 달라져요.','문장 끝에 吗(ma)를 붙이면 "~요?" 같은 질문이 돼요.'],en:['Mandarin has four tones that change meaning.','Add 吗 at the end to make a yes/no question.']},
+ {ko:['我要 + 물건 = "~ 주세요/원해요"예요.','杯(bēi)는 "잔"을 세는 말이에요: 一杯咖啡.'],en:['我要 + item = I\'d like ~.','杯 counts cups: 一杯咖啡.']},
+ {ko:['我叫 + 이름 = "저는 ~라고 해요"예요.','是(shì)는 "~이다"예요: 我是学生.'],en:['我叫 + name = My name is ~.','是 means "to be": 我是学生.']},
+ {ko:['2는 셀 때 两(liǎng)을 써요: 两个苹果 (사과 두 개).','물건을 셀 때는 숫자 뒤에 个(ge) 같은 단위를 붙여요.'],en:['Use 两 for "two" when counting things.','Put a measure word like 个 after numbers.']},
+ {ko:['不(bù)를 동사 앞에 붙이면 "안 ~해요"예요: 我不吃肉.','你吃饭了吗？는 중국에서 인사처럼도 써요.'],en:['不 before a verb makes it negative.','你吃饭了吗？ is also a casual greeting.']},
+ {ko:['的(de)는 "~의"예요: 我的朋友 (내 친구).','가족처럼 가까운 사이는 的를 빼고 我妈妈라고도 해요.'],en:['的 shows possession: 我的朋友.','With close family, 的 is often dropped: 我妈妈.']},
+ {ko:['색깔 뒤에 色(sè)를 붙여요: 红色 (빨간색).','명사를 꾸밀 때는 的를 넣어요: 红色的苹果.'],en:['Colors end in 色: 红色.','Use 的 before the noun: 红色的苹果.']},
+ {ko:['在哪里？는 "어디에 있어요?"예요.','길 물을 때는 请问(실례지만)으로 시작하면 공손해요.'],en:['在哪里？ = Where is it?','Start with 请问 to be polite.']}
+]);
+
+/* ===== French ===== */
+const UNITS_FR=mkCourse('fr',['Salutations','Au café','Se présenter','Les nombres','La nourriture','La famille','Les couleurs','Les directions'],[
+ [[['bonjour','안녕하세요','hello'],['salut','안녕','hi'],['au revoir','안녕히 가세요','goodbye'],['bonsoir','안녕하세요 (저녁)','good evening'],['merci','고마워요','thank you'],['s\'il vous plaît','부탁해요','please'],['pardon','죄송해요, 실례해요','sorry, excuse me'],['oui','네','yes']],
+  [['Bonjour, comment ça va ?','안녕하세요, 어떻게 지내요?','Hello, how are you?'],['Ça va bien, merci.','잘 지내요, 고마워요.','I\'m fine, thanks.'],['Et toi ?','너는?','And you?'],['Merci beaucoup !','정말 고마워요!','Thank you very much!'],['Bonne nuit.','잘 자요.','Good night.'],['À demain !','내일 봐요!','See you tomorrow!']]],
+ [[['un café','커피 한 잔','a coffee'],['le thé','차','tea'],['l\'eau','물','water'],['le lait','우유','milk'],['le croissant','크루아상','croissant'],['je voudrais','~주세요 (공손하게)','I would like'],['combien','얼마','how much'],['l\'addition','계산서','the bill']],
+  [['Un café, s\'il vous plaît.','커피 한 잔 주세요.','A coffee, please.'],['Je voudrais un croissant.','크루아상 하나 주세요.','I\'d like a croissant.'],['C\'est combien ?','얼마예요?','How much is it?'],['De l\'eau, s\'il vous plaît.','물 좀 주세요.','Water, please.'],['C\'est délicieux !','맛있어요!','It\'s delicious!'],['L\'addition, s\'il vous plaît.','계산서 주세요.','The bill, please.']]],
+ [[['je','나','I'],['tu','너','you'],['je m\'appelle','내 이름은 ~예요','my name is'],['je suis','나는 ~이에요','I am'],['coréenne','한국 사람 (여자)','Korean (woman)'],['étudiant','학생 (남자)','student (male)'],['enchanté','반가워요','nice to meet you'],['j\'habite','~에 살아요','I live']],
+  [['Je m\'appelle Hwiyoon.','제 이름은 휘윤이에요.','My name is Hwiyoon.'],['Je suis coréenne.','저는 한국 사람이에요. (여자)','I\'m Korean. (woman)'],['J\'habite aux États-Unis.','저는 미국에 살아요.','I live in the United States.'],['Tu t\'appelles comment ?','이름이 뭐야?','What\'s your name?'],['Enchanté !','반가워요!','Nice to meet you!'],['Je suis étudiante.','저는 학생이에요. (여자)','I\'m a student. (woman)']]],
+ [[['un','1, 하나','one'],['deux','2, 둘','two'],['trois','3, 셋','three'],['quatre','4, 넷','four'],['cinq','5, 다섯','five'],['six','6, 여섯','six'],['sept','7, 일곱','seven'],['dix','10, 열','ten']],
+  [['Quelle heure est-il ?','몇 시예요?','What time is it?'],['Il est trois heures.','3시예요.','It\'s three o\'clock.'],['Tu as quel âge ?','몇 살이야?','How old are you?'],['J\'ai vingt-cinq ans.','저는 스물다섯 살이에요.','I\'m twenty-five.'],['Deux pommes, s\'il vous plaît.','사과 두 개 주세요.','Two apples, please.'],['J\'ai deux sœurs.','저는 자매가 두 명 있어요.','I have two sisters.']]],
+ [[['le pain','빵','bread'],['la pomme','사과','apple'],['l\'œuf','달걀','egg'],['le poisson','생선','fish'],['la viande','고기','meat'],['le fromage','치즈','cheese'],['j\'aime','좋아해요','I like'],['manger','먹다','to eat']],
+  [['J\'aime le fromage.','저는 치즈를 좋아해요.','I like cheese.'],['Je n\'aime pas le poisson.','생선은 안 좋아해요.','I don\'t like fish.'],['Tu aimes les pommes ?','사과 좋아해?','Do you like apples?'],['J\'ai faim.','배고파요.','I\'m hungry.'],['Bon appétit !','맛있게 드세요!','Enjoy your meal!'],['Je mange du pain.','저는 빵을 먹어요.','I eat bread.']]],
+ [[['la famille','가족','family'],['la mère','어머니','mother'],['le père','아버지','father'],['la sœur','자매 (언니, 여동생)','sister'],['le frère','형제 (오빠, 남동생)','brother'],['l\'ami','친구 (남자)','friend (male)'],['l\'amie','친구 (여자)','friend (female)'],['les parents','부모님','parents']],
+  [['Voici ma famille.','이게 우리 가족이에요.','This is my family.'],['J\'ai une sœur.','저는 언니가 한 명 있어요.','I have a sister.'],['Ma mère est gentille.','우리 엄마는 다정해요.','My mother is kind.'],['Mon père travaille beaucoup.','아빠는 일을 많이 해요.','My father works a lot.'],['C\'est mon amie.','제 친구예요. (여자)','She\'s my friend.'],['Tu as des frères ?','형제 있어?','Do you have brothers?']]],
+ [[['rouge','빨간색','red'],['bleu','파란색','blue'],['blanc','하얀색','white'],['noir','검은색','black'],['jaune','노란색','yellow'],['vert','초록색','green'],['la couleur','색깔','color'],['joli','예쁜','pretty']],
+  [['La pomme est rouge.','사과는 빨개요.','The apple is red.'],['Le ciel est bleu.','하늘은 파래요.','The sky is blue.'],['Quelle est ta couleur préférée ?','가장 좋아하는 색이 뭐야?','What\'s your favorite color?'],['J\'aime le vert.','저는 초록색을 좋아해요.','I like green.'],['Le chat est noir.','고양이가 까매요.','The cat is black.'],['C\'est très joli !','정말 예뻐요!','It\'s very pretty!']]],
+ [[['la gare','기차역','train station'],['à droite','오른쪽으로','to the right'],['à gauche','왼쪽으로','to the left'],['tout droit','쭉 직진','straight ahead'],['où','어디','where'],['près','가까이','near'],['loin','멀리','far'],['les toilettes','화장실','restroom']],
+  [['Où est la gare ?','기차역은 어디예요?','Where is the station?'],['Allez tout droit.','쭉 가세요.','Go straight ahead.'],['Tournez à droite.','오른쪽으로 도세요.','Turn right.'],['Où sont les toilettes ?','화장실은 어디예요?','Where is the restroom?'],['C\'est loin ?','멀어요?','Is it far?'],['C\'est tout près.','아주 가까워요.','It\'s very close.']]]
+],[
+ [['Bonjour madame, je suis ravie de vous rencontrer.','안녕하세요, 만나서 정말 반가워요.','Hello madam, I\'m delighted to meet you.'],['Il fait beau aujourd\'hui.','오늘 날씨가 좋아요.','The weather is nice today.'],['On se voit la semaine prochaine.','다음 주에 봐요.','See you next week.']],
+ [['Je voudrais un café au lait et un croissant.','카페오레 한 잔이랑 크루아상 하나 주세요.','I\'d like a coffee with milk and a croissant.'],['C\'est pour emporter.','가져갈게요.','It\'s to go.'],['Je peux payer par carte ?','카드로 계산해도 돼요?','Can I pay by card?']],
+ [['Je viens de Corée et j\'habite aux États-Unis.','한국에서 왔고 미국에 살아요.','I\'m from Korea and I live in the US.'],['J\'apprends le français.','프랑스어를 배우고 있어요.','I\'m learning French.'],['J\'aime cuisiner et voyager.','요리하고 여행하는 걸 좋아해요.','I like cooking and traveling.']],
+ [['Il est deux heures et demie.','2시 반이에요.','It\'s half past two.'],['Le croissant coûte deux euros.','크루아상은 2유로예요.','The croissant costs two euros.'],['J\'habite au troisième étage.','저는 4층에 살아요. (프랑스식 3층)','I live on the third floor (European).']],
+ [['Le matin, je mange du pain et des œufs.','아침에 빵이랑 달걀을 먹어요.','In the morning I eat bread and eggs.'],['Ce restaurant est vraiment bon.','이 식당 정말 맛있어요.','This restaurant is really good.'],['Je ne mange pas de viande.','저는 고기를 안 먹어요.','I don\'t eat meat.']],
+ [['Mon père est ingénieur et ma mère est professeure.','아빠는 엔지니어고 엄마는 선생님이에요.','My father is an engineer and my mother is a teacher.'],['Je voyage souvent avec ma sœur.','언니랑 자주 여행해요.','I often travel with my sister.'],['Le week-end, je reste avec ma famille.','주말에는 가족이랑 있어요.','On weekends I stay with my family.']],
+ [['J\'ai acheté une chemise bleue et des chaussures blanches.','파란 셔츠랑 하얀 신발을 샀어요.','I bought a blue shirt and white shoes.'],['Les feuilles sont jaunes en automne.','가을에는 잎이 노래요.','The leaves are yellow in autumn.'],['Vous l\'avez dans une autre couleur ?','다른 색도 있어요?','Do you have it in another color?']],
+ [['Excusez-moi, comment aller à la gare ?','실례합니다, 기차역은 어떻게 가요?','Excuse me, how do I get to the station?'],['Prenez la deuxième rue à gauche.','두 번째 길에서 왼쪽으로 가세요.','Take the second street on the left.'],['C\'est à cinq minutes à pied.','걸어서 5분이에요.','It\'s five minutes on foot.']]
+],[
+ {ko:['프랑스어는 단어 끝 자음을 보통 읽지 않아요: salut는 "살뤼".','친한 사이에는 tu, 처음 보는 사람이나 어른한테는 vous를 써요.'],en:['Final consonants are usually silent: salut = "sa-lü".','tu is informal, vous is polite.']},
+ {ko:['Je voudrais는 "~하고 싶어요"를 공손하게 말하는 표현이에요. 주문할 때 좋아요.','물음표 앞에 한 칸을 띄우는 게 프랑스식이에요: C\'est combien ?'],en:['Je voudrais is the polite way to order.','French puts a space before ? and !']},
+ {ko:['명사에 남성, 여성이 있어요: étudiant(남) / étudiante(여).','국적도 여성이면 바뀌어요: coréen → coréenne.'],en:['Nouns have gender: étudiant / étudiante.','Nationalities change too: coréen → coréenne.']},
+ {ko:['나이는 avoir(가지다)를 써서 "~살을 가지고 있어요"라고 해요: J\'ai 25 ans.','시간은 Il est ○ heures예요.'],en:['Age uses avoir: J\'ai 25 ans.','Time: Il est ○ heures.']},
+ {ko:['좋아하는 걸 말할 때는 le, la, les를 붙여요: J\'aime le fromage.','"안 ~해요"는 ne ... pas로 동사를 감싸요: Je n\'aime pas.'],en:['Use le/la/les after aimer.','Negative wraps the verb: ne ... pas.']},
+ {ko:['"나의"는 뒤 명사에 따라 mon(남), ma(여), mes(복수)로 바뀌어요.','sœur는 언니, 여동생 다 돼요. 나누고 싶으면 grande sœur, petite sœur.'],en:['my = mon / ma / mes.','grande sœur = older, petite sœur = younger.']},
+ {ko:['색깔은 보통 명사 뒤에 와요: une chemise bleue.','여성 명사 뒤에서는 색깔에 e가 붙어요: bleu → bleue.'],en:['Colors usually go after the noun.','Add -e for feminine nouns: bleu → bleue.']},
+ {ko:['Où est ~ ?는 "~는 어디예요?"예요.','길 물을 때 Excusez-moi로 시작하면 공손해요.'],en:['Où est ~ ? = Where is ~?','Start with Excusez-moi.']}
+]);
+
+/* ===== German ===== */
+const UNITS_DE=mkCourse('de',['Begrüßung','Im Café','Vorstellen','Zahlen','Essen','Familie','Farben','Wegbeschreibung'],[
+ [[['hallo','안녕하세요','hello'],['guten Morgen','좋은 아침이에요','good morning'],['guten Abend','안녕하세요 (저녁)','good evening'],['tschüss','안녕 (헤어질 때)','bye'],['danke','고마워요','thank you'],['bitte','부탁해요, 천만에요','please, you\'re welcome'],['Entschuldigung','실례합니다, 죄송해요','excuse me, sorry'],['ja','네','yes']],
+  [['Hallo, wie geht\'s?','안녕, 어떻게 지내?','Hi, how are you?'],['Gut, danke.','잘 지내요, 고마워요.','Good, thanks.'],['Und dir?','너는?','And you?'],['Vielen Dank!','정말 고마워요!','Thanks a lot!'],['Gute Nacht.','잘 자요.','Good night.'],['Bis morgen!','내일 봐요!','See you tomorrow!']]],
+ [[['der Kaffee','커피','coffee'],['der Tee','차','tea'],['das Wasser','물','water'],['die Milch','우유','milk'],['der Kuchen','케이크','cake'],['ich hätte gern','~주세요 (공손하게)','I\'d like'],['wie viel','얼마','how much'],['die Rechnung','계산서','the bill']],
+  [['Einen Kaffee, bitte.','커피 한 잔 주세요.','A coffee, please.'],['Ich hätte gern einen Tee.','차 한 잔 주세요.','I\'d like a tea.'],['Wie viel kostet das?','이거 얼마예요?','How much is this?'],['Ein Wasser, bitte.','물 한 잔 주세요.','A water, please.'],['Das ist lecker!','맛있어요!','That\'s tasty!'],['Die Rechnung, bitte.','계산서 주세요.','The bill, please.']]],
+ [[['ich','나','I'],['du','너','you'],['ich heiße','내 이름은 ~예요','my name is'],['ich bin','나는 ~이에요','I am'],['Koreanerin','한국 사람 (여자)','Korean (woman)'],['Studentin','학생 (여자)','student (female)'],['freut mich','반가워요','nice to meet you'],['ich wohne','~에 살아요','I live']],
+  [['Ich heiße Hwiyoon.','제 이름은 휘윤이에요.','My name is Hwiyoon.'],['Ich bin Koreanerin.','저는 한국 사람이에요. (여자)','I\'m Korean. (woman)'],['Ich wohne in Amerika.','저는 미국에 살아요.','I live in America.'],['Wie heißt du?','이름이 뭐야?','What\'s your name?'],['Freut mich!','반가워요!','Nice to meet you!'],['Woher kommst du?','어디서 왔어?','Where are you from?']]],
+ [[['eins','1, 하나','one'],['zwei','2, 둘','two'],['drei','3, 셋','three'],['vier','4, 넷','four'],['fünf','5, 다섯','five'],['sechs','6, 여섯','six'],['sieben','7, 일곱','seven'],['zehn','10, 열','ten']],
+  [['Wie spät ist es?','몇 시예요?','What time is it?'],['Es ist drei Uhr.','3시예요.','It\'s three o\'clock.'],['Wie alt bist du?','몇 살이야?','How old are you?'],['Ich bin fünfundzwanzig.','저는 스물다섯 살이에요.','I\'m twenty-five.'],['Zwei Äpfel, bitte.','사과 두 개 주세요.','Two apples, please.'],['Ich habe zwei Schwestern.','저는 자매가 두 명 있어요.','I have two sisters.']]],
+ [[['das Brot','빵','bread'],['der Apfel','사과','apple'],['das Ei','달걀','egg'],['der Fisch','생선','fish'],['das Fleisch','고기','meat'],['der Käse','치즈','cheese'],['ich mag','좋아해요','I like'],['essen','먹다','to eat']],
+  [['Ich mag Käse.','저는 치즈를 좋아해요.','I like cheese.'],['Ich esse kein Fleisch.','저는 고기를 안 먹어요.','I don\'t eat meat.'],['Magst du Äpfel?','사과 좋아해?','Do you like apples?'],['Ich habe Hunger.','배고파요.','I\'m hungry.'],['Guten Appetit!','맛있게 드세요!','Enjoy your meal!'],['Das Brot ist frisch.','빵이 신선해요.','The bread is fresh.']]],
+ [[['die Familie','가족','family'],['die Mutter','어머니','mother'],['der Vater','아버지','father'],['die Schwester','자매 (언니, 여동생)','sister'],['der Bruder','형제 (오빠, 남동생)','brother'],['die Freundin','친구 (여자)','friend (female)'],['der Freund','친구 (남자)','friend (male)'],['die Eltern','부모님','parents']],
+  [['Das ist meine Familie.','이게 우리 가족이에요.','This is my family.'],['Ich habe eine Schwester.','저는 언니가 한 명 있어요.','I have a sister.'],['Meine Mutter ist nett.','우리 엄마는 다정해요.','My mother is kind.'],['Mein Vater arbeitet viel.','아빠는 일을 많이 해요.','My father works a lot.'],['Sie ist meine Freundin.','그녀는 제 친구예요.','She is my friend.'],['Hast du Geschwister?','형제자매 있어?','Do you have siblings?']]],
+ [[['rot','빨간색','red'],['blau','파란색','blue'],['weiß','하얀색','white'],['schwarz','검은색','black'],['gelb','노란색','yellow'],['grün','초록색','green'],['die Farbe','색깔','color'],['schön','예쁜','beautiful']],
+  [['Der Apfel ist rot.','사과는 빨개요.','The apple is red.'],['Der Himmel ist blau.','하늘은 파래요.','The sky is blue.'],['Was ist deine Lieblingsfarbe?','가장 좋아하는 색이 뭐야?','What\'s your favorite color?'],['Ich mag Grün.','저는 초록색을 좋아해요.','I like green.'],['Die Katze ist schwarz.','고양이가 까매요.','The cat is black.'],['Das ist sehr schön!','정말 예뻐요!','That\'s very beautiful!']]],
+ [[['der Bahnhof','기차역','train station'],['rechts','오른쪽','right'],['links','왼쪽','left'],['geradeaus','쭉 직진','straight ahead'],['wo','어디','where'],['nah','가까운','near'],['weit','먼','far'],['die Toilette','화장실','restroom']],
+  [['Wo ist der Bahnhof?','기차역은 어디예요?','Where is the station?'],['Gehen Sie geradeaus.','쭉 가세요.','Go straight ahead.'],['Biegen Sie rechts ab.','오른쪽으로 도세요.','Turn right.'],['Wo ist die Toilette?','화장실은 어디예요?','Where is the restroom?'],['Ist es weit?','멀어요?','Is it far?'],['Es ist ganz nah.','아주 가까워요.','It\'s very close.']]]
+],[
+ [['Guten Tag, freut mich, Sie kennenzulernen.','안녕하세요, 만나서 반가워요.','Good day, nice to meet you.'],['Heute ist das Wetter schön.','오늘 날씨가 좋아요.','The weather is nice today.'],['Wir sehen uns nächste Woche.','다음 주에 봐요.','See you next week.']],
+ [['Ich hätte gern einen Kaffee mit Milch.','우유 넣은 커피 한 잔 주세요.','I\'d like a coffee with milk.'],['Zum Mitnehmen, bitte.','가져갈게요.','To go, please.'],['Kann ich mit Karte zahlen?','카드로 계산해도 돼요?','Can I pay by card?']],
+ [['Ich komme aus Korea und wohne in Amerika.','한국에서 왔고 미국에 살아요.','I\'m from Korea and live in America.'],['Ich lerne Deutsch.','독일어를 배우고 있어요.','I\'m learning German.'],['Ich koche und reise gern.','요리하고 여행하는 걸 좋아해요.','I like cooking and traveling.']],
+ [['Es ist halb drei.','2시 반이에요.','It\'s half past two.'],['Der Kuchen kostet drei Euro.','케이크는 3유로예요.','The cake costs three euros.'],['Ich wohne im dritten Stock.','저는 4층에 살아요. (독일식 3층)','I live on the third floor (European).']],
+ [['Zum Frühstück esse ich Brot und Eier.','아침으로 빵이랑 달걀을 먹어요.','For breakfast I eat bread and eggs.'],['Dieses Restaurant ist sehr gut.','이 식당 정말 좋아요.','This restaurant is very good.'],['Ich trinke keinen Kaffee am Abend.','저녁엔 커피를 안 마셔요.','I don\'t drink coffee in the evening.']],
+ [['Mein Vater ist Ingenieur und meine Mutter ist Lehrerin.','아빠는 엔지니어고 엄마는 선생님이에요.','My father is an engineer and my mother is a teacher.'],['Ich reise oft mit meiner Schwester.','언니랑 자주 여행해요.','I often travel with my sister.'],['Am Wochenende bin ich bei meiner Familie.','주말에는 가족이랑 있어요.','On weekends I\'m with my family.']],
+ [['Ich habe ein blaues Hemd und weiße Schuhe gekauft.','파란 셔츠랑 하얀 신발을 샀어요.','I bought a blue shirt and white shoes.'],['Im Herbst sind die Blätter gelb.','가을에는 잎이 노래요.','In autumn the leaves are yellow.'],['Haben Sie das in einer anderen Farbe?','다른 색도 있어요?','Do you have this in another color?']],
+ [['Entschuldigung, wie komme ich zum Bahnhof?','실례합니다, 기차역은 어떻게 가요?','Excuse me, how do I get to the station?'],['Nehmen Sie die zweite Straße links.','두 번째 길에서 왼쪽으로 가세요.','Take the second street on the left.'],['Das sind fünf Minuten zu Fuß.','걸어서 5분이에요.','It\'s five minutes on foot.']]
+],[
+ {ko:['독일어 명사는 항상 대문자로 시작해요: der Kaffee, das Wasser.','친한 사이는 du, 처음 보는 사람이나 어른한테는 Sie를 써요.'],en:['All German nouns start with a capital letter.','du is informal, Sie is polite.']},
+ {ko:['명사마다 der(남), die(여), das(중성)가 정해져 있어요. 단어랑 같이 외우면 좋아요.','Ich hätte gern은 주문할 때 쓰는 공손한 표현이에요.'],en:['Each noun has der, die or das. Learn them together.','Ich hätte gern is polite for ordering.']},
+ {ko:['여성이면 직업이나 국적 뒤에 -in이 붙어요: Student → Studentin.','ß는 ss처럼 읽어요: heiße = "하이세".'],en:['Add -in for women: Student → Studentin.','ß sounds like ss.']},
+ {ko:['21은 "하나 그리고 스물"이라고 거꾸로 말해요: einundzwanzig.','halb drei는 "3시까지 반", 즉 2시 반이에요!'],en:['21 = einundzwanzig ("one-and-twenty").','halb drei means 2:30, not 3:30!']},
+ {ko:['명사 앞의 kein은 "~을 안 / 없어요"예요: Ich esse kein Fleisch.','Ich mag + 명사 = "~을 좋아해요".'],en:['kein negates nouns: kein Fleisch.','Ich mag + noun = I like ~.']},
+ {ko:['"나의"는 mein(남, 중성), meine(여)로 바뀌어요.','Geschwister는 형제자매를 한꺼번에 부르는 말이에요.'],en:['my = mein / meine.','Geschwister = siblings.']},
+ {ko:['ä, ö, ü는 움라우트예요. ü는 입을 "우" 모양으로 하고 "이"라고 말해요.','색깔이 명사 앞에 오면 끝이 바뀌어요: blau → ein blaues Hemd.'],en:['ä, ö, ü are umlauts.','Colors before nouns take endings: ein blaues Hemd.']},
+ {ko:['Wo ist ~?는 "~는 어디예요?"예요.','길 물을 때는 Entschuldigung으로 시작하면 공손해요.'],en:['Wo ist ~? = Where is ~?','Start with Entschuldigung.']}
+]);
+
+const COURSES={
+ en:{ko:'영어',en:'English',flag:'🇺🇸',units:UNITS_EN,tips:TIPS_EN,bcp:'en-US',hi:'Hello!',hello:"Hi! How are you? Let's learn English."},
+ es:{ko:'스페인어',en:'Spanish',flag:'🇪🇸',units:UNITS_ES,tips:TIPS_ES,bcp:'es-ES',hi:'¡Hola!',hello:'¡Hola! ¿Cómo estás? Vamos a aprender español.'},
+ ja:{ko:'일본어',en:'Japanese',flag:'🇯🇵',units:UNITS_JA,tips:TIPS_X,bcp:'ja-JP',hi:'こんにちは!',hello:'こんにちは！いっしょに にほんごを べんきょうしましょう。',cjk:1},
+ zh:{ko:'중국어',en:'Chinese',flag:'🇨🇳',units:UNITS_ZH,tips:TIPS_X,bcp:'zh-CN',hi:'你好!',hello:'你好！我们一起学中文吧。',cjk:1},
+ fr:{ko:'프랑스어',en:'French',flag:'🇫🇷',units:UNITS_FR,tips:TIPS_X,bcp:'fr-FR',hi:'Bonjour !',hello:'Bonjour ! Ça va ? Apprenons le français.'},
+ de:{ko:'독일어',en:'German',flag:'🇩🇪',units:UNITS_DE,tips:TIPS_X,bcp:'de-DE',hi:'Hallo!',hello:"Hallo! Wie geht's? Lass uns Deutsch lernen."}};
+const LORDER=['en','es','ja','zh','fr','de'];
+const DEF_FR=()=>[{id:'yoho',name:'요호',kind:'yoho',hue:0,base:'en',langs:['en'],cur:'en'},{id:'hing',name:'힝끼꼬꼬',kind:'hing',hue:0,base:'es',langs:['es'],cur:'es'}];
+let who='hing',fid='hing',tl='es',UNITS=UNITS_ES,TIPS=TIPS_ES,ALLW=[],ALLS=[];
+const TL=()=>tl;
+const CJK=()=>!!COURSES[tl].cjk;
+const slotOf=(f,l)=>l===f.base?f.id:f.id+'~'+l;
+const FR=()=>ALL.friends.find(f=>f.id===fid)||ALL.friends[0];
+function setCourse(id,l){
+  const f=ALL.friends.find(x=>x.id===id)||ALL.friends[0];
+  fid=f.id;who=f.kind;tl=l||f.cur||f.base;if(!COURSES[tl])tl=f.base;
+  if(!f.langs.includes(tl))f.langs.push(tl);f.cur=tl;
+  const c=COURSES[tl];UNITS=c.units;TIPS=c.tips;ALLW=UNITS.flatMap(u=>u.w);ALLS=UNITS.flatMap(u=>[...u.s,...u.ls]);
+  document.body.dataset.p=who;document.body.dataset.tl=tl;document.body.dataset.bcp=c.bcp;
+  const k=slotOf(f,tl);if(!ALL.p[k])ALL.p[k]=Object.assign(fresh(),{lang:iLang(),onboarded:!!(ALL.p[f.id]&&ALL.p[f.id].onboarded),goalMin:(ALL.p[f.id]&&ALL.p[f.id].goalMin)||15});
+  S=ALL.p[k];
+}
+const hueOf=f=>f&&f.hue?`filter:hue-rotate(${f.hue}deg) saturate(1.15);`:'';
+const FCHAR=(f,mood,cls='')=>{const s=CHAR(f.kind,mood,[],cls);return f.hue?s.replace('<svg ',`<svg style="${hueOf(f)}" `):s};
+const RD=x=>{if(!CJK())return '';const it=Array.isArray(x)?x:(ALLW.find(w=>w[0]===x)||ALLS.find(s=>s[0]===x));return it&&it[3]?it[3]:''};
+function TX(text){const s=String(text);
+  if(COURSES[tl].cjk){let segs=[];try{segs=[...new Intl.Segmenter(tl,{granularity:'word'}).segment(s)]}catch(e){return esc(s)}
+    const w=segs.filter(x=>x.isWordLike);if(w.length<2)return esc(s);
+    return segs.map(x=>x.isWordLike?`<span class="tok" role="button" tabindex="0" data-tok="${esc(x.segment)}">${esc(x.segment)}</span>`:esc(x.segment)).join('')}
+  const parts=s.split(/(\s+)/);if(parts.filter(x=>x.trim()).length<2)return esc(s);
+  return parts.map(x=>{if(!x.trim())return x;const m=x.match(/^([¿¡"“(]*)(.*?)([.,!?;:"”)…]*)$/);const core=m?m[2]:x;if(!core)return esc(x);
+    return `${esc(m?m[1]:'')}<span class="tok" role="button" tabindex="0" data-tok="${esc(core)}">${esc(core)}</span>${esc(m?m[3]:'')}`}).join('')}
+function glossOf(tok){const k=norm(tok);if(!k)return null;return ALLW.find(x=>norm(x[0])===k)||ALLW.find(x=>norm(x[0]).split(' ').includes(k))||ALLW.find(x=>{const a=norm(x[0]);return a.length>2&&(k.startsWith(a)||a.startsWith(k))&&Math.abs(a.length-k.length)<=2})||null}
+function showGloss(el,item){const tok=item?item[0]:el.dataset.tok,g=item||glossOf(tok);let b=$('gloss');if(!b){b=document.createElement('div');b.id='gloss';document.body.appendChild(b)}
+  document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+  b.innerHTML=`<b>${esc(tok)}</b>${g&&g[3]&&CJK()?`<small>${esc(g[3])}</small>`:''}<span>${g?esc(mean(g)):'🔊'}</span>`;
+  b.style.display='block';const r=el.getBoundingClientRect();const bw=b.offsetWidth,bh=b.offsetHeight;
+  let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(innerWidth-bw-8,x));let y=r.top-bh-10;if(y<8)y=r.bottom+10;b.style.left=x+'px';b.style.top=y+'px';say(tok)}
+document.addEventListener('click',e=>{const t0=e.target.closest('.tok');if(t0){e.stopPropagation();showGloss(t0);return}
+  const op=typeof phase!=='undefined'&&phase==='feedback'&&e.target.closest('#lb .opt[data-v]');
+  if(op){const v=op.dataset.v,it=ALLW.find(w=>w[0]===v)||ALLS.find(s=>s[0]===v);if(it){e.stopPropagation();showGloss(op,it);return}}const b=$('gloss');if(b&&b.style.display==='block'){b.style.display='none';document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'))}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tok')){e.preventDefault();showGloss(e.target)}});
+addEventListener('scroll',()=>{const b=$('gloss');if(b)b.style.display='none'},true);
+const rdH=x=>{const r=RD(x);return r?`<div class="rd">${esc(r)}</div>`:''};
+const toks=s=>{const t0=s.replace(/[¿?¡!,.。、？！，]/g,' ').trim();if(!COURSES[tl].cjk)return t0.split(/\s+/).filter(Boolean);
+  try{const sg=new Intl.Segmenter(tl,{granularity:'word'});const out=[];for(const p of t0.split(/\s+/))for(const x of sg.segment(p))if(x.isWordLike!==false&&x.segment.trim())out.push(x.segment);if(out.length)return out}catch(e){}
+  return t0.split(/\s+/).filter(Boolean)};
 const LNAMES={ko:['레슨 1','레슨 2','레슨 3','긴 문장'],en:['Lesson 1','Lesson 2','Lesson 3','Long sentences']};
 const NL=4;
 
@@ -520,7 +821,9 @@ const day=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFu
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 const NUMS_EN={'1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten'};
 const NUMS={'1':'uno','2':'dos','3':'tres','4':'cuatro','5':'cinco','6':'seis','7':'siete','8':'ocho','9':'nueve','10':'diez'};
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(10|[1-9])\b/g,m=>(TL()==='en'?NUMS_EN:NUMS)[m]).replace(/\s+/g,' ').trim();
+const norm=s=>{s=String(s).toLowerCase();if(COURSES[tl]&&COURSES[tl].cjk)return s.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
+  s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^\p{L}\p{N} ]/gu,' ');
+  if(tl==='en'||tl==='es')s=s.replace(/\b(10|[1-9])\b/g,m=>(tl==='en'?NUMS_EN:NUMS)[m]);return s.replace(/\s+/g,' ').trim()};
 const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
 const ICON_SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const ICON_MIC='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2z"/></svg>';
@@ -532,19 +835,38 @@ const T2={ko:retarget(T.ko),en:retarget(T.en)};
 T2.ko.greet='Hello!';T2.en.greet='Hello!';
 const KEY='yoho-hing-v1',GOAL=30;
 const fresh=()=>({sec:{},goalMin:15,onboarded:false,voice:'rounded',font:'jua',xp:0,streak:0,lastDay:'',done:{},mist:{},dayXP:{d:'',x:0},lang:'ko',inprog:null,updated:0});
-let ALL={v:3,updated:0,p:{yoho:fresh(),hing:fresh()}},S,ref=null,writing=false,pending=false;
-try{const l=localStorage.getItem(KEY);if(l){const o=JSON.parse(l);if(o&&o.p)ALL={v:3,updated:o.updated||0,p:{yoho:Object.assign(fresh(),o.p.yoho),hing:Object.assign(fresh(),o.p.hing)}}}
+let ALL={v:4,updated:0,friends:DEF_FR(),p:{yoho:fresh(),hing:fresh()}},S,ref=null,writing=false,pending=false;
+try{const l=localStorage.getItem(KEY);if(l){const o=JSON.parse(l);if(o&&o.p){ALL.updated=o.updated||0;ALL.ilang=o.ilang;for(const k in o.p)ALL.p[k]=Object.assign(fresh(),o.p[k]);if(Array.isArray(o.friends)&&o.friends.length)ALL.friends=o.friends}}
   else{const old=localStorage.getItem('vamos-espanol-v1');if(old)ALL.p.hing=Object.assign(fresh(),JSON.parse(old))}}catch(e){}
-for(const k of ['yoho','hing'])if(['airy','glassy'].includes(ALL.p[k].voice))ALL.p[k].voice='rounded';
-S=ALL.p[who];
-const t=()=>(who==='yoho'?T2:T)[S.lang]||T.ko;
+for(const k in ALL.p)if(['airy','glassy'].includes(ALL.p[k].voice))ALL.p[k].voice='rounded';
+if(!ALL.ilang){ALL.ilang='ko';for(const k in ALL.p)ALL.p[k].lang='ko'}
+function iLang(){return ALL.ilang||'ko'}
+setCourse('hing');
+const TTc={};
+function mkT(base,l){const c=COURSES[l];const Rx=s=>typeof s==='string'?s.replace(/스페인어/g,c.ko).replace(/Spanish/g,c.en).replace(/¡Hola!/g,c.hi):s;const o={};for(const lg of ['ko','en']){const x={};for(const k in base[lg]){const v=base[lg][k];x[k]=Array.isArray(v)?v.map(Rx):Rx(v)}o[lg]=x}return o}
+const t=()=>{if(tl==='es')return T[S.lang]||T.ko;if(tl==='en')return T2[S.lang]||T2.ko;
+  if(!TTc[tl]){const o=mkT(T,tl);o.ko.greet=o.en.greet=COURSES[tl].hi;o.ko.good=['좋아요!','완벽해요!','잘했어요!','최고예요!'];o.en.good=['Nice!','Perfect!','Great job!','Awesome!'];TTc[tl]=o}
+  return TTc[tl][S.lang]||TTc[tl].ko};
 const mean=it=>it[S.lang==='en'?2:1];
 function save(){
-  S.updated=Date.now();ALL.p[who]=S;ALL.updated=S.updated;
+  S.updated=Date.now();ALL.p[slotOf(FR(),tl)]=S;ALL.updated=S.updated;
   try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}
   push();
 }
-function mergeAll(r){let ch=false;for(const k of ['yoho','hing']){const x=r&&r.p&&r.p[k];if(x&&(x.updated||0)>(ALL.p[k].updated||0)){ALL.p[k]=Object.assign(fresh(),JSON.parse(JSON.stringify(x)));ch=true}}ALL.updated=Math.max(ALL.updated||0,(r&&r.updated)||0);S=ALL.p[who];try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}return ch}
+const used=s=>!!s&&(Object.keys(s.done||{}).length>0||Object.keys(s.sec||{}).length>0||(s.stones||[]).length>0);
+function mergeAll(r){let ch=false;if(!r||!r.p)return false;
+  for(const k in r.p){const x=r.p[k],me=ALL.p[k];if(!x)continue;
+    const take=!me||(used(x)&&!used(me))||((x.updated||0)>(me.updated||0)&&!(used(me)&&!used(x)));
+    if(take&&JSON.stringify(x)!==JSON.stringify(me)){ALL.p[k]=Object.assign(fresh(),JSON.parse(JSON.stringify(x)));if(ALL.ilang)ALL.p[k].lang=ALL.ilang;ch=true}}
+  if(Array.isArray(r.friends))for(const rf of r.friends){const f=ALL.friends.find(x=>x.id===rf.id);
+    if(!f){if(!(ALL.gone||[]).includes(rf.id)){ALL.friends.push(JSON.parse(JSON.stringify(rf)));ch=true}}
+    else{for(const l of rf.langs||[])if(!f.langs.includes(l)){f.langs.push(l);ch=true}if((rf.mt||0)>(f.mt||0)){Object.assign(f,{name:rf.name,kind:rf.kind,hue:rf.hue,mt:rf.mt});ch=true}}}
+  if(Array.isArray(r.gone))for(const g of r.gone){if(!(ALL.gone=ALL.gone||[]).includes(g))ALL.gone.push(g);const i=ALL.friends.findIndex(f=>f.id===g);if(i>=0&&ALL.friends.length>1){ALL.friends.splice(i,1);ch=true}}
+  if(r.ilang&&(r.updated||0)>(ALL.updated||0)&&r.ilang!==ALL.ilang){ALL.ilang=r.ilang;for(const k in ALL.p)ALL.p[k].lang=r.ilang;ch=true}
+  ALL.updated=Math.max(ALL.updated||0,r.updated||0);
+  const f=FR();if(fid!==f.id)fid=f.id;const k=slotOf(f,tl);if(ALL.p[k])S=ALL.p[k];
+  try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}return ch}
+function saveAll(){ALL.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}push()}
 async function push(){
   if(!ref)return;
   if(writing){pending=true;return}
@@ -568,10 +890,10 @@ async function initSync(){
     if(snap.exists){
       const remote=snap.data();
       if(mergeAll(remote)&&started)renderHome();
-      if((ALL.updated||0)>(remote.updated||0)||['yoho','hing'].some(k=>(ALL.p[k].updated||0)>((remote.p&&remote.p[k]&&remote.p[k].updated)||0)))push();
+      push();
     }else if(!snap.metadata?.fromCache){
       try{const old=await db.doc('data/users/'+id+'/progress').get();
-        if(old.exists){const o=old.data();if(o&&o.done&&(o.updated||0)>(ALL.p.hing.updated||0)){ALL.p.hing=Object.assign(fresh(),o);S=ALL.p[who];if(started)renderHome()}}}catch(e){}
+        if(old.exists){const o=old.data();if(o&&o.done&&(o.updated||0)>(ALL.p.hing.updated||0)){ALL.p.hing=Object.assign(fresh(),o);if(fid==='hing'&&tl==='es')S=ALL.p.hing;if(started)renderHome()}}}catch(e){}
       push();
     }
     setSync('ok');
@@ -589,11 +911,11 @@ use('tts').then(x=>tts=x);
 use('dictation').then(x=>dict=x);
 let sayId=0,sayTimer=0;
 function say(text,slow){
-  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=TL()==='en'?'en-US':'es-ES';try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=slow?.6:.82;u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang=COURSES[tl].bcp;try{const vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(TL()));const want=(S.voice||'').startsWith('dev:')?S.voice.slice(4):'';const f=vs.find(x=>x.name===want)||vs.find(x=>genderOf(x.name)==='f')||vs[0];if(f){u.voice=f;u.lang=f.lang}}catch(e){}u.rate=slow?.45:.82;u.pitch=.94;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
   const v=S.voice||'airy',id=++sayId;
   clearTimeout(sayTimer);
   try{speechSynthesis.cancel()}catch(e){}
-  if(tts&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:slow?.7:.92}).catch(e=>{if(id===sayId&&/not_granted|unavailable|not_supported|failed/.test(e?.code||''))fallback()})}
+  if(tts&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:slow?.5:.92}).catch(e=>{if(id===sayId&&/not_granted|unavailable|not_supported|failed/.test(e?.code||''))fallback()})}
   else{try{tts&&tts.stop()}catch(e){}fallback()}
 }
 function hush(){sayId++;clearTimeout(sayTimer);try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
@@ -680,7 +1002,7 @@ const CHAR=(who,mood='normal',items=[],cls='')=>{
  return `<svg class="char ${cls}" viewBox="0 0 200 220" role="img" aria-label="${who==='hing'?'힝끼꼬꼬':'요호'}"><ellipse cx="100" cy="210" rx="58" ry="8" fill="#0b3a5a" opacity=".12"/>${body}${it('backpack')}${it('glasses')}${it('hat')}${it('headphones')}${it('crown')}${it('ribbon')}${it('flower')}${it('wand')}</svg>`};
 
 
-function sol(mood,size){const m=mood==='party'||mood==='happy'?'happy':mood==='sad'?'sad':'normal';return CHAR(who,m,[],'mascot').replace('<svg ','<svg style="width:'+(size||96)+'px;height:auto;flex:none" ')}
+function sol(mood,size){const m=mood==='party'||mood==='happy'?'happy':mood==='sad'?'sad':'normal';return CHAR(who,m,[],'mascot').replace('<svg ','<svg style="'+hueOf(FR())+'width:'+(size||96)+'px;height:auto;flex:none" ')}
 function scene(inner,mood,cls){return `<div class="scene ${cls||''}">${sol(mood||'talk',110)}<div class="bubble">${inner}</div></div>`}
 
 /* ---------- voices ---------- */
@@ -720,7 +1042,7 @@ function openSettings(){
   $('setM').classList.remove('hide');
 }
 $('setB').addEventListener('click',e=>{
-  const tr=e.target.closest('[data-try]');if(tr){const keep=S.voice;S.voice=tr.dataset.try;say(TL()==='en'?'Hi! How are you? Let\'s learn English.':'¡Hola! ¿Cómo estás? Vamos a aprender español.');S.voice=keep;return}
+  const tr=e.target.closest('[data-try]');if(tr){const keep=S.voice;S.voice=tr.dataset.try;say(COURSES[tl].hello);S.voice=keep;return}
   const pv=e.target.closest('[data-voice]');if(pv){S.voice=pv.dataset.voice;save();say('¡Muy bien!');openSettings();return}
   const sg=e.target.closest('[data-setgoal]');if(sg){S.goalMin=+sg.dataset.setgoal;save();renderHome();openSettings();return}
   const pl=e.target.closest('[data-lang]');if(pl){S.lang=pl.dataset.lang;save();renderHome();openSettings();return}
@@ -782,7 +1104,7 @@ function nextLesson(){
 }
 function renderHome(){
   document.documentElement.lang=S.lang;
-  $('meAv').innerHTML=CHAR(who,'happy');$('meName').textContent=PROF[who].name;$('meLang').textContent=PROF[who].lang[S.lang==='en'?1:0];
+  $('meAv').innerHTML=FCHAR(FR(),'happy');$('meName').textContent=FR().name;$('meLang').textContent=COURSES[tl].flag+' '+COURSES[tl][S.lang==='en'?'en':'ko']+' ▾';
   applyFont();
   $('langBtn').textContent=S.lang==='ko'?'EN':'한국어';
   $('sStreak').textContent=t().streakChip(curStreak());
@@ -795,12 +1117,13 @@ function renderHome(){
   $('goalBar').style.width=Math.min(100,tm/gm*100)+'%';
   $('goalTxt').textContent=tm>=gm?t().goalDone(tm):t().goal(tm,gm);
   renderStats();renderCal();
-  $('contBtn').textContent=t().cont;
+  {const ip=S.inprog,nx=ip?[ip.ui,ip.li]:nextLesson(),un=UNITS[nx[0]],ln=LNAMES[S.lang==='en'?'en':'ko'][nx[1]]||'';
+   $('contBtn').innerHTML=`<span class="ti">▶</span><b>${esc(S.lang==='en'?(ip?'Keep going':'Start lesson'):(ip?'이어서 하기':'오늘 공부 시작'))}</b><small>${un?esc((un.emo||'')+' '+(S.lang==='en'?un.en:un.ko)+' · '+ln):''}</small>`}
   const mc=Object.keys(S.mist).length;
-  $('revBtn').textContent=mc?t().rev(mc):t().revNone;
+  $('revBtn').innerHTML=`<span class="ti">🔁</span><b>${esc(S.lang==='en'?'Review':'복습')}</b><small>${esc(mc?(S.lang==='en'?`${mc} to fix`:`틀린 것 ${mc}개`):(S.lang==='en'?'words I learned':'배운 단어 다시'))}</small>`;
   $('revBtn').disabled=!canReview();
   $('instBtn').textContent=t().inst;
-  ensureStones();$('ladBtn').textContent=ladTxt().btn(S.stones.length);
+  ensureStones();$('ladBtn').innerHTML=`<span class="ti">🪜</span><b>${esc(S.lang==='en'?'Ladder':'사다리')}</b><small>${esc(S.lang==='en'?`${S.stones.length} rungs`:`${S.stones.length}칸 올라감`)}</small>`;
   $('quit').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.5 11.1a1 1 0 0 0 1.3 1.5l.7-.6V20a1.5 1.5 0 0 0 1.5 1.5h3.8v-5.8h4.4v5.8H18A1.5 1.5 0 0 0 19.5 20v-8l.7.6a1 1 0 0 0 1.3-1.5z"/></svg><span>'+(S.lang==='en'?'Home':'홈')+'</span>';
   $('prevBtn').textContent='‹ '+(S.lang==='en'?'Back':'이전');
   $('askTop').textContent=ct().ask;$('askLesson').textContent=ct().askS;
@@ -812,7 +1135,8 @@ function renderHome(){
     return `<section class="unit"><div class="uHead" style="background:${u.c}"><span class="uEmo" aria-hidden="true">${u.emo||''}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
-        return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''}"><button data-u="${ui}" data-l="${li}" style="background:${u.c}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'✓':li+1}</button>${esc(LNAMES[S.lang][li])}</div>`
+        const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
+        return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${ip?'prog':''}">${ip?`<span class="ring" style="--p:${pc}%">`:''}<button data-u="${ui}" data-l="${li}" style="background:${u.c}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'✓':ip?pc+'%':li+1}</button>${ip?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
       }).join('')}</div></section>`
   }).join('');
 }
@@ -825,7 +1149,7 @@ $('langBtn').onclick=()=>{S.lang=S.lang==='ko'?'en':'ko';save();renderHome()};
 
 function openTip(id){const u=UNITS.find(x=>x.id===id);$('tipH').textContent=u.es+' · '+u[S.lang];$('tipB').innerHTML=tipHTML(id);$('tipClose').textContent=t().gotIt;$('tipM').classList.remove('hide')}
 function openVocab(id){const u=UNITS.find(x=>x.id===id);
-  const row=x=>`<li class="vRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><span class="vEs">${esc(x[0])}</span><span class="vM">${esc(mean(x))}</span></li>`;
+  const row=x=>`<li class="vRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><span class="vEs">${esc(x[0])}${RD(x)?`<small class="rd">${esc(RD(x))}</small>`:''}</span><span class="vM">${esc(mean(x))}</span></li>`;
   $('tipH').textContent=u.es+' · '+t().vocab;
   $('tipB').innerHTML=`<h4 class="vH">${esc(t().wordsH)}</h4><ul class="vList">${u.w.map(row).join('')}</ul><h4 class="vH">${esc(t().sentsH)}</h4><ul class="vList">${u.s.map(row).join('')}</ul><h4 class="vH">${esc(t().longH)}</h4><ul class="vList">${u.ls.map(row).join('')}</ul>`;
   $('tipClose').textContent=t().gotIt;$('tipM').classList.remove('hide')}
@@ -841,8 +1165,8 @@ function optsFor(item,pool,field){
   return shuf(out).map(x=>x[0]);
 }
 function tilesFor(s){
-  const words=s[0].replace(/[¿?¡!,.]/g,'').split(' ');
-  const extra=pick(ALLS.flatMap(x=>x[0].replace(/[¿?¡!,.]/g,'').split(' ')).filter(w=>!words.some(v=>v.toLowerCase()===w.toLowerCase())),3);
+  const words=toks(s[0]);
+  const extra=pick(ALLS.flatMap(x=>toks(x[0])).filter(w=>!words.some(v=>v.toLowerCase()===w.toLowerCase())),3);
   return {ans:words,tiles:shuf([...words,...new Set(extra)])};
 }
 function wordEx(w,pool,kind){
@@ -851,9 +1175,12 @@ function wordEx(w,pool,kind){
   return {k:'li',w,o:optsFor(w,pool,0)};
 }
 const INFO={tip:1,nw:1,ns:1};
-function exampleFor(w){const k=norm(w[0]);if(!k)return null;const re=new RegExp('(^| )'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
+function exampleFor(w){const k=norm(w[0]);if(!k)return null;if(CJK()){const u=UNITS.find(u=>u.w.includes(w));return [...(u?u.s:[]),...ALLS].find(s=>norm(s[0]).includes(k))||null}const re=new RegExp('(^| )'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
   const u=UNITS.find(u=>u.w.includes(w));const c=[...(u?u.s:[]),...ALLS];return c.find(s=>re.test(norm(s[0])))||null}
-function tipHTML(id){return `<ul class="tipList">${(TIPS[id]?.[S.lang]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function tipFmt(x){let main=x,ex='';const m=x.match(/^(.*?)[:：]\s+(.+)$/);if(m&&m[1].length<70){main=m[1];ex=m[2]}
+  const hl=s=>{let e=esc(s);if(S.lang!=='ko')return e;const re=CJK()?/([\u3040-\u30ff\u3400-\u9fff〜][\u3040-\u30ff\u3400-\u9fff〜・ー]*)/g:/([A-Za-zÀ-ÿß¿¡'’○~][A-Za-zÀ-ÿß¿¡'’○~ ,.!?-]*[A-Za-zÀ-ÿß!?○])/g;return e.replace(re,'<b class="tw">$1</b>')};
+  return `<div class="tMain">${hl(main)}</div>${ex?`<div class="tEx">${hl(ex)}</div>`:''}`}
+function tipHTML(id){return `<ol class="tipList">${(TIPS[id]?.[S.lang]||[]).map((x,i)=>`<li><span class="tNum">${i+1}</span><div>${tipFmt(x)}</div></li>`).join('')}</ol>`}
 function sentEx(s,pool){return {k:'sm',w:s,o:optsFor(s,pool,1)}}
 function makeLesson(ui,li){
   const u=UNITS[ui],half=Math.ceil(u.w.length/2);
@@ -946,19 +1273,19 @@ function showEx(){
   if(INFO[e.k]){
     phase='info';cb.disabled=false;cb.textContent=t().gotIt;
     if(e.k==='tip'){const u=UNITS.find(x=>x.id===e.u);lb.innerHTML=`<div class="tag">${esc(t().tipT)}</div>${scene(`<button class="spk" data-say="${esc(u.es)}" aria-label="play">${ICON_SPK}</button><div><span class="big">${esc(u.es)}</span><div class="nwMean">${esc(u[S.lang])}</div></div>`,'happy')}${tipHTML(e.u)}`}
-    else{lb.innerHTML=`<div class="tag">${esc(e.k==='nw'?t().newWord:t().newSent)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div style="flex:1"><span class="big">${esc(e.w[0])}</span><div class="nwMean">${esc(mean(e.w))}</div></div><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">0.7×</button>`,'talk','nw')}${(()=>{const x=e.k==='nw'?exampleFor(e.w):null;return x?`<div class="exBox"><div class="exT">${esc(t().example)}</div><div class="exRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><div><div class="exEs">${esc(x[0])}</div><div class="exM">${esc(mean(x))}</div></div></div></div>`:''})()}`;say(e.w[0])}
+    else{lb.innerHTML=`<div class="tag">${esc(e.k==='nw'?t().newWord:t().newSent)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div style="flex:1"><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div class="nwMean">${esc(mean(e.w))}</div></div><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">🐢</button>`,'talk','nw')}${(()=>{const x=e.k==='nw'?exampleFor(e.w):null;return x?`<div class="exBox"><div class="exT">${esc(t().example)}</div><div class="exRow"><button class="spk vSpk" data-say="${esc(x[0])}" aria-label="play">${ICON_SPK}</button><div><div class="exEs">${TX(x[0])}</div>${rdH(x)}<div class="exM">${esc(mean(x))}</div></div></div></div>`:''})()}`;say(e.w[0])}
     lb.scrollTop=0;return;
   }
   if(e.k==='sm'){
-    lb.innerHTML=`<div class="prompt">${esc(t().pickS)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><span class="big">${esc(e.w[0])}</span>`)}<div class="opts one">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(mean(ALLS.find(s=>s[0]===o)))}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().pickS)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}`)}<div class="opts one">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(mean(ALLS.find(s=>s[0]===o)))}</button>`).join('')}</div>`;
     say(e.w[0]);
   }else if(e.k==='pm'){
-    lb.innerHTML=`<div class="prompt">${esc(t().pickM)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><span class="big">${esc(e.w[0])}</span>`)}<div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(mean(ALLW.find(w=>w[0]===o)))}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().pickM)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}`)}<div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(mean(ALLW.find(w=>w[0]===o)))}</button>`).join('')}</div>`;
     say(e.w[0]);
   }else if(e.k==='pe'){
-    lb.innerHTML=`<div class="prompt">${esc(t().pickE)}</div>${scene(`<span class="big">${esc(mean(e.w))}</span>`,'think')}<div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}" data-tap-say="1">${esc(o)}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().pickE)}</div>${scene(`<span class="big">${esc(mean(e.w))}</span>`,'think')}<div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}" data-tap-say="1">${esc(o)}${RD(o)?`<small class="rd">${esc(RD(o))}</small>`:''}</button>`).join('')}</div>`;
   }else if(e.k==='li'){
-    lb.innerHTML=`<div class="prompt">${esc(t().listen)}</div><div style="display:flex;justify-content:center;gap:14px;align-items:center">${sol('talk',90)}<button class="spk bigspk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">0.7×</button></div><div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().listen)}</div><div style="display:flex;justify-content:center;gap:14px;align-items:center">${sol('talk',90)}<button class="spk bigspk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><button class="spk slow" data-say="${esc(e.w[0])}" data-slow="1" aria-label="slow">🐢</button></div><div class="opts">${e.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}${RD(o)?`<small class="rd">${esc(RD(o))}</small>`:''}</button>`).join('')}</div>`;
     say(e.w[0]);
   }else if(e.k==='bu'){
     lb.innerHTML=`<div class="prompt">${esc(t().build)}</div>${scene(`<span class="big" style="font-size:22px">${esc(mean(e.s))}</span>`,'think')}<div class="ans" id="ansRow"></div><div class="bank" id="bank">${e.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div>`;
@@ -966,10 +1293,10 @@ function showEx(){
     const items=e.p.map(es=>ALLW.find(w=>w[0]===es));
     const left=shuf(items),right=shuf(items);
     matchState={left:null,right:null,done:0,n:items.length,miss:0};
-    lb.innerHTML=`<div class="prompt">${esc(t().match)}</div><div class="opts" id="mg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${left.map((w,i)=>`<button class="opt" data-side="l" data-k="${esc(w[0])}">${esc(w[0])}</button><button class="opt" data-side="r" data-k="${esc(right[i][0])}">${esc(mean(right[i]))}</button>`).join('')}</div>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().match)}</div><div class="opts" id="mg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${left.map((w,i)=>`<button class="opt" data-side="l" data-k="${esc(w[0])}">${esc(w[0])}${RD(w)?`<small class="rd">${esc(RD(w))}</small>`:''}</button><button class="opt" data-side="r" data-k="${esc(right[i][0])}">${esc(mean(right[i]))}</button>`).join('')}</div>`;
     foot.classList.add('hide');
   }else if(e.k==='sp'){
-    lb.innerHTML=`<div class="prompt">${esc(t().speak)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div><span class="big">${esc(e.w[0])}</span><div style="color:var(--soft)">${esc(mean(e.w))}</div></div>`)}${dict?`<button class="mic" id="micBtn" aria-label="mic">${ICON_MIC}</button><div class="heard" id="heard">${esc(t().tapMic)}</div>`:`<p class="kbHint">${esc(t().kbHint)}</p><input id="kbIn" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t().kbPh)}">`}<button class="skip" id="skipSp">${esc(t().noSpeak)}</button>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().speak)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div style="color:var(--soft)">${esc(mean(e.w))}</div></div>`)}${dict?`<button class="mic" id="micBtn" aria-label="mic">${ICON_MIC}</button><div class="heard" id="heard">${esc(t().tapMic)}</div>`:`<p class="kbHint">${esc(t().kbHint)}</p><input id="kbIn" lang="${tl}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t().kbPh)}">`}<button class="skip" id="skipSp">${esc(t().noSpeak)}</button>`;
     const kb=$('kbIn');if(kb)kb.addEventListener('input',()=>{heardTxt=kb.value.trim();$('checkBtn').disabled=!heardTxt});
   }
   lb.scrollTop=0;
@@ -1025,7 +1352,7 @@ function micTap(){
   if(micOn){stopMic();showHeard();micUI();return}
   heardTxt='';partial='';
   let p;
-  try{p=dict.start()}catch(e){return}
+  try{p=dict.start({language:COURSES[tl].bcp})}catch(e){try{p=dict.start()}catch(e2){return}}
   micOn=true;showHeard();micUI();
   Promise.resolve(p).catch(()=>{micOn=false;showHeard();micUI()});
 }
@@ -1033,7 +1360,7 @@ function speakOk(h){
   const a=norm(cur().w[0]),b=norm(h);
   if(!b)return false;
   if(b.includes(a))return true;
-  return 1-lev(a,b)/Math.max(a.length,b.length)>=.7;
+  return 1-lev(a,b)/Math.max(a.length,b.length)>=(CJK()?.5:.7);
 }
 $('checkBtn').onclick=()=>{
   if(!L)return;
@@ -1057,7 +1384,7 @@ function grade(ok){
   if(!redo)L.tries++;
   if(e.k==='ma'){L.pos++;return showEx()}
   $('pbar').style.width=Math.min(100,L.right/L.total*100)+'%';
-  if(e.k==='pm'||e.k==='pe'||e.k==='li'||e.k==='sm')document.querySelectorAll('#lb .opt').forEach(b=>{b.disabled=b.dataset.v!==e.w[0]&&b.dataset.v!==sel;if(b.dataset.v===e.w[0])b.classList.add('good');else if(b.dataset.v===sel)b.classList.add('wrong')});
+  if(e.k==='pm'||e.k==='pe'||e.k==='li'||e.k==='sm')document.querySelectorAll('#lb .opt').forEach(b=>{b.classList.toggle('dim',b.dataset.v!==e.w[0]&&b.dataset.v!==sel);if(b.dataset.v===e.w[0])b.classList.add('good');else if(b.dataset.v===sel)b.classList.add('wrong')});
   const foot=$('foot');foot.className='foot '+(ok?'ok':'bad');
   const ansEs=e.k==='bu'?e.s[0]:e.w[0],ansM=e.k==='bu'?mean(e.s):mean(e.w);
   const fb=$('fb');fb.classList.remove('hide');
@@ -1112,13 +1439,19 @@ function renderLadder(){
  for(let i=1;i<=rungs;i++){const s=st[i-1];o+=`<div class="rung ${s?'':'fut'}" style="bottom:${y(i)}px"></div>`;
   if(s){const u=s.k==='les'&&UNITS.find(x=>x.id===s.u);const what=s.k==='rev'?T.rev:u?T.les(S.lang==='en'?u.en:u.ko,s.l):T.old;
    o+=`<span class="rl" style="bottom:${y(i)}px">${esc(T.fmt(s.d))}${s.m?` · ${s.m}${T.minU}`:''}<small>${esc(what)}</small></span>`}}
- o+=`<div class="climber" id="climber" style="bottom:${n?y(n)+6:46}px">${CHAR(who,'happy')}<span class="here">${esc(n?T.now:T.none)}</span></div>`;
+ o+=`<div class="climber" id="climber" style="bottom:${n?y(n)+6:46}px">${FCHAR(FR(),'happy')}<span class="here">${esc(n?T.now:T.none)}</span></div>`;
  $('ladSky').innerHTML=`<div class="sky" style="height:${H}px">${o}</div>`;
 }
 function openLadder(){renderLadder();$('ladder').classList.remove('hide');document.body.style.overflow='hidden';requestAnimationFrame(()=>$('climber')?.scrollIntoView({block:'center'}))}
 function closeLadder(){$('ladder').classList.add('hide');document.body.style.overflow=''}
 $('ladBtn').onclick=openLadder;$('ladClose').onclick=closeLadder;
 
+
+function fitBig(){document.querySelectorAll('#lb .big').forEach(el=>{el.style.fontSize='';el.style.whiteSpace='nowrap';el.style.display='block';el.style.minWidth='0';el.style.overflow='hidden';
+  const pe=el.parentElement;if(pe&&pe.style.flex)pe.style.minWidth='0';if(pe&&getComputedStyle(pe).display==='flex'&&!el.style.flex)el.style.flex='1 1 auto';
+  let fs=parseFloat(getComputedStyle(el).fontSize),g=0;while(el.scrollWidth>el.clientWidth+1&&fs>13&&g++<60){fs-=1;el.style.fontSize=fs+'px'}
+  if(el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='normal';el.style.overflow=''}})}
+new MutationObserver(()=>requestAnimationFrame(fitBig)).observe($('lb'),{childList:true});addEventListener('resize',()=>requestAnimationFrame(fitBig));
 const checkHandler=$('checkBtn').onclick;
 function rebindCheck(){$('checkBtn').onclick=checkHandler}
 
@@ -1126,7 +1459,10 @@ function rebindCheck(){$('checkBtn').onclick=checkHandler}
 const CT={ko:{title:'스페인어 질문',ph:'궁금한 거 물어보세요',hi:'뭐든 물어보세요! 단어 차이, 문법, 발음 다 괜찮아요.',ex:['adiós랑 chao는 뭐가 달라?','ser랑 estar 차이가 뭐야?','¿cómo estás?에 어떻게 대답해?'],thinking:'생각 중…',off:'이 화면에서는 질문 기능을 쓸 수 없어요.',fail:'답을 못 가져왔어요. 잠시 후 다시 해 주세요.',ask:'질문하기',askS:'질문'},
  en:{title:'Ask about Spanish',ph:'Ask anything',hi:'Ask me anything: word differences, grammar, pronunciation.',ex:['What\'s the difference between adiós and chao?','ser vs estar?','How do I answer ¿cómo estás?'],thinking:'Thinking…',off:'Asking isn\'t available in this view.',fail:'Couldn\'t get an answer. Try again in a moment.',ask:'Ask',askS:'Ask'}};
 const CT2={ko:retarget(CT.ko),en:retarget(CT.en)};CT2.ko.ex=['I\'m fine이랑 I\'m good은 뭐가 달라?','a랑 the는 언제 써?','How are you?에 어떻게 대답해?'];CT2.en.ex=['I\'m fine vs I\'m good?','When do I use a vs the?','How do I answer How are you?'];
-const ct=()=>(who==='yoho'?CT2:CT)[S.lang]||CT.ko;
+const CTc={};
+const ct=()=>{if(tl==='es')return CT[S.lang]||CT.ko;if(tl==='en')return CT2[S.lang]||CT2.ko;
+  if(!CTc[tl]){const c=COURSES[tl],o=mkT(CT,tl);o.ko.ex=[`${c.ko}로 "고마워요"는 어떻게 말해?`,'이 단원 문법 쉽게 설명해 줘','발음 팁 알려 줘'];o.en.ex=[`How do I say "thank you" in ${c.en}?`,'Explain this unit\'s grammar simply','Any pronunciation tips?'];CTc[tl]=o}
+  return CTc[tl][S.lang]||CTc[tl].ko};
 let sampler=null,hist=[],busy=false,abort=null;
 use('sample').then(x=>{sampler=x;if(!x){$('askTop').classList.add('hide');$('askLesson').classList.add('hide')}});
 function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('cLog').appendChild(d);$('cLog').scrollTop=1e9;return d}
@@ -1159,7 +1495,7 @@ async function ask(q){
   if(!sampler){bubble('ai err',ct().off);return}
   hist.push({role:'user',content:q});bubble('me',q);
   const out=bubble('ai',ct().thinking);busy=true;$('cSend').disabled=true;
-  const sys=`You are a warm, concise ${TL()==='en'?'English':'Spanish'} tutor inside a personal beginner ${TL()==='en'?'English':'Spanish'} app. The learner is a complete beginner who speaks Korean and English. Reply in the language the learner writes in (Korean if they write Korean). Keep answers short: 2-6 sentences or a few short lines, plain text only, no markdown symbols like ** or #. When useful, give 1-3 example sentences as "Spanish — translation". Mention regional differences (Spain vs Latin America) when relevant. Use the conversation so far.${context()}`;
+  const sys=`You are a warm, concise ${COURSES[tl].en} tutor inside a personal beginner ${COURSES[tl].en} app. The learner is a complete beginner who speaks Korean and English. Reply in the language the learner writes in (Korean if they write Korean). Keep answers short: 2-6 sentences or a few short lines, plain text only, no markdown symbols like ** or #. When useful, give 1-3 example sentences as "Spanish — translation". Mention regional differences (Spain vs Latin America) when relevant. Use the conversation so far.${context()}`;
   const msgs=hist.slice(-12).map((m,i,a)=>i===a.length-1&&m.role==='user'?{role:'user',content:sys+'\n\nLearner: '+m.content}:m);
   abort=new AbortController();
   try{
@@ -1189,35 +1525,84 @@ use('desktop').then(async d=>{
 window.claude?.hot?.snapshot?.(()=>L&&L.pos<L.q.length?{L}:{});
 let started=false;
 $('defs').innerHTML=CHAR_DEFS;
-const iLang=()=>ALL.p.hing.lang||'ko';
+
+const slotStones=s=>!s?0:Array.isArray(s.stones)?s.stones.length:Object.keys(s.sec||{}).filter(d=>s.sec[d]>=60).length;
+const rungsOf=f=>f.langs.reduce((a,l)=>a+slotStones(ALL.p[slotOf(f,l)]),0);
+const IT=()=>iLang()==='en'?{who:"Who's studying?",add:'Add',rung:n=>`${n} rungs`,lead:'Winning!',acct:'Account',out:'Log out',login:'Log in',notIn:'Not logged in (this device only)',claude:'Saved to your Claude account',addF:'Add a friend',name:'Name',look:'Look',lang:'Language to learn',make:'Add',cancel:'Cancel',del:'Remove a friend',delQ:n=>`Remove ${n}? Their records will be hidden.`,needName:'Please type a name.'}
+ :{who:'누가 공부할까요?',add:'추가',rung:n=>`${n}칸`,lead:'1등!',acct:'계정',out:'로그아웃',login:'로그인하기',notIn:'로그인 안 함 (이 기기에만 저장)',claude:'Claude 계정에 저장 중',addF:'새 친구 만들기',name:'이름',look:'모습',lang:'배울 언어',make:'만들기',cancel:'취소',del:'친구 지우기',delQ:n=>`${n}를 지울까요? 기록은 보이지 않게 돼요.`,needName:'이름을 써 주세요.'};
+const auth=()=>window.yohoAuth||null;
+function renderAcct(){const a=auth(),T=IT();const em=a&&a.email;
+  $('acctBtn').innerHTML=`<span aria-hidden="true">👤</span><span class="em">${esc(a?(em||T.login):'Claude')}</span><span aria-hidden="true">▾</span>`;
+  $('acMenu').innerHTML=`<div class="acHead">${esc(a?(em||T.notIn):T.claude)}</div><button data-ac="add">➕ ${esc(T.addF)}</button>${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
+window.addEventListener('yoho-auth',()=>{try{renderAcct()}catch(e){}});
 function showIntro(){
-  const il=iLang();
-  document.getElementById('who').textContent=il==='en'?'Who\'s studying?':'누가 공부할까요?';
+  const il=iLang(),T=IT();
+  $('who').textContent=T.who;
   document.querySelectorAll('[data-ilang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ilang===il));
-  document.getElementById('profiles').innerHTML=['yoho','hing'].map((k,i)=>{const p=ALL.p[k],c=PROF[k];const done=Object.values(p.done||{}).reduce((a,b)=>a+b,0);
-    return `<button class="prof p${i+1}" data-prof="${k}">${CHAR(k,'normal')}<span class="tag">${c.name}</span><small>${il==='en'?`${c.lang[1]} · ${done} lessons`:`${c.lang[0]} · 레슨 ${done}개`}</small></button>`}).join('');
-  const el=document.getElementById('intro');el.style.display='';el.classList.remove('leave');
+  renderAcct();$('acMenu').classList.add('hide');$('fMod').classList.add('hide');
+  const ns=ALL.friends.map(rungsOf),mx=Math.max(0,...ns),top=Math.max(8,mx+2);
+  const lead=mx>0&&ns.filter(n=>n===mx).length===1?ns.indexOf(mx):-1;
+  $('profiles').style.setProperty('--n',ALL.friends.length);
+  $('profiles').innerHTML=ALL.friends.map((f,i)=>{const n=ns[i],pct=Math.round(n/top*72);
+    return `<div class="lane" style="--d:${(i*.12).toFixed(2)}s"><div class="lad"><i class="rungs"></i><button class="racer" data-prof="${esc(f.id)}" style="bottom:${pct}%" aria-label="${esc(f.name)}">${i===lead?`<span class="crown">👑</span>`:''}${FCHAR(f,i===lead?'happy':'normal')}</button></div><span class="tag">${esc(f.name)}</span><small>${f.langs.map(l=>COURSES[l]?COURSES[l].flag:'').join('')} · ${esc(T.rung(n))}${i===lead?' · '+esc(T.lead):''}</small></div>`}).join('')
+   +`<div class="lane addLane"><div class="lad ghost"><button class="addF" data-ac="add" aria-label="${esc(T.add)}">＋</button></div><span class="tag">${esc(T.add)}</span><small>&nbsp;</small></div>`;
+  const el=$('intro');el.style.display='';el.classList.remove('leave');
   $('top').classList.add('hide');$('home').classList.add('hide');
 }
+let nf={kind:'yoho',hue:0,lang:'ja'};
+const HUES=[0,140,220,300];
+function openAddFriend(){const T=IT();nf={kind:'yoho',hue:140,lang:'ja',name:''};drawAddFriend();$('fMod').classList.remove('hide');setTimeout(()=>$('fName')&&$('fName').focus(),50)}
+function drawAddFriend(){const T=IT(),il=iLang();
+  $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.addF)}</h3>
+   <label class="fL" for="fName">${esc(T.name)}</label><input id="fName" maxlength="12" value="${esc(nf.name||'')}" autocomplete="off">
+   <div class="fL">${esc(T.look)}</div><div class="fLooks">${['yoho','hing'].flatMap(k=>HUES.map(hu=>`<button class="fLook ${nf.kind===k&&nf.hue===hu?'on':''}" data-k="${k}" data-h="${hu}" aria-label="look">${FCHAR({kind:k,hue:hu},'normal')}</button>`)).join('')}</div>
+   <div class="fL">${esc(T.lang)}</div><div class="fLangs">${LORDER.map(l=>`<button class="fLang ${nf.lang===l?'on':''}" data-l="${l}">${COURSES[l].flag} ${esc(COURSES[l][il==='en'?'en':'ko'])}</button>`).join('')}</div>
+   <p class="fErr" id="fErr"></p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button><button class="fMake" id="fMake">${esc(T.make)}</button></div></div>`}
+function makeFriend(){const T=IT();const name=($('fName').value||'').trim();if(!name){$('fErr').textContent=T.needName;return}
+  const id='f'+Date.now().toString(36);const f={id,name,kind:nf.kind,hue:nf.hue,base:nf.lang,langs:[nf.lang],cur:nf.lang,mt:Date.now()};
+  ALL.friends.push(f);ALL.p[id]=Object.assign(fresh(),{lang:iLang()});saveAll();showIntro()}
+function delFriend(){const T=IT();const opts=ALL.friends.map((f,i)=>`<button class="fDel" data-del="${esc(f.id)}">${FCHAR(f,'normal')}<span>${esc(f.name)}</span></button>`).join('');
+  $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.del)}</h3><div class="fLooks">${opts}</div><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button></div></div>`;$('fMod').classList.remove('hide')}
 function pickProfile(k,btn){
   try{sfx.done()}catch(e){}
-  document.querySelectorAll('.prof').forEach(b=>b.classList.add(b===btn?'picked':'away'));
+  document.querySelectorAll('.lane').forEach(b=>{if(!b.contains(btn))b.classList.add('away')});btn.classList.add('picked');
   const rc=btn.getBoundingClientRect(),dx=innerWidth/2-(rc.left+rc.width/2),dy=innerHeight/2-(rc.top+rc.height/2);btn.style.transform=`translate(${dx}px,${dy}px) scale(1.3)`;
-  document.getElementById('intro').classList.add('leave');
+  $('intro').classList.add('leave');
   setTimeout(()=>{enterProfile(k)},1300);
 }
 function enterProfile(k){
-  setCourse(k);S=ALL.p[k];started=true;
-  document.getElementById('intro').style.display='none';
+  setCourse(k);started=true;
+  $('intro').style.display='none';
   $('top').classList.remove('hide');$('home').classList.remove('hide');
   renderHome();scrollTo(0,0);
   if(!S.onboarded)openOnboard(false);
 }
-document.getElementById('intro').addEventListener('click',e=>{
+$('intro').addEventListener('click',e=>{
+  const T=IT();
+  if(e.target.closest('#acctBtn')){renderAcct();$('acMenu').classList.toggle('hide');return}
+  const ac=e.target.closest('[data-ac]');
+  if(ac){$('acMenu').classList.add('hide');const v=ac.dataset.ac,a=auth();
+    if(v==='add')openAddFriend();else if(v==='del')delFriend();else if(v==='out'&&a)a.signOut();else if(v==='in'&&a)a.signIn();return}
+  if(!e.target.closest('#acMenu'))$('acMenu').classList.add('hide');
+  const lk=e.target.closest('.fLook[data-k]');if(lk){nf.name=$('fName').value;nf.kind=lk.dataset.k;nf.hue=+lk.dataset.h;drawAddFriend();return}
+  const lg=e.target.closest('.fLang');if(lg){nf.name=$('fName').value;nf.lang=lg.dataset.l;drawAddFriend();return}
+  if(e.target.closest('#fMake')){makeFriend();return}
+  if(e.target.closest('#fCancel')||e.target.id==='fMod'){$('fMod').classList.add('hide');return}
+  const dl=e.target.closest('[data-del]');if(dl){const f=ALL.friends.find(x=>x.id===dl.dataset.del);if(f&&ALL.friends.length>1&&confirm(T.delQ(f.name))){ALL.friends=ALL.friends.filter(x=>x!==f);(ALL.gone=ALL.gone||[]).push(f.id);saveAll();showIntro()}return}
   const p=e.target.closest('[data-prof]');if(p){pickProfile(p.dataset.prof,p);return}
-  const l=e.target.closest('[data-ilang]');if(l){for(const k of ['yoho','hing'])ALL.p[k].lang=l.dataset.ilang;try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(x){}showIntro()}
+  const l=e.target.closest('[data-ilang]');if(l){ALL.ilang=l.dataset.ilang;for(const k in ALL.p)ALL.p[k].lang=l.dataset.ilang;saveAll();showIntro()}
 });
-$('meBtn').onclick=()=>showIntro();
+$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fName')makeFriend()});
+function openLangs(){const f=FR(),L1=S.lang==='en';
+  $('tipH').textContent=L1?`${f.name}'s languages`:`${f.name}의 언어`;
+  $('tipB').innerHTML=`<div class="lList">${LORDER.map(l=>{const c=COURSES[l],has=f.langs.includes(l),n=has?slotStones(ALL.p[slotOf(f,l)]):0;
+    return `<button class="lRow ${l===tl?'on':''}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${has?(l===tl?(L1?'Studying now':'지금 공부 중'):(L1?`${n} rungs`:`${n}칸`)):(L1?'+ Add':'+ 추가하기')}</span></button>`}).join('')}</div>
+    <button class="btn ghost" id="swFriend" style="width:100%;margin-top:12px">${L1?'Switch friend':'다른 친구로 바꾸기'}</button>`;
+  $('tipClose').textContent=L1?'Close':'닫기';$('tipM').classList.remove('hide')}
+$('tipB').addEventListener('click',e=>{
+  const s=e.target.closest('[data-swl]');if(s){const l=s.dataset.swl;$('tipM').classList.add('hide');if(l!==tl){setCourse(fid,l);saveAll();renderHome();scrollTo(0,0)}return}
+  if(e.target.closest('#swFriend')){$('tipM').classList.add('hide');showIntro()}});
+$('meBtn').onclick=()=>openLangs();
 const start=d=>{showIntro()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 initSync();

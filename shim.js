@@ -10,7 +10,7 @@
 
   let user = null, resolveAuth, decided = false;
   const authP = new Promise(r => (resolveAuth = r));
-  const decide = u => { if (decided) return; decided = true; user = u; resolveAuth(u); };
+  const decide = u => { if (decided) return; decided = true; user = u; resolveAuth(u); try { window.dispatchEvent(new Event('yoho-auth')); } catch (e) {} };
 
   /* ---------- tiny document store on the `progress` table ---------- */
   let cache = null, writing = false, again = false;
@@ -57,7 +57,7 @@
         return new Promise((res, rej) => {
           try {
             rec = new SR();
-            rec.lang = document.body && document.body.dataset.p === 'hing' ? 'es-ES' : 'en-US';
+            rec.lang = (document.body && document.body.dataset.bcp) || 'en-US';
             rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
             rec.onresult = e => { let fin = '', inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else inter += x[0].transcript; } if (inter) emit(P, { text: inter }); if (fin) emit(F, { text: fin }); };
             rec.onerror = ev => { emit(St, { state: 'idle', reason: ev.error }); rej({ code: /not-allowed|service-not-allowed|audio-capture/.test(ev.error) ? 'not_granted' : ev.error }); };
@@ -147,7 +147,6 @@
   function mount() {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const box = document.createElement('div'); box.id = 'yLogin'; box.style.display = 'none'; box.innerHTML = html; document.body.appendChild(box);
-    const acct = document.createElement('div'); acct.id = 'yAcct'; document.body.appendChild(acct);
 
     $('yF1').addEventListener('submit', async e => {
       e.preventDefault(); const em = email(), pw = $('yPw').value;
@@ -186,17 +185,14 @@
       hideLogin(); if (decided) location.reload(); else decide(null);
     };
 
-    // account chip on the "Who's studying?" screen
-    setInterval(() => {
-      const intro = document.getElementById('intro'); const on = !!(intro && intro.isConnected && getComputedStyle(intro).display !== 'none' && getComputedStyle(intro).visibility !== 'hidden' && $('yLogin').style.display === 'none');
-      acct.style.display = on && sb ? 'flex' : 'none';
-      if (!on) return;
-      const want = user ? `<span>👤 ${user.email.replace(/[<>&"]/g, '')}</span><button id="yOut">로그아웃</button>` : `<span>로그인 안 함</span><button id="yLog">로그인하기</button>`;
-      if (acct.dataset.w !== want) { acct.dataset.w = want; acct.innerHTML = want;
-        const o = $('yOut'); if (o) o.onclick = async () => { await sb.auth.signOut(); wipeLocal(); try { localStorage.removeItem(MODE_KEY); } catch (e) {} location.reload(); };
-        const l = $('yLog'); if (l) l.onclick = () => { try { localStorage.removeItem(MODE_KEY); } catch (e) {} showLogin(); };
-      }
-    }, 800);
+    // account info for the app's own menu (top right of the first screen)
+    window.yohoAuth = {
+      get email() { return user ? user.email : null; },
+      async signOut() { try { await sb.auth.signOut(); } catch (e) {} wipeLocal(); try { localStorage.removeItem(MODE_KEY); } catch (e) {} location.reload(); },
+      signIn() { try { localStorage.removeItem(MODE_KEY); } catch (e) {} showLogin(); }
+    };
+    if (!sb) window.yohoAuth = null;
+    window.dispatchEvent(new Event('yoho-auth'));
   }
 
   async function start() {
