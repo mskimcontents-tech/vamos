@@ -477,9 +477,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797911806"></script>
+<script src="config.js?v=1797911841"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797911806"></script>
+<script src="shim.js?v=1797911841"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1569,12 +1569,12 @@ $('defs').innerHTML=CHAR_DEFS;
 const slotStones=s=>!s?0:Array.isArray(s.stones)?s.stones.length:Object.keys(s.sec||{}).filter(d=>s.sec[d]>=60).length;
 const rungsOf=f=>f.langs.reduce((a,l)=>a+slotStones(ALL.p[slotOf(f,l)]),0);
 const IT=()=>iLang()==='en'?{who:"Who's studying?",add:'Add',rung:n=>`${n} rungs`,lead:'Winning!',acct:'Account',out:'Log out',login:'Log in',notIn:'Not logged in (this device only)',claude:'',menu:'Menu',addF:'Add a friend',name:'Name',look:'Look',lang:'Language to learn',make:'Add',cancel:'Cancel',del:'Remove a friend',delQ:n=>`Remove ${n}? Their records will be hidden.`,needName:'Please type a name.'}
- :{who:'누가 공부할까요?',add:'추가',rung:n=>`${n}칸`,lead:'1등!',acct:'계정',out:'로그아웃',login:'로그인하기',notIn:'로그인 안 함 (이 기기에만 저장)',claude:'',menu:'메뉴',addF:'새 친구 만들기',name:'이름',look:'모습',lang:'배울 언어',make:'만들기',cancel:'취소',del:'친구 지우기',delQ:n=>`${n}를 지울까요? 기록은 보이지 않게 돼요.`,needName:'이름을 써 주세요.'};
+ :{who:'누가 공부할까요?',add:'추가',rung:n=>`${n}칸`,lead:'1등!',acct:'계정',out:'로그아웃',login:'로그인하기',notIn:'로그인 안 함 (이 기기에만 저장)',claude:'',menu:'메뉴',addF:'새 친구 만들기',name:'이름',look:'모습',lang:'배울 언어',make:'만들기',cancel:'취소',del:'친구 지우기',delQ:n=>{const c=n.charCodeAt(n.length-1);const j=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'을':'를';return `${n}${j} 지울까요?`},needName:'이름을 써 주세요.'};
 const auth=()=>window.yohoAuth||null;
 function renderAcct(){const a=auth(),T=IT();const em=a&&a.email;
   const web=!!window.VAMOS_CONFIG,wait=web&&!a;
   $('acctBtn').innerHTML=a||wait?`<span aria-hidden="true">👤</span><span class="em">${esc(wait?'…':(em||T.login))}</span><span aria-hidden="true">▾</span>`:`<span aria-hidden="true">☰</span><span class="em">${esc(T.menu)}</span>`;
-  $('acMenu').innerHTML=`${a||wait?`<div class="acHead">${esc(wait?'…':(em||T.notIn))}</div>`:''}<button data-ac="add">➕ ${esc(T.addF)}</button>${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
+  $('acMenu').innerHTML=`${a||wait?`<div class="acHead">${esc(wait?'…':(em||T.notIn))}</div>`:''}${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
 window.addEventListener('yoho-auth',()=>{try{renderAcct()}catch(e){}});
 function showIntro(){
   const il=iLang(),T=IT();
@@ -1635,7 +1635,9 @@ $('intro').addEventListener('click',e=>{
   const lg=e.target.closest('.fLang');if(lg){nf.name=$('fName').value;nf.lang=lg.dataset.l;drawAddFriend();return}
   if(e.target.closest('#fMake')){makeFriend();return}
   if(e.target.closest('#fCancel')||e.target.id==='fMod'){$('fMod').classList.add('hide');return}
-  const dl=e.target.closest('[data-del]');if(dl){const f=ALL.friends.find(x=>x.id===dl.dataset.del);if(f&&ALL.friends.length>1&&confirm(T.delQ(f.name))){ALL.friends=ALL.friends.filter(x=>x!==f);(ALL.gone=ALL.gone||[]).push(f.id);saveAll();showIntro()}return}
+  const dl=e.target.closest('[data-del]');if(dl){const f=ALL.friends.find(x=>x.id===dl.dataset.del);if(f&&ALL.friends.length>1){
+    $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.delQ(f.name))}</h3><div style="width:120px;margin:6px auto">${FCHAR(f,'sad')}</div><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button><button class="fMake" id="fDelYes" data-yes="${esc(f.id)}" style="background:#d6336c">${esc(iLang()==='en'?'Remove':'지우기')}</button></div></div>`}return}
+  const dy=e.target.closest('#fDelYes');if(dy){const id=dy.dataset.yes;ALL.friends=ALL.friends.filter(x=>x.id!==id);(ALL.gone=ALL.gone||[]).push(id);saveAll();showIntro();return}
   const p=e.target.closest('[data-prof]');if(p){pickProfile(p.dataset.prof,p);return}
   const l=e.target.closest('[data-ilang]');if(l){ALL.ilang=l.dataset.ilang;for(const k in ALL.p)ALL.p[k].lang=l.dataset.ilang;saveAll();showIntro()}
 });
