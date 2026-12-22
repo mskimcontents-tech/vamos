@@ -212,6 +212,30 @@ small.rd{display:block;font-size:12px}
 #intro .viewSw button{color:#4a5a80}
 #intro .viewSw button[aria-selected=true]{background:#2a5fa6;color:#fff}
 .race{top:calc(236px + env(safe-area-inset-top))}
+
+.fLooks.f6{grid-template-columns:repeat(3,minmax(0,1fr))}
+#intro .fLook small{display:block;font-weight:700;font-size:13px;color:#4a5070;margin-top:-4px}
+.fHues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#intro .fHue{border:3px solid #eef0f8;border-radius:50%;aspect-ratio:1;padding:6px;background:#f7f9ff;overflow:hidden}
+#intro .fHue.on{border-color:#2a5fa6;background:#e8f0ff}
+
+.lRowW{display:flex;gap:8px;align-items:stretch}.lRowW .lRow{flex:1}
+.lRow.add{border-style:dashed;opacity:.85}
+.lDel{border:2px solid var(--line);background:var(--bg);color:#d6336c;border-radius:16px;padding:0 12px;font:700 14px inherit;cursor:pointer;min-width:56px}
+
+#units .unit{border:0;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 28px rgba(30,40,90,.08);border-radius:26px}
+#units .uHead{background:transparent;color:var(--ink);padding:20px 20px 6px;border-bottom:0}
+#units .uNo{flex:1 0 100%;font:800 12px/1 "Noto Sans KR",sans-serif;letter-spacing:.12em;color:var(--blue)}
+#units .uSay{color:var(--ink)}#units .uSay>svg{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+#units .uHead b{font-size:24px}#units .uHead span span{color:var(--soft);opacity:1}
+#units .tipBtn{background:var(--card);color:var(--ink);border:0;box-shadow:none}
+#units .uHead em{background:var(--card);color:var(--soft)}
+#units .path{padding-top:8px}
+#units .node button{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 82%,#fff),var(--blue));box-shadow:0 5px 0 var(--blue2),0 8px 16px color-mix(in srgb,var(--blue) 30%,transparent);color:#fff}
+#units .node.done button{background:linear-gradient(160deg,#5ad08a,#2fae64)!important;box-shadow:0 5px 0 #23864c!important;color:#fff;font-size:17px}
+#units .node.done .ring{background:conic-gradient(#2fae64 100%,var(--line) 0)}
+#units .node.lock button{background:var(--card)!important;color:var(--soft);box-shadow:0 5px 0 var(--line)!important}
+#units .node.prog:not(.done) button{background:var(--bg)!important;color:var(--blue);box-shadow:none!important;border:3px solid var(--line)}
 </style>
 </head>
 <body data-p="hing">
@@ -477,9 +501,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912029"></script>
+<script src="config.js?v=1797912274"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912029"></script>
+<script src="shim.js?v=1797912274"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -795,7 +819,7 @@ const FR=()=>ALL.friends.find(f=>f.id===fid)||ALL.friends[0];
 function setCourse(id,l){
   const f=ALL.friends.find(x=>x.id===id)||ALL.friends[0];
   fid=f.id;who=f.kind;tl=l||f.cur||f.base;if(!COURSES[tl])tl=f.base;
-  if(!f.langs.includes(tl))f.langs.push(tl);f.cur=tl;
+  if(!f.langs.includes(tl)){f.langs.push(tl);f.mt=Date.now()}f.cur=tl;
   const c=COURSES[tl];UNITS=c.units;TIPS=c.tips;ALLW=UNITS.flatMap(u=>u.w);ALLS=UNITS.flatMap(u=>[...u.s,...u.ls]);
   document.body.dataset.p=who;document.body.dataset.tl=tl;document.body.dataset.bcp=c.bcp;
   const k=slotOf(f,tl);if(!ALL.p[k])ALL.p[k]=Object.assign(fresh(),{lang:iLang(),onboarded:!!(ALL.p[f.id]&&ALL.p[f.id].onboarded),goalMin:(ALL.p[f.id]&&ALL.p[f.id].goalMin)||15});
@@ -868,7 +892,7 @@ try{const l=localStorage.getItem(KEY);if(l){const o=JSON.parse(l);if(o&&o.p){ALL
   else{const old=localStorage.getItem('vamos-espanol-v1');if(old)ALL.p.hing=Object.assign(fresh(),JSON.parse(old))}}catch(e){}
 for(const k in ALL.p)if(['airy','glassy'].includes(ALL.p[k].voice))ALL.p[k].voice='rounded';
 if(!ALL.ilang){ALL.ilang='ko';for(const k in ALL.p)ALL.p[k].lang='ko'}
-function fixData(o){try{if(o&&o.p&&!o.fix1){const x=o.p.hing;if(x&&JSON.stringify(x.done||{})==='{"u1":2}'&&(x.lastDay||'')<='2026-12-21'){x.done={};x.inprog=null}o.fix1=1}}catch(e){}return o}
+function fixData(o){try{if(o&&o.p&&!o.fix1){const x=o.p.hing;if(x&&JSON.stringify(x.done||{})==='{"u1":2}'&&(x.lastDay||'')<='2026-12-21'){x.done={}}o.fix1=1}}catch(e){}return o}
 fixData(ALL);
 function iLang(){return ALL.ilang||'ko'}
 setCourse('hing');
@@ -898,7 +922,7 @@ function mergeAll(r){let ch=false;if(!r||!r.p)return false;r=fixData(JSON.parse(
     const m=mergeSlot(me,x);if(JSON.stringify(m)!==JSON.stringify(me)){ALL.p[k]=m;if(ALL.ilang)m.lang=ALL.ilang;ch=true}}
   if(Array.isArray(r.friends))for(const rf of r.friends){const f=ALL.friends.find(x=>x.id===rf.id);
     if(!f){if(!(ALL.gone||[]).includes(rf.id)){ALL.friends.push(JSON.parse(JSON.stringify(rf)));ch=true}}
-    else{for(const l of rf.langs||[])if(!f.langs.includes(l)){f.langs.push(l);ch=true}if((rf.mt||0)>(f.mt||0)){Object.assign(f,{name:rf.name,kind:rf.kind,hue:rf.hue,mt:rf.mt});ch=true}}}
+    else if((rf.mt||0)>(f.mt||0)){Object.assign(f,{name:rf.name,kind:rf.kind,hue:rf.hue,mt:rf.mt,langs:(rf.langs||f.langs).slice()});if(!f.langs.includes(f.cur))f.cur=f.langs[0];ch=true}}
   if(Array.isArray(r.gone))for(const g of r.gone){if(!(ALL.gone=ALL.gone||[]).includes(g))ALL.gone.push(g);const i=ALL.friends.findIndex(f=>f.id===g);if(i>=0&&ALL.friends.length>1){ALL.friends.splice(i,1);ch=true}}
   if(r.ilang&&(r.updated||0)>(ALL.updated||0)&&r.ilang!==ALL.ilang){ALL.ilang=r.ilang;for(const k in ALL.p)ALL.p[k].lang=r.ilang;ch=true}
   ALL.updated=Math.max(ALL.updated||0,r.updated||0);
@@ -985,6 +1009,12 @@ const CHAR_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden
 <radialGradient id="gBeak" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#f27a1a"/></radialGradient>
 <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#f5b400"/></linearGradient>
 <linearGradient id="gStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e9bf62"/></linearGradient>
+<radialGradient id="gBun" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#fbf1f4"/><stop offset="1" stop-color="#e9cfd8"/></radialGradient>
+<radialGradient id="gCat" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".6" stop-color="#ffb366"/><stop offset="1" stop-color="#e8893a"/></radialGradient>
+<radialGradient id="gPup" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff1dc"/><stop offset=".6" stop-color="#f3d3a6"/><stop offset="1" stop-color="#d9ac74"/></radialGradient>
+<radialGradient id="gPupEar" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#b98a5a"/><stop offset="1" stop-color="#7d5532"/></radialGradient>
+<radialGradient id="gBear" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#d9a77a"/><stop offset=".6" stop-color="#b47a4c"/><stop offset="1" stop-color="#8a5732"/></radialGradient>
+<radialGradient id="gMuz" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f1dcc4"/></radialGradient>
 </defs></svg>`;
 const ITEMS=[
  {id:'ribbon',slot:'deco',need:1,ko:'분홍 리본',en:'Pink ribbon'},
@@ -1034,10 +1064,38 @@ const chickBody=(mood)=>{
 <ellipse cx="100" cy="168" rx="34" ry="26" fill="#fff6c8" opacity=".7"/>
 <ellipse cx="66" cy="114" rx="11" ry="6.5" fill="#ff9fb2" opacity=".6"/><ellipse cx="134" cy="114" rx="11" ry="6.5" fill="#ff9fb2" opacity=".6"/>
 ${eyesFor(mood)}${beak}`};
+
+const mouthFor=m=>m==='happy'?`<path d="M90 121q10 11 20 0" stroke="#3a2a30" stroke-width="4" fill="#e86d84" stroke-linejoin="round"/>`:m==='sad'?`<path d="M91 126q9-8 18 0" stroke="#3a2a30" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<path d="M92 119q4 5 8 0q4 5 8 0" stroke="#3a2a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+const blush=`<ellipse cx="64" cy="116" rx="11" ry="6.5" fill="#ff9fb2" opacity=".6"/><ellipse cx="136" cy="116" rx="11" ry="6.5" fill="#ff9fb2" opacity=".6"/>`;
+const pawFeet=c=>`<ellipse cx="78" cy="204" rx="17" ry="9" fill="${c}"/><ellipse cx="122" cy="204" rx="17" ry="9" fill="${c}"/>`;
+const bunnyBody=m=>`${pawFeet('#f3dbe3')}<g filter="url(#fz)"><ellipse cx="100" cy="160" rx="52" ry="44" fill="url(#gBun)"/>
+<ellipse cx="76" cy="40" rx="14" ry="36" transform="rotate(-10 76 40)" fill="url(#gBun)"/><ellipse cx="124" cy="40" rx="14" ry="36" transform="rotate(10 124 40)" fill="url(#gBun)"/>
+<circle cx="100" cy="100" r="52" fill="url(#gBun)"/></g>
+<ellipse cx="76" cy="42" rx="6" ry="24" transform="rotate(-10 76 42)" fill="#ffb8c8"/><ellipse cx="124" cy="42" rx="6" ry="24" transform="rotate(10 124 42)" fill="#ffb8c8"/>
+<ellipse cx="100" cy="168" rx="28" ry="22" fill="#fff" opacity=".8"/>${blush}${eyesFor(m)}<path d="M95 110l5 5 5-5z" fill="#ff8fa8"/>${mouthFor(m)}`;
+const catBody=m=>`${pawFeet('#ffe2c2')}<g filter="url(#fz)"><path d="M150 176q34-4 30-40" stroke="#f0974a" stroke-width="13" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="160" rx="52" ry="44" fill="url(#gCat)"/>
+<path d="M54 74l6-44 34 24z" fill="url(#gCat)"/><path d="M146 74l-6-44-34 24z" fill="url(#gCat)"/>
+<circle cx="100" cy="100" r="52" fill="url(#gCat)"/></g>
+<path d="M62 62l3-22 17 12z" fill="#ffb8c8"/><path d="M138 62l-3-22-17 12z" fill="#ffb8c8"/>
+<path d="M88 52q12 6 24 0M90 62q10 4 20 0" stroke="#e07a2e" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="100" cy="117" rx="22" ry="14" fill="url(#gMuz)"/><ellipse cx="100" cy="168" rx="28" ry="22" fill="#fff3e2" opacity=".75"/>
+<path d="M58 112h-20M58 120l-18 4M142 112h20M142 120l18 4" stroke="#b06a32" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>${blush}${eyesFor(m)}<path d="M95 109l5 5 5-5z" fill="#e86d84"/>${mouthFor(m)}`;
+const pupBody=m=>`${pawFeet('#e9c79b')}<g filter="url(#fz)"><ellipse cx="100" cy="160" rx="52" ry="44" fill="url(#gPup)"/>
+<circle cx="100" cy="100" r="52" fill="url(#gPup)"/>
+<ellipse cx="50" cy="96" rx="16" ry="34" transform="rotate(18 50 96)" fill="url(#gPupEar)"/><ellipse cx="150" cy="96" rx="16" ry="34" transform="rotate(-18 150 96)" fill="url(#gPupEar)"/></g>
+<ellipse cx="118" cy="86" rx="16" ry="14" fill="#c99662" opacity=".55"/>
+<ellipse cx="100" cy="119" rx="24" ry="16" fill="url(#gMuz)"/><ellipse cx="100" cy="168" rx="28" ry="22" fill="#fff8ec" opacity=".8"/>${blush}${eyesFor(m)}<ellipse cx="100" cy="110" rx="8" ry="6" fill="#3a2a30"/>${mouthFor(m)}`;
+const bearBody=m=>`${pawFeet('#9c673f')}<g filter="url(#fz)"><ellipse cx="100" cy="160" rx="54" ry="45" fill="url(#gBear)"/>
+<circle cx="56" cy="58" r="18" fill="url(#gBear)"/><circle cx="144" cy="58" r="18" fill="url(#gBear)"/>
+<circle cx="100" cy="100" r="53" fill="url(#gBear)"/></g>
+<circle cx="56" cy="58" r="9" fill="#e9b98e"/><circle cx="144" cy="58" r="9" fill="#e9b98e"/>
+<ellipse cx="100" cy="119" rx="25" ry="17" fill="url(#gMuz)"/><ellipse cx="100" cy="168" rx="30" ry="24" fill="#e9c39a" opacity=".7"/>${blush}${eyesFor(m)}<ellipse cx="100" cy="110" rx="8" ry="6" fill="#3a2a30"/>${mouthFor(m)}`;
+const BODIES={yoho:sheepBody,hing:chickBody,bunny:bunnyBody,cat:catBody,pup:pupBody,bear:bearBody};
+const KINDS=[['yoho','양','Sheep'],['hing','병아리','Chick'],['bunny','토끼','Bunny'],['cat','고양이','Cat'],['pup','강아지','Puppy'],['bear','곰','Bear']];
 const CHAR=(who,mood='normal',items=[],cls='')=>{
  const it=k=>items.includes(k)?ITEM_SVG[k]:'';
- const body=who==='hing'?chickBody(mood):sheepBody(mood);
- return `<svg class="char ${cls}" viewBox="0 0 200 220" role="img" aria-label="${who==='hing'?'힝끼꼬꼬':'요호'}"><ellipse cx="100" cy="210" rx="58" ry="8" fill="#0b3a5a" opacity=".12"/>${body}${it('backpack')}${it('glasses')}${it('hat')}${it('headphones')}${it('crown')}${it('ribbon')}${it('flower')}${it('wand')}</svg>`};
+ const body=(BODIES[who]||sheepBody)(mood);
+ return `<svg class="char ${cls}" viewBox="0 0 200 220" role="img" aria-label="${esc((KINDS.find(k=>k[0]===who)||KINDS[0])[1])}"><ellipse cx="100" cy="210" rx="58" ry="8" fill="#0b3a5a" opacity=".12"/>${body}${it('backpack')}${it('glasses')}${it('hat')}${it('headphones')}${it('crown')}${it('ribbon')}${it('flower')}${it('wand')}</svg>`};
 
 
 function sol(mood,size){const m=mood==='party'||mood==='happy'?'happy':mood==='sad'?'sad':'normal';return CHAR(who,m,[],'mascot').replace('<svg ','<svg style="'+hueOf(FR())+'width:'+(size||96)+'px;height:auto;flex:none" ')}
@@ -1171,11 +1229,11 @@ function renderHome(){
   const [nu,nl]=nextLesson();
   $('units').innerHTML=UNITS.map((u,ui)=>{
     const d=S.done[u.id]||0;
-    return `<section class="unit"><div class="uHead" style="background:${u.c}"><span class="uEmo" aria-hidden="true">${u.emo||''}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
+    return `<section class="unit"><div class="uHead"><span class="uNo">${esc(S.lang==='en'?'UNIT':'단원')} ${ui+1}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
-        const rg=ip||dn;return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${rg?'prog':''}">${rg?`<span class="ring" style="--p:${dn?100:pc}%">`:''}<button data-u="${ui}" data-l="${li}" style="background:${u.c}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'100%':ip?pc+'%':li+1}</button>${rg?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
+        const rg=ip||dn;return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${rg?'prog':''}">${rg?`<span class="ring" style="--p:${dn?100:pc}%">`:''}<button data-u="${ui}" data-l="${li}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'100%':ip?pc+'%':li+1}</button>${rg?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
       }).join('')}</div></section>`
   }).join('');
 }
@@ -1599,11 +1657,12 @@ function showIntro(){
 let climbView=false;
 let nf={kind:'yoho',hue:0,lang:'ja'};
 const HUES=[0,140,220,300];
-function openAddFriend(){const T=IT();nf={kind:'yoho',hue:140,lang:'ja',name:''};drawAddFriend();$('fMod').classList.remove('hide');setTimeout(()=>$('fName')&&$('fName').focus(),50)}
+function openAddFriend(){const T=IT();nf={kind:'bunny',hue:0,lang:'ja',name:''};drawAddFriend();$('fMod').classList.remove('hide');setTimeout(()=>$('fName')&&$('fName').focus(),50)}
 function drawAddFriend(){const T=IT(),il=iLang();
   $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(T.addF)}</h3>
    <label class="fL" for="fName">${esc(T.name)}</label><input id="fName" maxlength="12" value="${esc(nf.name||'')}" autocomplete="off">
-   <div class="fL">${esc(T.look)}</div><div class="fLooks">${['yoho','hing'].flatMap(k=>HUES.map(hu=>`<button class="fLook ${nf.kind===k&&nf.hue===hu?'on':''}" data-k="${k}" data-h="${hu}" aria-label="look">${FCHAR({kind:k,hue:hu},'normal')}</button>`)).join('')}</div>
+   <div class="fL">${esc(T.look)}</div><div class="fLooks f6">${KINDS.map(([k,ko,en])=>`<button class="fLook ${nf.kind===k?'on':''}" data-k="${k}" data-h="${nf.hue}" aria-label="${esc(il==='en'?en:ko)}">${FCHAR({kind:k,hue:nf.hue},'normal')}<small>${esc(il==='en'?en:ko)}</small></button>`).join('')}</div>
+   <div class="fL">${esc(il==='en'?'Color':'색깔')}</div><div class="fHues">${HUES.map(hu=>`<button class="fHue ${nf.hue===hu?'on':''}" data-k="${nf.kind}" data-h="${hu}" aria-label="color">${FCHAR({kind:nf.kind,hue:hu},'happy')}</button>`).join('')}</div>
    <div class="fL">${esc(T.lang)}</div><div class="fLangs">${LORDER.map(l=>`<button class="fLang ${nf.lang===l?'on':''}" data-l="${l}">${COURSES[l].flag} ${esc(COURSES[l][il==='en'?'en':'ko'])}</button>`).join('')}</div>
    <p class="fErr" id="fErr"></p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(T.cancel)}</button><button class="fMake" id="fMake">${esc(T.make)}</button></div></div>`}
 function makeFriend(){const T=IT();const name=($('fName').value||'').trim();if(!name){$('fErr').textContent=T.needName;return}
@@ -1633,7 +1692,7 @@ $('intro').addEventListener('click',e=>{
   if(ac){$('acMenu').classList.add('hide');const v=ac.dataset.ac,a=auth();
     if(v==='add')openAddFriend();else if(v==='del')delFriend();else if(v==='out'&&a)a.signOut();else if(v==='in'&&a)a.signIn();return}
   if(!e.target.closest('#acMenu'))$('acMenu').classList.add('hide');
-  const lk=e.target.closest('.fLook[data-k]');if(lk){nf.name=$('fName').value;nf.kind=lk.dataset.k;nf.hue=+lk.dataset.h;drawAddFriend();return}
+  const lk=e.target.closest('.fLook[data-k],.fHue[data-k]');if(lk){nf.name=$('fName').value;nf.kind=lk.dataset.k;nf.hue=+lk.dataset.h;drawAddFriend();return}
   const lg=e.target.closest('.fLang');if(lg){nf.name=$('fName').value;nf.lang=lg.dataset.l;drawAddFriend();return}
   if(e.target.closest('#fMake')){makeFriend();return}
   if(e.target.closest('#fCancel')||e.target.id==='fMod'){$('fMod').classList.add('hide');return}
@@ -1644,12 +1703,18 @@ $('intro').addEventListener('click',e=>{
   const l=e.target.closest('[data-ilang]');if(l){ALL.ilang=l.dataset.ilang;for(const k in ALL.p)ALL.p[k].lang=l.dataset.ilang;saveAll();showIntro()}
 });
 $('intro').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fName')makeFriend()});
+const lessonsOf=s=>Object.values((s&&s.done)||{}).reduce((a,b)=>a+Math.min(b,4),0);
 function openLangs(){const f=FR(),L1=S.lang==='en';
   $('tipH').textContent=L1?`${f.name}'s languages`:`${f.name}의 언어`;
-  $('tipB').innerHTML=`<div class="lList">${LORDER.map(l=>{const c=COURSES[l],has=f.langs.includes(l),n=has?slotStones(ALL.p[slotOf(f,l)]):0;
-    return `<button class="lRow ${l===tl?'on':''}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${has?(l===tl?(L1?'Studying now':'지금 공부 중'):(L1?`${n} rungs`:`${n}칸`)):(L1?'+ Add':'+ 추가하기')}</span></button>`}).join('')}</div>
-`;
+  $('tipB').innerHTML=`<div class="lList">${LORDER.map(l=>{const c=COURSES[l],has=f.langs.includes(l),n=has?lessonsOf(ALL.p[slotOf(f,l)]):0;
+    const st=has?(l===tl?(L1?'Studying now':'지금 공부 중'):(L1?`${n} ${n===1?'lesson':'lessons'} done`:`레슨 ${n}개 완료`)):(L1?'+ Add':'+ 추가하기');
+    return `<div class="lRowW"><button class="lRow ${l===tl?'on':''} ${has?'':'add'}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${esc(st)}</span></button>${has&&f.langs.length>1?`<button class="lDel" data-dell="${l}" aria-label="${L1?'remove':'빼기'}">${L1?'Remove':'빼기'}</button>`:''}</div>`}).join('')}</div>`;
   $('tipClose').textContent=L1?'Close':'닫기';$('tipM').classList.remove('hide')}
+$('tipB').addEventListener('click',e=>{const d=e.target.closest('[data-dell]');if(!d)return;e.stopImmediatePropagation();const l=d.dataset.dell,f=FR(),L1=S.lang==='en',c=COURSES[l];
+  $('tipB').innerHTML=`<p style="font-size:18px;font-weight:700;margin:0 0 6px">${esc(L1?`Remove ${c.en}?`:`${c.ko}를 뺄까요?`)}</p><p style="color:var(--soft);margin:0 0 14px">${esc(L1?'Your progress stays saved. Add it again anytime to continue.':'공부한 기록은 그대로 남아요. 다시 추가하면 이어서 할 수 있어요.')}</p><div style="display:flex;gap:10px"><button class="btn ghost" data-nol="1" style="flex:1">${L1?'Cancel':'취소'}</button><button class="btn" data-yesl="${l}" style="flex:1;background:#d6336c;box-shadow:0 4px 0 #a51f4d">${L1?'Remove':'빼기'}</button></div>`});
+$('tipB').addEventListener('click',e=>{if(e.target.closest('[data-nol]')){openLangs();return}const y=e.target.closest('[data-yesl]');if(!y)return;const l=y.dataset.yesl,f=FR();
+  f.langs=f.langs.filter(x=>x!==l);f.mt=Date.now();if(!f.langs.length)f.langs=[f.base];
+  if(tl===l){setCourse(f.id,f.langs[0]);renderHome();scrollTo(0,0)}else saveAll();save();openLangs()});
 $('tipB').addEventListener('click',e=>{
   const s=e.target.closest('[data-swl]');if(s){const l=s.dataset.swl;$('tipM').classList.add('hide');if(l!==tl){setCourse(fid,l);saveAll();renderHome();scrollTo(0,0)}return}
   if(e.target.closest('#swFriend')){$('tipM').classList.add('hide');showIntro()}});
