@@ -573,9 +573,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797916126"></script>
+<script src="config.js?v=1797916427"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797916126"></script>
+<script src="shim.js?v=1797916427"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1678,7 +1678,7 @@ function mergeAll(r){let ch=false;if(!r||!r.p)return false;r=fixData(JSON.parse(
     if(!f){if(!(ALL.gone||[]).includes(rf.id)){ALL.friends.push(JSON.parse(JSON.stringify(rf)));ch=true}}
     else if((rf.mt||0)>(f.mt||0)){Object.assign(f,{name:rf.name,kind:rf.kind,hue:rf.hue,mt:rf.mt,langs:(rf.langs||f.langs).slice()});if(!f.langs.includes(f.cur))f.cur=f.langs[0];ch=true}}
   if(Array.isArray(r.gone))for(const g of r.gone){if(!(ALL.gone=ALL.gone||[]).includes(g))ALL.gone.push(g);const i=ALL.friends.findIndex(f=>f.id===g);if(i>=0&&ALL.friends.length>1){ALL.friends.splice(i,1);ch=true}}
-  if(r.ilang&&(r.updated||0)>(ALL.updated||0)&&r.ilang!==ALL.ilang){ALL.ilang=r.ilang;for(const k in ALL.p)ALL.p[k].lang=r.ilang;ch=true}
+  for(const k in ALL.p)if(ALL.ilang&&ALL.p[k].lang!==ALL.ilang)ALL.p[k].lang=ALL.ilang;
   ALL.updated=Math.max(ALL.updated||0,r.updated||0);
   const f=FR();if(fid!==f.id)fid=f.id;const k=slotOf(f,tl);if(ALL.p[k])S=ALL.p[k];
   try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}return ch}
