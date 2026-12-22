@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913350"></script>
+<script src="config.js?v=1797913421"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913350"></script>
+<script src="shim.js?v=1797913421"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1011,6 +1011,7 @@ function say(text,slow){
   const v=S.voice||'airy',id=++sayId;
   clearTimeout(sayTimer);
   try{speechSynthesis.cancel()}catch(e){}
+  try{tts&&tts.stop&&Promise.resolve(tts.stop()).catch(()=>{})}catch(e){}
   const tiny=String(text).replace(/[^\p{L}\p{N}]/gu,'').length<=3;
   if(tts&&!tiny&&!v.startsWith('dev')&&v!=='device'){tts.speak(text,{language:TL(),voice:v,rate:(slow?.5:.92)*(S.spd||1)}).then(r=>{if(r===false&&id===sayId)fallback()}).catch(e=>{if(id===sayId&&!/abort|cancel|interrupt/i.test((e&&(e.code||e.message))||''))fallback()})}
   else{try{tts&&tts.stop()}catch(e){}fallback()}
