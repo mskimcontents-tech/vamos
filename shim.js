@@ -58,6 +58,25 @@
       };
     }
   };
+  // bring my own characters (the ones with any progress, or ones I made) into the family I join
+  async function bringMine(code) {
+    let mine = {}; try { mine = (await load()).study || {}; } catch (e) { return; }
+    const { data } = await sb.from('family').select('data').eq('code', code).maybeSingle(); if (!data) return;
+    const fam = data.data || {}; const fs = fam.study = fam.study || {}; fs.p = fs.p || {}; fs.friends = fs.friends || [];
+    const used = s => s && (Object.keys(s.done || {}).length || Object.keys(s.sec || {}).length || (s.stones || []).length || Object.keys(s.tests || {}).length);
+    const gone = new Set(mine.gone || []);
+    for (const f of (mine.friends || [])) {
+      if (gone.has(f.id)) continue;
+      const keys = Object.keys(mine.p || {}).filter(k => k === f.id || k.startsWith(f.id + '~'));
+      const isDefault = f.id === 'yoho' || f.id === 'hing';
+      if (isDefault && !keys.some(k => used(mine.p[k]))) continue; // untouched starter character
+      let id = f.id; if (fs.friends.some(x => x.id === id)) id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      fs.friends.push(Object.assign({}, f, { id, mt: Date.now() }));
+      for (const k of keys) fs.p[id + k.slice(f.id.length)] = Object.assign({}, mine.p[k], { updated: Date.now() });
+    }
+    fs.updated = Date.now();
+    await sb.from('family').update({ data: fam, updated_at: new Date().toISOString() }).eq('code', code);
+  }
   const famApi = {
     get code() { return famCode; },
     async create() {
@@ -70,6 +89,7 @@
     async join(code) {
       code = String(code || '').trim().toUpperCase(); if (!code) throw new Error('code');
       const r = await sb.from('family_members').insert({ code, user_id: user.id }); if (r.error) throw r.error;
+      try { await bringMine(code); } catch (e) {}
       famCode = code; try { localStorage.removeItem('yoho-hing-v1'); } catch (e) {} location.reload();
     },
     async switchTo(code) {
