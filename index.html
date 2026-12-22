@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797914129"></script>
+<script src="config.js?v=1797914434"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797914129"></script>
+<script src="shim.js?v=1797914434"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2270,11 +2270,11 @@ let sampler=null,hist=[],busy=false,abort=null;
 use('sample').then(x=>{sampler=x;if(!x){$('askTop').classList.add('hide');$('askLesson').classList.add('hide')}});
 function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('cLog').appendChild(d);$('cLog').scrollTop=1e9;return d}
 function chatIntro(){
-  const log=$('cLog');log.innerHTML='';
+  const log=$('cLog');log.innerHTML='';hist=S.chat=Array.isArray(S.chat)?S.chat:[];
   bubble('ai',ct().hi);
   const c=document.createElement('div');c.className='chips';
   ct().ex.forEach(q=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=q;b.onclick=()=>ask(q);c.appendChild(b)});
-  log.appendChild(c);
+  if(!hist.length)log.appendChild(c);
   hist.forEach(m=>bubble(m.role==='user'?'me':'ai',m.content));
 }
 function openChat(){
@@ -2304,7 +2304,7 @@ async function ask(q){
   try{
     const r=await sampler(msgs,{cache:false,modelTier:'default',signal:abort.signal,onText:({text})=>{out.textContent=text;$('cLog').scrollTop=1e9}});
     const ans=(r.text||'').replace(/\*\*/g,'').trim();
-    out.textContent=ans;hist.push({role:'assistant',content:ans});
+    out.textContent=ans;hist.push({role:'assistant',content:ans});if(hist.length>200)hist.splice(0,hist.length-200);S.chat=hist;save();
   }catch(e){
     hist.pop();
     out.classList.add('err');out.textContent=e?.code==='not_granted'?ct().off:(e?.text||ct().fail);
