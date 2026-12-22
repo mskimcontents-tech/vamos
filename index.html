@@ -243,6 +243,9 @@ small.rd{display:block;font-size:12px}
 .race .lad .rungs{bottom:0!important;background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 7px),#e9b47a calc(var(--step) - 7px) var(--step))!important}
 #intro .race.climb .racer{bottom:calc(var(--n,0) * var(--step))}
 .spk.slow{font-size:14px!important;font-weight:800;width:auto!important;min-width:48px;padding:0 10px}
+#units .uHead>.uEmo{width:66px;height:66px;padding:2px;overflow:visible}#units .uEmo svg{width:100%;height:100%;overflow:visible}
+.tok{border-bottom:0!important;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--blue) 70%,transparent);text-decoration-thickness:2.5px;text-underline-offset:6px}
+#lb .big{padding-bottom:8px}
 </style>
 </head>
 <body data-p="hing">
@@ -287,7 +290,7 @@ small.rd{display:block;font-size:12px}
   <button id="loginTop" class="askBtn hide" style="background:#2a5fa6;color:#fff">로그인</button>
   <button id="tlBtn" class="askBtn" style="background:rgba(255,255,255,.6);color:#1f2340"></button>
   <button id="setBtn" class="askBtn" style="background:rgba(255,255,255,.6);color:#1f2340">설정</button>
-  <button class="askBtn" id="askTop">질문하기</button>
+  <button class="askBtn" id="askTop">채팅</button>
 </div></header>
 
 <style>
@@ -508,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797912938"></script>
+<script src="config.js?v=1797913152"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797912938"></script>
+<script src="shim.js?v=1797913152"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -834,6 +837,23 @@ function setCourse(id,l){
 }
 const hueOf=f=>f&&f.hue?`filter:hue-rotate(${f.hue}deg) saturate(1.15);`:'';
 const FCHAR=(f,mood,cls='')=>{const s=CHAR(f.kind,mood,[],cls);return f.hue?s.replace('<svg ',`<svg style="${hueOf(f)}" `):s};
+
+const PROP_SVG={
+ greet:`<path d="M146 138q22-14 20-44" stroke="#f3e2c8" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="166" cy="88" r="15" fill="#fff6e8" stroke="#e7c9a2" stroke-width="3"/><path d="M186 66q9 8 9 20M194 54q14 12 14 32" stroke="#ff9f43" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ cafe:`<g transform="translate(126 148)"><path d="M0 0h36l-4 34q-1 7-8 7H12q-7 0-8-7z" fill="#fff" stroke="#8a5a3a" stroke-width="3"/><path d="M35 8q13 0 13 11t-13 11" fill="none" stroke="#8a5a3a" stroke-width="4.5"/><rect x="3" y="13" width="30" height="9" fill="#c58a5a"/><path d="M11-5q-6-9 0-16M24-5q-6-9 0-16" stroke="#cdbfb3" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`,
+ intro:`<g transform="translate(68 146) rotate(-4)"><rect width="64" height="34" rx="9" fill="#fff" stroke="#ff6f9c" stroke-width="3"/><path d="M0 9a9 9 0 0 1 9-9h46a9 9 0 0 1 9 9v3H0z" fill="#ff6f9c"/><path d="M13 25h38" stroke="#b9bfd6" stroke-width="4" stroke-linecap="round"/></g>`,
+ num:`<g font-family="Fredoka,Jua,sans-serif" font-weight="700" font-size="20" text-anchor="middle"><g transform="translate(150 40) rotate(10)"><rect x="-15" y="-15" width="30" height="30" rx="8" fill="#ffd43b"/><text y="7" fill="#7a4f00">1</text></g><g transform="translate(178 72) rotate(-8)"><rect x="-15" y="-15" width="30" height="30" rx="8" fill="#74c0fc"/><text y="7" fill="#0b4a7a">2</text></g><g transform="translate(176 112) rotate(6)"><rect x="-15" y="-15" width="30" height="30" rx="8" fill="#ff8fab"/><text y="7" fill="#7a1534">3</text></g></g>`,
+ food:`<g transform="translate(136 146)"><circle cx="16" cy="18" r="18" fill="#ff5a5a"/><circle cx="9" cy="11" r="5" fill="#fff" opacity=".55"/><path d="M16 1q2-9 9-11" stroke="#6b4a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M18-2q11-9 18 0q-9 7-18 0z" fill="#5cc45c"/></g>`,
+ family:`<path d="M168 120q4-30-6-52" stroke="#b9bfd6" stroke-width="2.5" fill="none"/><path d="M162 70c-14-10-22-26-10-34 7-4 12 0 14 5 2-5 7-9 14-5 12 8 4 24-10 34z" transform="translate(-4 -6)" fill="#ff6f9c"/><circle cx="152" cy="40" r="4" fill="#fff" opacity=".7"/>`,
+ colors:`<g transform="translate(128 146) rotate(-12)"><path d="M24 0C8 0 0 12 0 22c0 12 10 20 22 20 6 0 6-5 4-8s0-7 5-7h6c7 0 11-5 11-12C48 7 37 0 24 0z" fill="#f6e3c4" stroke="#c9a876" stroke-width="2.5"/><circle cx="14" cy="14" r="4.5" fill="#ff5a5a"/><circle cx="26" cy="9" r="4.5" fill="#ffd43b"/><circle cx="37" cy="15" r="4.5" fill="#4dabf7"/><circle cx="12" cy="27" r="4.5" fill="#51cf66"/></g><path d="M168 132l20-34" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round"/><path d="M186 101l5-9 4 3-5 9z" fill="#ff6f9c"/>`,
+ dir:`<path d="M176 64v142" stroke="#a0703f" stroke-width="7" stroke-linecap="round"/><path d="M152 70h40l10 10-10 10h-40z" fill="#4dabf7"/><path d="M200 98h-40l-10 10 10 10h40z" fill="#ffb84d"/>`,
+ shop:`<g transform="translate(130 140)"><path d="M10 14q0-16 13-16t13 16" fill="none" stroke="#c2255c" stroke-width="4"/><path d="M0 12h46l-4 40H4z" fill="#ff8fab"/><path d="M6 20h34" stroke="#fff" stroke-width="3" opacity=".7"/></g>`,
+ days:`<g transform="translate(146 30) rotate(8)"><rect width="46" height="46" rx="8" fill="#fff" stroke="#c9cfe4" stroke-width="3"/><path d="M0 8a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v8H0z" fill="#ff6b6b"/><path d="M12-5v10M34-5v10" stroke="#6b7090" stroke-width="4" stroke-linecap="round"/><text x="23" y="38" text-anchor="middle" font-family="Fredoka,Jua,sans-serif" font-weight="700" font-size="18" fill="#3b4060">7</text></g>`,
+ weather:`<path d="M36 50q64-62 128 0z" fill="#748ffc"/><path d="M36 50q16-12 32 0q16-12 32 0q16-12 32 0q16-12 32 0" fill="#5c7cfa"/><path d="M100 50v-14" stroke="#495057" stroke-width="4"/><path d="M152 56v40q0 9 8 9" stroke="#495057" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 74q-4 7 0 10t4-4q-1-4-4-6zM180 34q-4 7 0 10t4-4q-1-4-4-6z" fill="#74c0fc"/>`,
+ travel:`<g transform="translate(132 148)"><rect x="0" y="6" width="44" height="40" rx="8" fill="#ffa94d"/><path d="M14 6V0h16v6" fill="none" stroke="#a0570f" stroke-width="4"/><path d="M0 22h44" stroke="#a0570f" stroke-width="3" opacity=".5"/><circle cx="9" cy="48" r="4" fill="#495057"/><circle cx="35" cy="48" r="4" fill="#495057"/></g><g transform="translate(148 30) rotate(-18)"><path d="M0 10h40l8-6v12l-8-6" fill="#e7f5ff" stroke="#74c0fc" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 10l-6-12h7l9 12M16 10l-6 12h7l9-12" fill="#a5d8ff"/></g>`
+};
+const EMO2PROP={'👋':'greet','☕':'cafe','🙋':'intro','🔢':'num','🍎':'food','👨‍👩‍👧':'family','🎨':'colors','🧭':'dir','🛍️':'shop','📅':'days','🌦️':'weather','✈️':'travel'};
+const UNITART=(u,f)=>{const pk=EMO2PROP[u.emo];const s=FCHAR(f||FR(),'happy','unitArt');return pk?s.replace('</svg>','<g transform="translate(-25 -32) scale(1.25)">'+PROP_SVG[pk]+'</g></svg>').replace('viewBox="0 0 200 220"','viewBox="10 10 200 220"'):s};
 const RD=x=>{if(!CJK())return '';const it=Array.isArray(x)?x:(ALLW.find(w=>w[0]===x)||ALLS.find(s=>s[0]===x));return it&&it[3]?it[3]:''};
 function TX(text){const s=String(text);
   if(COURSES[tl].cjk){let segs=[];try{segs=[...new Intl.Segmenter(tl,{granularity:'word'}).segment(s)]}catch(e){return esc(s)}
@@ -1242,7 +1262,7 @@ function renderHome(){
   const [nu,nl]=nextLesson();
   $('units').innerHTML=UNITS.map((u,ui)=>{
     const d=S.done[u.id]||0;
-    return `<section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${u.emo||''}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
+    return `<section class="unit"><div class="uHead"><span class="uNo">UNIT ${ui+1}</span><span class="uEmo" aria-hidden="true">${UNITART(u)}</span><button class="uSay" data-say="${esc(u.es)}" aria-label="play ${esc(u.es)}"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span><b>${esc(u.es)}</b><span>${esc(u[S.lang])}</span></span></button><span class="uR"><button class="tipBtn" data-vocab="${u.id}">${esc(t().vocab)}</button><button class="tipBtn" data-tip="${u.id}">${esc(t().tips)}</button><em>${d}/${NL}</em></span></div><div class="path">${
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
@@ -1569,8 +1589,8 @@ const checkHandler=$('checkBtn').onclick;
 function rebindCheck(){$('checkBtn').onclick=checkHandler}
 
 /* ---------- ask Claude chat ---------- */
-const CT={ko:{title:'스페인어 질문',ph:'궁금한 거 물어보세요',hi:'뭐든 물어보세요! 단어 차이, 문법, 발음 다 괜찮아요.',ex:['adiós랑 chao는 뭐가 달라?','ser랑 estar 차이가 뭐야?','¿cómo estás?에 어떻게 대답해?'],thinking:'생각 중…',off:'이 화면에서는 질문 기능을 쓸 수 없어요.',fail:'답을 못 가져왔어요. 잠시 후 다시 해 주세요.',ask:'질문하기',askS:'질문'},
- en:{title:'Ask about Spanish',ph:'Ask anything',hi:'Ask me anything: word differences, grammar, pronunciation.',ex:['What\'s the difference between adiós and chao?','ser vs estar?','How do I answer ¿cómo estás?'],thinking:'Thinking…',off:'Asking isn\'t available in this view.',fail:'Couldn\'t get an answer. Try again in a moment.',ask:'Ask',askS:'Ask'}};
+const CT={ko:{title:'스페인어 채팅',ph:'궁금한 거 물어보세요',hi:'뭐든 물어보세요! 단어 차이, 문법, 발음 다 괜찮아요.',ex:['adiós랑 chao는 뭐가 달라?','ser랑 estar 차이가 뭐야?','¿cómo estás?에 어떻게 대답해?'],thinking:'생각 중…',off:'이 화면에서는 질문 기능을 쓸 수 없어요.',fail:'답을 못 가져왔어요. 잠시 후 다시 해 주세요.',ask:'채팅',askS:'채팅'},
+ en:{title:'Spanish chat',ph:'Ask anything',hi:'Ask me anything: word differences, grammar, pronunciation.',ex:['What\'s the difference between adiós and chao?','ser vs estar?','How do I answer ¿cómo estás?'],thinking:'Thinking…',off:'Asking isn\'t available in this view.',fail:'Couldn\'t get an answer. Try again in a moment.',ask:'Chat',askS:'Chat'}};
 const CT2={ko:retarget(CT.ko),en:retarget(CT.en)};CT2.ko.ex=['I\'m fine이랑 I\'m good은 뭐가 달라?','a랑 the는 언제 써?','How are you?에 어떻게 대답해?'];CT2.en.ex=['I\'m fine vs I\'m good?','When do I use a vs the?','How do I answer How are you?'];
 const CTc={};
 const ct=()=>{if(tl==='es')return CT[S.lang]||CT.ko;if(tl==='en')return CT2[S.lang]||CT2.ko;
