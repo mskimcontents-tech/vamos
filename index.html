@@ -511,9 +511,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797913421"></script>
+<script src="config.js?v=1797913662"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797913421"></script>
+<script src="shim.js?v=1797913662"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -811,6 +811,659 @@ const UNITS_DE=mkCourse('de',['Begrüßung','Im Café','Vorstellen','Zahlen','Es
  {ko:['ä, ö, ü는 움라우트예요. ü는 입을 "우" 모양으로 하고 "이"라고 말해요.','색깔이 명사 앞에 오면 끝이 바뀌어요: blau → ein blaues Hemd.'],en:['ä, ö, ü are umlauts.','Colors before nouns take endings: ein blaues Hemd.']},
  {ko:['Wo ist ~?는 "~는 어디예요?"예요.','길 물을 때는 Entschuldigung으로 시작하면 공손해요.'],en:['Wo ist ~? = Where is ~?','Start with Entschuldigung.']}
 ]);
+/* ---------- word meanings for tapping words inside sentences: word -> [ko, en] ---------- */
+const GLOSS_RAW={
+es:`amable|친절한|kind
+amiga|친구(여자)|friend (f)
+ana|아나(이름)|Ana (name)
+aquí|여기|here
+ayuda|도움|help
+años|살, 해|years
+barata|싼|cheap
+blanca|하얀|white
+bonita|예쁜|pretty
+bonito|예쁜|pretty
+cafés|커피들|coffees
+cara|비싼|expensive
+caros|비싼|expensive
+casa|집|house
+cielo|하늘|sky
+clase|수업|class
+coche|자동차|car
+color|색|color
+corea|한국|Korea
+cuestan|값이 ~이다|they cost
+cuál|어느 것|which
+del|~의|of the
+descanso|휴식|rest
+divertido|재미있는|fun
+domingos|일요일마다|Sundays
+ella|그녀|she
+empieza|시작하다|starts
+en|~에, ~에서|in, at
+este|이|this
+estos|이것들|these
+estudiante|학생|student
+favorito|가장 좋아하는|favorite
+fin|끝|end
+gato|고양이|cat
+gire|도세요|turn
+grande|큰|big
+hasta|~까지|until
+hermanos|형제자매|siblings
+ir|가다|to go
+las|그(복수)|the
+llama|이름이 ~이다|is called
+llamas|이름이 ~이니|you are called
+madrid|마드리드|Madrid
+media|반|half
+muchas|많은|many
+muy|아주|very
+méxico|멕시코|Mexico
+negros|검은|black
+no|아니요, 안|no, not
+número|번호|number
+olvides|잊다|forget
+para|~을 위해|for
+paraguas|우산|umbrella
+perdón|실례합니다|excuse me
+pero|하지만|but
+poco|조금|a little
+puedo|~할 수 있다|I can
+roja|빨간|red
+sale|나가다, 출발하다|leaves
+se|(스스로)|(itself)
+semana|주|week
+seúl|서울|Seoul
+siga|계속 가세요|keep going
+simpática|다정한|nice
+son|~이다(복수)|are
+tal|어때|how
+tarde|오후, 늦게|afternoon, late
+teléfono|전화|phone
+tengo|가지고 있다|I have
+tiempo|날씨, 시간|weather, time
+tés|차들|teas
+unos|몇몇|some
+vaso|컵|glass
+vivo|살다|I live
+y|그리고|and`,
+en:`a|하나의|a
+afternoon|오후|afternoon
+again|다시|again
+americano|아메리카노|americano
+an|하나의|an
+and|그리고|and
+apples|사과들|apples
+asking|물어봐 줘서|asking
+at|~에|at
+bagel|베이글|bagel
+bananas|바나나들|bananas
+best|가장 좋은|best
+big|큰|big
+boston|보스턴|Boston
+but|하지만|but
+café|카페|café
+can|~할 수 있다|can
+car|자동차|car
+cat|고양이|cat
+cats|고양이들|cats
+class|수업|class
+coffees|커피들|coffees
+color|색|color
+cream|크림|cream
+day|날|day
+did|했다|did
+do|하다|do
+does|하다|does
+doing|하는 중|doing
+don't|안 해요|don't
+eggs|달걀들|eggs
+excuse|실례하다|excuse
+favorite|가장 좋아하는|favorite
+fine|괜찮은|fine
+for|~을 위해|for
+fun|재미있는|fun
+get|얻다, 가다|get
+go|가다|go
+going|가는 중|going
+great|아주 좋은|great
+half|반|half
+have|가지고 있다|have
+he|그|he
+help|돕다|help
+here|여기|here
+home|집|home
+hungry|배고픈|hungry
+i'd|나는 ~하고 싶다|I would
+i'm|나는 ~이다|I am
+iced|아이스|iced
+in|~안에|in
+it's|그것은 ~이다|it is
+kind|친절한, 종류|kind
+korea|한국|Korea
+large|큰|large
+late|늦은|late
+latte|라테|latte
+leave|떠나다|leave
+live|살다|live
+lives|살다|lives
+lot|많이|a lot
+lunch|점심|lunch
+me|나를|me
+mother's|엄마의|mother's
+new|새로운|new
+next|다음|next
+nights|밤들|nights
+number|번호|number
+o'clock|~시|o'clock
+old|나이 든, 오래된|old
+on|~위에, ~에|on
+or|또는|or
+past|지나서|past
+phone|전화|phone
+plus|더하기|plus
+raining|비가 오는|raining
+really|정말|really
+rest|쉬다|rest
+rosa|로사(이름)|Rosa (name)
+say|말하다|say
+seoul|서울|Seoul
+she|그녀|she
+sisters|자매들|sisters
+sky|하늘|sky
+sleep|자다|sleep
+snowing|눈이 오는|snowing
+snows|눈이 오다|snows
+so|그래서, 정말|so
+some|조금, 몇몇|some
+starts|시작하다|starts
+sun|해|sun
+sundays|일요일마다|Sundays
+take|가져가다, 타다|take
+thanks|고마워요|thanks
+that|저것|that
+these|이것들|these
+this|이것|this
+too|~도, 너무|too
+try|해 보다|try
+turn|돌다|turn
+umbrella|우산|umbrella
+very|아주|very
+want|원하다|want
+weather|날씨|weather
+weekend|주말|weekend
+well|잘|well
+what's|~은 뭐예요|what is
+with|~와 함께|with
+years|살, 해|years
+yoho|요호(이름)|Yoho (name)
+york|요크|York
+your|너의|your`,
+fr:`acheté|샀다|bought
+aimes|좋아하니|you like
+aller|가다|to go
+allez|가세요|go
+ans|살|years
+appétit|식욕|appetite
+as|가지고 있니|you have
+aujourd'hui|오늘|today
+automne|가을|autumn
+autre|다른|other
+aux|~에|to the
+avec|~와 함께|with
+beau|좋은, 멋진|nice
+beaucoup|많이|a lot
+bien|잘|well
+blanches|하얀|white
+bleue|파란|blue
+bon|좋은|good
+bonne|좋은|good
+c'est|그것은 ~이다|it is
+carte|카드|card
+ce|이|this
+chat|고양이|cat
+chaussures|신발|shoes
+chemise|셔츠|shirt
+ciel|하늘|sky
+comment|어떻게|how
+corée|한국|Korea
+coûte|값이 ~이다|costs
+cuisiner|요리하다|to cook
+dans|~안에|in
+de|~의, ~에서|of, from
+demain|내일|tomorrow
+demie|반|half
+des|몇몇|some
+deuxième|두 번째|second
+du|~의|of the
+délicieux|맛있는|delicious
+emporter|가져가다|to take away
+en|~에|in
+est|~이다|is
+est-il|~입니까|is it
+et|그리고|and
+euros|유로|euros
+excusez-moi|실례합니다|excuse me
+faim|배고픔|hunger
+fait|하다(날씨)|does, makes
+feuilles|잎들|leaves
+français|프랑스어|French
+frères|형제들|brothers
+gentille|다정한|kind
+heure|시|hour
+heures|시|o'clock
+hwiyoon|휘윤(이름)|Hwiyoon (name)
+ingénieur|엔지니어|engineer
+j'ai|나는 가지고 있다|I have
+j'apprends|나는 배운다|I learn
+jaunes|노란|yellow
+l'avez|그것을 가지고 있나요|have it
+m'appelle|내 이름은|my name is
+ma|나의|my
+madame|부인|madam
+mange|먹다|eat
+matin|아침|morning
+minutes|분|minutes
+mon|나의|my
+n'aime|안 좋아한다|don't like
+ne|안|not
+nuit|밤|night
+on|우리|we
+par|~로|by
+pas|안|not
+payer|내다, 계산하다|to pay
+peux|할 수 있다|can
+pied|발|foot
+pommes|사과들|apples
+pour|~을 위해|for
+prenez|타세요, 가세요|take
+prochaine|다음|next
+professeure|선생님(여자)|teacher (f)
+préférée|가장 좋아하는|favorite
+quel|어떤|what
+quelle|어떤|what
+ravie|기쁜|delighted
+rencontrer|만나다|to meet
+restaurant|식당|restaurant
+reste|머물다|stay
+rue|길|street
+s'il|만약 그것이|if it
+se|서로|each other
+semaine|주|week
+sont|~이다(복수)|are
+souvent|자주|often
+sœurs|자매들|sisters
+t'appelles|이름이 ~이니|your name is
+ta|너의|your
+toi|너|you
+tournez|도세요|turn
+travaille|일하다|works
+troisième|세 번째|third
+très|아주|very
+une|하나의|a
+va|가다|goes
+viens|오다|come
+vingt-cinq|스물다섯|twenty-five
+voici|여기 있어요|here is
+voit|보다|see
+voyage|여행하다|travel
+voyager|여행하다|to travel
+vraiment|정말|really
+week-end|주말|weekend
+âge|나이|age
+ça|그것|it
+étage|층|floor
+états-unis|미국|United States
+étudiante|학생(여자)|student (f)
+œufs|달걀들|eggs`,
+de:`ab|떨어져(방향)|off
+alt|나이 든|old
+am|~에|at the
+amerika|미국|America
+anderen|다른|other
+appetit|식욕|appetite
+arbeitet|일하다|works
+aus|~에서|from
+bei|~에, 곁에|at, with
+biegen|돌다|turn
+bis|~까지|until
+bist|~이다(너)|you are
+blaues|파란|blue
+blätter|잎들|leaves
+dank|고마움|thanks
+deine|너의|your
+deutsch|독일어|German
+dieses|이|this
+dir|너에게|you
+dritten|세 번째|third
+eier|달걀들|eggs
+ein|하나의|a
+eine|하나의|a
+einen|하나의|a
+einer|하나의|a
+es|그것|it
+esse|먹다|I eat
+euro|유로|euro
+frisch|신선한|fresh
+frühstück|아침밥|breakfast
+fuß|발|foot
+fünfundzwanzig|스물다섯|twenty-five
+ganz|아주|quite
+gehen|가다|go
+geht's|지내다|how's it going
+gekauft|샀다|bought
+geschwister|형제자매|siblings
+gut|좋은|good
+gute|좋은|good
+habe|가지고 있다|have
+haben|가지고 있다|have
+halb|반|half
+hast|가지고 있니|you have
+heißt|이름이 ~이다|are called
+hemd|셔츠|shirt
+herbst|가을|autumn
+heute|오늘|today
+himmel|하늘|sky
+hunger|배고픔|hunger
+hwiyoon|휘윤(이름)|Hwiyoon (name)
+im|~안에|in the
+in|~안에|in
+ingenieur|엔지니어|engineer
+ist|~이다|is
+kann|할 수 있다|can
+karte|카드|card
+katze|고양이|cat
+kein|~없는, 안|no
+keinen|~없는, 안|no
+kennenzulernen|알게 되다|to get to know
+koche|요리하다|cook
+komme|오다|come
+kommst|오니|you come
+korea|한국|Korea
+kostet|값이 ~이다|costs
+lecker|맛있는|tasty
+lehrerin|선생님(여자)|teacher (f)
+lerne|배우다|learn
+lieblingsfarbe|가장 좋아하는 색|favorite color
+magst|좋아하니|you like
+mein|나의|my
+meine|나의|my
+meiner|나의|my
+minuten|분|minutes
+mit|~와 함께|with
+mitnehmen|가져가다|take away
+nacht|밤|night
+nehmen|타세요, 가세요|take
+nett|다정한|nice
+nächste|다음|next
+oft|자주|often
+reise|여행하다|travel
+restaurant|식당|restaurant
+schuhe|신발|shoes
+schwestern|자매들|sisters
+sehen|보다|see
+sehr|아주|very
+sie|그녀, 당신|she, you
+sind|~이다(복수)|are
+spät|늦은|late
+stock|층|floor
+straße|길|street
+tag|날|day
+trinke|마시다|drink
+uhr|시|o'clock
+und|그리고|and
+uns|우리를|us
+vielen|많은|many
+was|무엇|what
+weiße|하얀|white
+wetter|날씨|weather
+wir|우리|we
+woche|주|week
+wochenende|주말|weekend
+woher|어디에서|where from
+zahlen|내다, 계산하다|pay
+zu|~로|to
+zum|~로|to the
+zweite|두 번째|second`,
+ja:`げんきですか|잘 지내요?|how are you?
+げんきです|잘 지내요|I'm fine
+ありがとうございます|감사합니다|thank you very much
+おやすみなさい|안녕히 주무세요|good night
+おそくなりました|늦었어요|I'm late
+また|또|again
+あした|내일|tomorrow
+はじめまして|처음 뵙겠습니다|nice to meet you
+どうぞ|부디|please
+おねがいします|부탁합니다|please
+きょうは|오늘은|today
+いい|좋은|good
+てんきですね|날씨네요|weather, isn't it
+らいしゅう|다음 주|next week
+あいましょう|만나요|let's meet
+いくらですか|얼마예요?|how much?
+これは|이것은|this
+なんですか|뭐예요?|what is it?
+おいしいです|맛있어요|delicious
+ホットコーヒーを|따뜻한 커피를|hot coffee
+ひとつ|하나|one
+ここで|여기서|here
+カードで|카드로|by card
+はらっても|내도|to pay
+いいですか|괜찮아요?|is it OK?
+ヒユンです|휘윤이에요|I'm Hwiyoon
+かんこくじんです|한국 사람이에요|I'm Korean
+がくせいです|학생이에요|I'm a student
+おなまえは|이름은?|your name?
+きました|왔어요|came
+にほんごを|일본어를|Japanese
+べんきょうしています|공부하고 있어요|studying
+しゅみは|취미는|hobby
+りょうりです|요리예요|cooking
+いま|지금|now
+なんじですか|몇 시예요?|what time?
+さんじです|3시예요|3 o'clock
+なんさいですか|몇 살이에요?|how old?
+にじゅうごさいです|스물다섯 살이에요|I'm 25
+みっつ|세 개|three
+でんわばんごうは|전화번호는?|phone number?
+ごご|오후|p.m.
+にじ|2시|2 o'clock
+はんです|반이에요|half past
+この|이|this
+ひゃくえんです|100엔이에요|100 yen
+へやは|방은|room
+さんがいです|3층이에요|3rd floor
+すきです|좋아해요|I like
+すきじゃないです|안 좋아해요|I don't like
+いただきます|잘 먹겠습니다|let's eat
+ごちそうさまでした|잘 먹었습니다|thanks for the meal
+おなかが|배가|stomach
+すきました|고파요|got hungry
+あさごはんに|아침밥으로|for breakfast
+ラーメンは|라멘은|ramen
+とても|아주|very
+からい|매운|spicy
+ものは|것은|things
+にがてです|잘 못해요|not good with
+よにんです|네 명이에요|four people
+あねが|언니가|my older sister
+ひとり|한 명|one person
+います|있어요|there is
+ははは|엄마는|my mother
+やさしいです|다정해요|kind
+あそびます|놀아요|hang out
+ごきょうだいは|형제는?|siblings?
+いますか|있어요?|is there?
+ちちは|아빠는|my father
+かいしゃいんで|회사원이고|office worker
+せんせいです|선생님이에요|teacher
+あねと|언니랑|with my sister
+いっしょに|같이|together
+りょこうを|여행을|a trip
+します|해요|do
+しゅうまつは|주말은|weekend
+すごします|보내요|spend
+あかい|빨간|red
+りんごです|사과예요|it's an apple
+そらは|하늘은|the sky
+あおいです|파래요|is blue
+なにいろが|무슨 색을|what color
+すきですか|좋아해요?|do you like?
+ねこは|고양이는|the cat
+くろいです|까매요|is black
+かわいいです|귀여워요|cute
+あおい|파란|blue
+シャツと|셔츠랑|shirt and
+しろい|하얀|white
+くつを|신발을|shoes
+かいました|샀어요|bought
+さくらの|벚꽃의|cherry blossom
+はなは|꽃은|flower
+ピンクです|분홍색이에요|pink
+かばんの|가방의|bag's
+ほかの|다른|other
+ありますか|있어요?|do you have?
+どこですか|어디예요?|where?
+いって|가|go
+まがって|돌아|turn
+ちかいですか|가까워요?|is it near?
+ここから|여기서부터|from here
+とおいです|멀어요|far
+どうやって|어떻게|how
+いきますか|가요?|go?
+ふたつめの|두 번째|second
+かどを|모퉁이를|corner
+あるいて|걸어서|on foot
+ごふんぐらいです|5분쯤이에요|about 5 min`,
+zh:`一个|한 개|one
+一直|쭉|straight
+一起去|같이 가다|go together
+上班族|회사원|office worker
+下|아래, 다음|under, next
+下午|오후|afternoon
+不太|별로 ~않다|not very
+不要|하지 마|don't
+两|둘|two
+个|개|(measure word)
+中文|중국어|Chinese
+买|사다|buy
+买单|계산하다|pay the bill
+了|(완료)|(done)
+五分钟|5분|five minutes
+五块钱|5위안|five yuan
+人|사람|person
+什么|무엇|what
+今天|오늘|today
+从|~에서|from
+他是|그는 ~이다|he is
+付钱|돈을 내다|pay
+代表|뜻하다|stand for
+休|(휘)|(Hwi)
+住在|~에 살다|live in
+你是|너는 ~이다|you are
+你有|너는 ~있다|you have
+你的|너의|your
+做饭|밥을 하다|cook
+允|(윤)|(Yoon)
+兄弟|형제|brothers
+几|몇|how many
+几点|몇 시|what time
+别的|다른|other
+到|~까지|to
+包|가방|bag
+十五岁|15살|15 years old
+半|반|half
+去|가다|go
+只|마리|(measure word)
+可以|~해도 된다|can
+号码|번호|number
+吃肉|고기를 먹다|eat meat
+吃饭|밥 먹다|eat
+吗|~요?|(question)
+吧|~하자|(let's)
+呢|~는요?|(and you?)
+周末|주말|weekend
+和|~와|and
+哪|어느|which
+喝|마시다|drink
+四口|네 식구|four people
+国人|나라 사람|person from
+在|~에, ~하는 중|at, -ing
+在一起|함께|together
+地铁|지하철|subway
+多少|얼마|how much
+大概|대략|about
+天气|날씨|weather
+天空|하늘|sky
+太|너무|too
+好运|행운|good luck
+姐妹|자매|sisters
+学|배우다|learn
+家人|가족|family
+岁|살|years old
+带走|가져가다|take away
+往右|오른쪽으로|to the right
+往左|왼쪽으로|to the left
+很|아주|very
+很好|아주 좋다|very good
+怎么|어떻게|how
+我不|나는 ~안|I don't
+我们|우리|we
+我在|나는 ~하는 중|I am
+我家|우리 집|my family
+我是|나는 ~이다|I am
+我有|나는 ~있다|I have
+我来|내가 오다|I come
+我的|나의|my
+我要|나는 원한다|I want
+手机|휴대폰|phone
+拐|돌다|turn
+旅行|여행|travel
+早饭|아침밥|breakfast
+明天|내일|tomorrow
+星期|주|week
+晚|늦은|late
+晚安|잘 자요|good night
+有|있다|have
+来|오다|come
+楼|층|floor
+温柔|다정한|gentle
+点|시|o'clock
+热|뜨거운|hot
+爱好|취미|hobby
+猫|고양이|cat
+现在|지금|now
+用|쓰다|use
+电话|전화|phone
+的|~의|(of)
+站|역|station
+站在|~에 서다|stand at
+第二个|두 번째|second
+糖|설탕|sugar
+给|주다|give
+美国|미국|America
+老师|선생님|teacher
+能吃|먹을 수 있다|can eat
+衬衫|셔츠|shirt
+见|보다, 만나다|see
+请|부탁해요|please
+请问|실례지만|excuse me
+走|걷다, 가다|walk, go
+走路|걷다|walk
+跟|~와|with
+路口|사거리|intersection
+辣|매운|spicy
+还是|아니면|or
+这|이|this
+这个|이것|this
+这儿|여기|here
+鞋|신발|shoes
+韩国|한국|Korea
+饭馆|식당|restaurant
+饿|배고픈|hungry
+高兴|기쁜|happy`};
+const GLOSS={};for(const k in GLOSS_RAW){GLOSS[k]={};for(const line of GLOSS_RAW[k].split('\n')){const [w,ko,en]=line.split('|');if(w)GLOSS[k][w.toLowerCase()]=[w,ko,en]}}
 
 const COURSES={
  en:{ko:'영어',en:'English',flag:'🇺🇸',units:UNITS_EN,tips:TIPS_EN,bcp:'en-US',hi:'Hello!',hello:"Hi! How are you? Let's learn English."},
@@ -856,14 +1509,19 @@ const EMO2PROP={'👋':'greet','☕':'cafe','🙋':'intro','🔢':'num','🍎':'
 const UNITART=(u,f)=>{const pk=EMO2PROP[u.emo];const s=FCHAR(f||FR(),'happy','unitArt');return pk?s.replace('</svg>','<g transform="translate(-25 -32) scale(1.25)">'+PROP_SVG[pk]+'</g></svg>').replace('viewBox="0 0 200 220"','viewBox="10 10 200 220"'):s};
 const RD=x=>{if(!CJK())return '';const it=Array.isArray(x)?x:(ALLW.find(w=>w[0]===x)||ALLS.find(s=>s[0]===x));return it&&it[3]?it[3]:''};
 function TX(text){const s=String(text);
-  if(COURSES[tl].cjk){let segs=[];try{segs=[...new Intl.Segmenter(tl,{granularity:'word'}).segment(s)]}catch(e){return esc(s)}
+  if(tl==='zh'){let segs=[];try{segs=[...new Intl.Segmenter(tl,{granularity:'word'}).segment(s)]}catch(e){return esc(s)}
     const w=segs.filter(x=>x.isWordLike);if(w.length<2)return esc(s);
     return segs.map(x=>x.isWordLike?`<span class="tok" role="button" tabindex="0" data-tok="${esc(x.segment)}">${esc(x.segment)}</span>`:esc(x.segment)).join('')}
-  const parts=s.split(/(\s+)/);if(parts.filter(x=>x.trim()).length<2)return esc(s);
-  return parts.map(x=>{if(!x.trim())return x;const m=x.match(/^([¿¡"“(]*)(.*?)([.,!?;:"”)…]*)$/);const core=m?m[2]:x;if(!core)return esc(x);
+  const parts=s.split(tl==='ja'?/(\s+|、)/:/(\s+)/);if(parts.filter(x=>x.trim()).length<2)return esc(s);
+  return parts.map(x=>{if(!x.trim()||x==='、')return x;const m=x.match(/^([¿¡"“(「]*)(.*?)([.,!?;:"”)…、。？！」]*)$/);const core=m?m[2]:x;if(!core)return esc(x);
     return `${esc(m?m[1]:'')}<span class="tok" role="button" tabindex="0" data-tok="${esc(core)}">${esc(core)}</span>${esc(m?m[3]:'')}`}).join('')}
-function glossOf(tok){const k=norm(tok);if(!k)return null;return ALLW.find(x=>norm(x[0])===k)||ALLW.find(x=>norm(x[0]).split(' ').includes(k))||ALLW.find(x=>{const a=norm(x[0]);return a.length>2&&(k.startsWith(a)||a.startsWith(k))&&Math.abs(a.length-k.length)<=2})||null}
-function showGloss(el,item){const tok=item?item[0]:el.dataset.tok,g=item||glossOf(tok);let b=$('gloss');if(!b){b=document.createElement('div');b.id='gloss';document.body.appendChild(b)}
+function glossOf(tok){const k=norm(tok);if(!k)return null;
+  const G=GLOSS[tl]||{};const g0=G[String(tok).toLowerCase()]||Object.values(G).find(x=>norm(x[0])===k);
+  const w0=ALLW.find(x=>norm(x[0])===k);if(w0)return w0;if(g0)return g0;
+  if(tl==='ja'){const st=String(tok).replace(/(から|まで|を|は|が|に|で|と|も|の|へ|ね|よ|か)$/,'');const w1=ALLW.find(x=>x[0]===st);if(w1)return w1}
+  return ALLW.find(x=>norm(x[0])===k)||ALLW.find(x=>norm(x[0]).split(' ').includes(k))||ALLW.find(x=>{const a=norm(x[0]);return a.length>2&&(k.startsWith(a)||a.startsWith(k))&&Math.abs(a.length-k.length)<=2})||null}
+function showGloss(el,item){const tok=item?item[0]:el.dataset.tok,g=item||glossOf(tok);
+  if(!g){document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const bb=$('gloss');if(bb)bb.style.display='none';say(tok);return}let b=$('gloss');if(!b){b=document.createElement('div');b.id='gloss';document.body.appendChild(b)}
   document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
   b.innerHTML=`<b>${esc(tok)}</b>${g&&g[3]&&CJK()?`<small>${esc(g[3])}</small>`:''}<span>${g?esc(mean(g)):'🔊'}</span>`;
   b.style.display='block';const r=el.getBoundingClientRect();const bw=b.offsetWidth,bh=b.offsetHeight;
@@ -874,7 +1532,7 @@ document.addEventListener('click',e=>{const t0=e.target.closest('.tok');if(t0){e
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tok')){e.preventDefault();showGloss(e.target)}});
 addEventListener('scroll',()=>{const b=$('gloss');if(b)b.style.display='none'},true);
 const rdH=x=>{const r=RD(x);return r?`<div class="rd">${esc(r)}</div>`:''};
-const toks=s=>{const t0=s.replace(/[¿?¡!,.。、？！，]/g,' ').trim();if(!COURSES[tl].cjk)return t0.split(/\s+/).filter(Boolean);
+const toks=s=>{const t0=s.replace(/[¿?¡!,.。、？！，]/g,' ').trim();if(!COURSES[tl].cjk||tl==='ja')return t0.split(/\s+/).filter(Boolean);
   try{const sg=new Intl.Segmenter(tl,{granularity:'word'});const out=[];for(const p of t0.split(/\s+/))for(const x of sg.segment(p))if(x.isWordLike!==false&&x.segment.trim())out.push(x.segment);if(out.length)return out}catch(e){}
   return t0.split(/\s+/).filter(Boolean)};
 const LNAMES={ko:['레슨 1','레슨 2','레슨 3','긴 문장'],en:['Lesson 1','Lesson 2','Lesson 3','Long sentences']};
