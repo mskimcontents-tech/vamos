@@ -577,9 +577,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798002662"></script>
+<script src="config.js?v=1798002796"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798002662"></script>
+<script src="shim.js?v=1798002796"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2189,7 +2189,7 @@ function makeLesson(ui,li){if(li===-2)return makeTest(ui);
     pick(ws,1).forEach(w=>rest.push(wordEx(w,pool,'li')));
     rest.push({k:'ma',p:pick(ws,4).map(w=>w[0])});
     ss.forEach(s=>rest.push({k:'bu',s,...tilesFor(s)}));
-    rest.push({k:'sp',w:pick(ws,1)[0]});
+    rest.push({k:'sp',w:pick(spOk(ws),1)[0]});
     rest.push({k:'sp',w:pick(ss,1)[0]});
   }else{
     ss.forEach(s=>{intro.push({k:'ns',w:s});intro.push(sentEx(s,spool))});
@@ -2335,21 +2335,39 @@ function micTap(){
   if(!dict)return;
   hookDict();
   if(micOn){stopMic();showHeard();micUI();return}
-  heardTxt='';partial='';
+  heardTxt='';partial='';window.yohoAlts=[];
   let p;
   try{p=dict.start({language:COURSES[tl].bcp})}catch(e){try{p=dict.start()}catch(e2){return}}
   micOn=true;showHeard();micUI();
   Promise.resolve(p).catch(()=>{micOn=false;showHeard();micUI()});
 }
+const kHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const spOk=ws=>{if(tl!=='ja')return ws;const f=ws.filter(w=>w[0].replace(/\s/g,'').length>=2);return f.length?f:ws};
+const EN_EQ={"i'm":'i am',"you're":'you are',"we're":'we are',"they're":'they are',"it's":'it is',"that's":'that is',"what's":'what is',"how's":'how is',"there's":'there is',"i've":'i have',"we've":'we have',"you've":'you have',"i'll":'i will',"we'll":'we will',"you'll":'you will',"i'd":'i would',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'cannot',"won't":'will not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"let's":'let us',"couldn't":'could not',"shouldn't":'should not',"okay":'ok'};
+const enN=s=>norm(String(s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\b[a-z]+'[a-z]+\b|\bokay\b/g,m=>EN_EQ[m]||m).replace(/\bcan not\b/g,'cannot'));
 function speakOk(h){
-  const a=norm(cur().w[0]),b=norm(h);
+  const alts=[h,...((window.yohoAlts||[]).filter(Boolean))];
+  return alts.some(x=>speakOne(x));
+}
+window.__spk=(l,w,x)=>{const o=tl;tl=l;try{return speakOne(x,w)}finally{tl=o}};
+function speakOne(h,w=cur().w){
+  if(tl==='ja'){
+    const a=kHira(norm(w[0])),b=kHira(norm(h));if(!b)return false;
+    if(b.includes(a)||a.includes(b)&&b.length>=a.length*.7)return true;
+    if(1-lev(a,b)/Math.max(a.length,b.length)>=.55)return true;
+    if(w[3]&&/[a-z]/i.test(h)){const r=String(w[3]).toLowerCase().replace(/[^a-z]/g,''),q=String(h).toLowerCase().replace(/[^a-z]/g,'');if(q&&1-lev(r,q)/Math.max(r.length,q.length)>=.6)return true}
+    if(/[\u4e00-\u9fff]/.test(b)){const kana=b.replace(/[\u4e00-\u9fff]/g,'');let i=0;for(const c of kana){i=a.indexOf(c,i);if(i<0)return false;i++}return b.length>=Math.max(1,a.length*.3)}
+    return false;
+  }
+  const a=tl==='en'?enN(w[0]):norm(w[0]),b=tl==='en'?enN(h):norm(h);
   if(!b)return false;
   if(b.includes(a))return true;
   if(CJK())return 1-lev(a,b)/Math.max(a.length,b.length)>=.6&&b.length>=a.length*.8;
   const tw=a.split(' ').filter(Boolean),hw=b.split(' ').filter(Boolean);
   const sim=(x,y)=>1-lev(x,y)/Math.max(x.length,y.length);
   let hit=0;for(const w of tw){if(hw.some(v=>sim(w,v)>=(w.length<=3?.66:.75)))hit++}
-  return hit===tw.length||(tw.length>=5&&hit>=tw.length-1&&hw.length>=tw.length-1);
+  const miss=tw.length>=9?2:tw.length>=4?1:0;
+  return hit===tw.length||(hit>=tw.length-miss&&hw.length>=tw.length-miss);
 }
 
 $('checkBtn').onclick=()=>{
