@@ -111,11 +111,11 @@
     let rec = null; const P = [], F = [], St = [];
     const emit = (a, x) => a.forEach(f => { try { f(x); } catch (e) {} });
     return {
-      start() {
+      start(o) {
         return new Promise((res, rej) => {
           try {
             rec = new SR();
-            rec.lang = (document.body && document.body.dataset.bcp) || 'en-US';
+            rec.lang = (o && o.language) || (document.body && document.body.dataset.bcp) || 'en-US';
             rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5; window.yohoAlts = [];
             rec.onresult = e => { let fin = '', inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) { fin += x[0].transcript; for (let k = 1; k < x.length; k++) window.yohoAlts.push(x[k].transcript); } else inter += x[0].transcript; } if (inter) emit(P, { text: inter }); if (fin) emit(F, { text: fin }); };
             rec.onerror = ev => { emit(St, { state: 'idle', reason: ev.error }); rej({ code: /not-allowed|service-not-allowed|audio-capture/.test(ev.error) ? 'not_granted' : ev.error }); };

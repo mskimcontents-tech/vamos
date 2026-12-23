@@ -581,9 +581,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798035312"></script>
+<script src="config.js?v=1798035530"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798035312"></script>
+<script src="shim.js?v=1798035530"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2398,6 +2398,14 @@ const kHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(
 const spOk=ws=>{if(tl!=='ja')return ws;const f=ws.filter(w=>w[0].replace(/\s/g,'').length>=2);return f.length?f:ws};
 const EN_EQ={"i'm":'i am',"you're":'you are',"we're":'we are',"they're":'they are',"it's":'it is',"that's":'that is',"what's":'what is',"how's":'how is',"there's":'there is',"i've":'i have',"we've":'we have',"you've":'you have',"i'll":'i will',"we'll":'we will',"you'll":'you will',"i'd":'i would',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'cannot',"won't":'will not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"let's":'let us',"couldn't":'could not',"shouldn't":'should not',"okay":'ok'};
 const enN=s=>norm(String(s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\b[a-z]+'[a-z]+\b|\bokay\b/g,m=>EN_EQ[m]||m).replace(/\bcan not\b/g,'cannot'));
+const NUMW={
+ en:n=>{const o='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),t='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');return n<20?o[n]:t[Math.floor(n/10)]+(n%10?'-'+o[n%10]:'')},
+ es:n=>{const o='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' '),t='   treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' ');return n<30?o[n]:t[Math.floor(n/10)]+(n%10?' y '+o[n%10]:'')},
+ fr:n=>{const o='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),t='  vingt trente quarante cinquante soixante'.split(' ');if(n<20)return o[n];if(n<70){const d=Math.floor(n/10),u=n%10;return t[d]+(u===1?' et un':u?'-'+o[u]:'')}if(n<80)return 'soixante'+(n===71?' et onze':'-'+o[n-60]);return 'quatre-vingt'+(n===80?'s':'-'+o[n-80])},
+ de:n=>{const o='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' '),t='  zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');if(n<20)return o[n];const u=n%10;return (u?(u===1?'ein':o[u])+'und':'')+t[Math.floor(n/10)]},
+ zh:n=>{const d='零一二三四五六七八九';if(n<10)return d[n];if(n<20)return '十'+(n%10?d[n%10]:'');return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')}
+};
+const deDigit=(s,l)=>{const f=NUMW[l];if(!f)return s;return String(s).replace(/(\d{1,2}):00\b/g,'$1').replace(/\b\d{1,2}\b|\d{1,2}/g,m=>{const n=+m;return n<100?' '+f(n)+' ':m})};
 const phon=(s,l)=>{s=String(s);
   if(l==='es')s=s.replace(/h/g,'').replace(/v/g,'b').replace(/ll/g,'y').replace(/z/g,'s').replace(/c([ei])/g,'s$1').replace(/qu/g,'k').replace(/c/g,'k').replace(/x/g,'ks');
   else if(l==='fr')s=s.split(' ').map(w=>w.replace(/(eaux|eau|aux|au)/g,'o').replace(/ou/g,'u').replace(/qu/g,'k').replace(/h/g,'').replace(/(ent|es|e|s|t|d|x|z|p)$/,'')||w).join(' ');
@@ -2406,6 +2414,7 @@ const phon=(s,l)=>{s=String(s);
   return s.replace(/(.)\1+/g,'$1')};
 const simS=(x,y)=>!x&&!y?1:1-lev(x,y)/Math.max(x.length,y.length,1);
 function spScore(heard,w){
+  heard=deDigit(heard,tl);
   const tgt=w[0],toks=String(tgt).split(/\s+/).filter(Boolean);
   if(!String(heard||'').trim())return {pct:0,marks:toks.map(()=>false)};
   if(tl==='ja'){const ok=speakOne(heard,w);const a=kHira(norm(tgt)),b=kHira(norm(heard));const s=ok?1:simS(a,b);return {pct:s,marks:toks.map(t=>ok||b.includes(kHira(norm(t))))}}
@@ -2413,7 +2422,7 @@ function spScore(heard,w){
     const s=Math.max(hit/a.length,simS(a.join(''),b.join('')));return {pct:s,marks:toks.map(t=>[...norm(t)].every(c=>b.includes(c)))}}
   const N=x=>phon(tl==='en'?enN(x):norm(x),tl);
   const hw=N(heard).split(' ').filter(Boolean),hj=hw.join('');
-  const thr=x=>x.length<=2?.5:x.length<=4?.6:.7;
+  const thr=x=>x.length<=2?.99:x.length<=4?.7:.72;
   const marks=toks.map(t=>{const parts=N(t).split(' ').filter(Boolean);if(!parts.length)return true;return parts.every(p=>hw.some(v=>simS(p,v)>=thr(p))||(p.length>=4&&hj.includes(p)))});
   const nWord=marks.filter((m,i)=>N(toks[i])).length||1,hit=marks.filter((m,i)=>m&&N(toks[i])).length;
   const whole=simS(N(tgt).replace(/ /g,''),hj);
@@ -2429,6 +2438,16 @@ function spMarkHTML(){
   const w=cur().w,s=bestScore(heardAll(),w),toks=String(w[0]).split(/\s+/).filter(Boolean);
   return `<div class="spMarks">${toks.map((x,i)=>`<span class="${s.marks[i]?'mOk':'mNo'}">${esc(x)}</span>`).join(' ')}</div><div class="spPct"><span style="width:${Math.round(s.pct*100)}%"></span></div>`;
 }
+window.__audit=()=>{const out=[];const o=tl,oU=UNITS,oT=TIPS;
+  const strip=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿¡?!.,;:"“”]/g,'').toLowerCase();
+  for(const l of Object.keys(COURSES)){const c=COURSES[l];const sets=LEVELS[l]?LEVELS[l].map(x=>[x.id,x.units()]):[['-',c.units]];
+    for(const [lv,us] of sets){tl=l;UNITS=us;TIPS=Object.assign({},c.tips,TIPS_X);
+      const items=us.flatMap(u=>[...u.w,...u.s,...u.ls]);let bad=[],fp=[],tipBad=[];
+      for(const u of us){for(const lg of ['ko','en']){const S0=S.lang;S.lang=lg;const ht=tipHTML(u.id);S.lang=S0;const d=document.createElement('div');d.innerHTML=ht;const tx=d.textContent;if(/&[a-z#0-9]+;|undefined|null/.test(tx)||(lg==='ko'&&!(TIPS[u.id]&&TIPS[u.id].ko&&TIPS[u.id].ko.length)))tipBad.push(u.id+':'+lg+(TIPS[u.id]?'':'(none)'))}}
+      items.forEach((w,i)=>{const cand=CJK()||l==='ja'?[w[0]]:[w[0],strip(w[0])];for(const x of cand){if(!spPass(spScore(x,w),w))bad.push(w[0]+' ← '+x)}
+        const other=items[(i+7)%items.length];if(other[0]!==w[0]&&norm(other[0])!==norm(w[0])&&spPass(spScore(other[0],w),w))fp.push(w[0]+' ≈ '+other[0])});
+      out.push({l,lv,n:items.length,bad:bad.slice(0,8),nBad:bad.length,fp:fp.slice(0,6),nFp:fp.length,tipBad:tipBad.slice(0,10)})}}
+  tl=o;UNITS=oU;TIPS=oT;return out};
 window.__sc=(l,w,x)=>{const o=tl;tl=l;try{const s=spScore(x,w);return [Math.round(s.pct*100),spPass(s,w)]}finally{tl=o}};
 window.__spk=(l,w,x)=>{const o=tl;tl=l;try{return speakOne(x,w)}finally{tl=o}};
 function speakOne(h,w=cur().w){
