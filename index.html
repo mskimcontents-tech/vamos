@@ -284,6 +284,10 @@ small.rd{display:block;font-size:12px}
 .lvBox{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}.lvT{font-weight:800;font-size:15px;margin-bottom:8px}
 .lvRow{display:flex;flex-wrap:wrap;gap:8px}.lvB{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:700 15px inherit;cursor:pointer;min-height:44px}
 .lvB.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.spMarks{font-size:22px;font-weight:800;line-height:1.5;margin-bottom:6px}.spMarks .mOk{color:#1f9d55}.spMarks .mNo{color:#e0475b;text-decoration:underline wavy rgba(224,71,91,.5)}
+.spPct{height:8px;background:var(--line);border-radius:9px;overflow:hidden;max-width:260px;margin:0 auto 8px}.spPct span{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#1f9d55);border-radius:9px;transition:width .25s}
+.spHeard{font-size:15px;color:var(--soft)}.spTry{font-size:15px;color:#e0475b;font-weight:700;margin:4px 0}
 </style>
 </head>
 <body data-p="hing">
@@ -577,9 +581,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798003238"></script>
+<script src="config.js?v=1798010992"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798003238"></script>
+<script src="shim.js?v=1798010992"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2368,7 +2372,9 @@ function matchTap(b){
 }
 let micOn=false,partial='',dictHooked=false;
 function heardAll(){return (heardTxt+' '+partial).trim()}
-function showHeard(){const el=$('heard');if(el)el.textContent=heardAll()?t().heard+heardAll():(micOn?t().listening:t().tapMic)}
+function showHeard(){const el=$('heard');if(!el)return;const e=L&&cur();const tryMsg=e&&e.spTry&&!heardAll()?`<div class="spTry">${esc(S.lang==='en'?'Almost! Listen again and try once more.':'아깝다! 한 번 더 듣고 다시 말해 보세요.')}</div>`:'';
+  if(heardAll()&&e&&e.k==='sp')el.innerHTML=spMarkHTML()+`<div class="spHeard">${esc(t().heard+heardAll())}</div>`;
+  else el.innerHTML=(e&&e.spLast?e.spLast:'')+tryMsg+`<div>${esc(micOn?t().listening:t().tapMic)}</div>`}
 function micUI(){const b=$('micBtn');if(b)b.classList.toggle('on',micOn);const cb=$('checkBtn');if(L&&phase==='answer'&&cur().k==='sp')cb.disabled=!heardAll()}
 function hookDict(){
   if(dictHooked||!dict)return;dictHooked=true;
@@ -2392,10 +2398,38 @@ const kHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(
 const spOk=ws=>{if(tl!=='ja')return ws;const f=ws.filter(w=>w[0].replace(/\s/g,'').length>=2);return f.length?f:ws};
 const EN_EQ={"i'm":'i am',"you're":'you are',"we're":'we are',"they're":'they are',"it's":'it is',"that's":'that is',"what's":'what is',"how's":'how is',"there's":'there is',"i've":'i have',"we've":'we have',"you've":'you have',"i'll":'i will',"we'll":'we will',"you'll":'you will',"i'd":'i would',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'cannot',"won't":'will not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"let's":'let us',"couldn't":'could not',"shouldn't":'should not',"okay":'ok'};
 const enN=s=>norm(String(s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\b[a-z]+'[a-z]+\b|\bokay\b/g,m=>EN_EQ[m]||m).replace(/\bcan not\b/g,'cannot'));
-function speakOk(h){
+const phon=(s,l)=>{s=String(s);
+  if(l==='es')s=s.replace(/h/g,'').replace(/v/g,'b').replace(/ll/g,'y').replace(/z/g,'s').replace(/c([ei])/g,'s$1').replace(/qu/g,'k').replace(/c/g,'k').replace(/x/g,'ks');
+  else if(l==='fr')s=s.split(' ').map(w=>w.replace(/(eaux|eau|aux|au)/g,'o').replace(/ou/g,'u').replace(/qu/g,'k').replace(/h/g,'').replace(/(ent|es|e|s|t|d|x|z|p)$/,'')||w).join(' ');
+  else if(l==='de')s=s.replace(/ph/g,'f').replace(/v/g,'f').replace(/ie/g,'i').replace(/([aeiou])h/g,'$1').replace(/dt\b/g,'t');
+  else if(l==='en')s=s.replace(/ph/g,'f').replace(/ck/g,'k').replace(/wh/g,'w');
+  return s.replace(/(.)\1+/g,'$1')};
+const simS=(x,y)=>!x&&!y?1:1-lev(x,y)/Math.max(x.length,y.length,1);
+function spScore(heard,w){
+  const tgt=w[0],toks=String(tgt).split(/\s+/).filter(Boolean);
+  if(!String(heard||'').trim())return {pct:0,marks:toks.map(()=>false)};
+  if(tl==='ja'){const ok=speakOne(heard,w);const a=kHira(norm(tgt)),b=kHira(norm(heard));const s=ok?1:simS(a,b);return {pct:s,marks:toks.map(t=>ok||b.includes(kHira(norm(t))))}}
+  if(CJK()){const a=[...norm(tgt)],b=[...norm(heard)];const pool=b.slice();let hit=0;for(const c of a){const i=pool.indexOf(c);if(i>=0){hit++;pool.splice(i,1)}}
+    const s=Math.max(hit/a.length,simS(a.join(''),b.join('')));return {pct:s,marks:toks.map(t=>[...norm(t)].every(c=>b.includes(c)))}}
+  const N=x=>phon(tl==='en'?enN(x):norm(x),tl);
+  const hw=N(heard).split(' ').filter(Boolean),hj=hw.join('');
+  const thr=x=>x.length<=2?.5:x.length<=4?.6:.7;
+  const marks=toks.map(t=>{const parts=N(t).split(' ').filter(Boolean);if(!parts.length)return true;return parts.every(p=>hw.some(v=>simS(p,v)>=thr(p))||(p.length>=4&&hj.includes(p)))});
+  const nWord=marks.filter((m,i)=>N(toks[i])).length||1,hit=marks.filter((m,i)=>m&&N(toks[i])).length;
+  const whole=simS(N(tgt).replace(/ /g,''),hj);
+  return {pct:Math.max(hit/nWord,whole),marks};
+}
+const spPass=(s,w)=>s.pct>=(String(w[0]).trim().split(/\s+/).length<=2?.6:.75);
+function bestScore(h,w){let best=spScore(h,w);for(const x of (window.yohoAlts||[]).filter(Boolean)){const s=spScore(x,w);if(s.pct>best.pct)best=s}return best}
+function speakOk(h){const w=cur().w;if(spPass(bestScore(h,w),w))return true;
   const alts=[h,...((window.yohoAlts||[]).filter(Boolean))];
   return alts.some(x=>speakOne(x));
 }
+function spMarkHTML(){
+  const w=cur().w,s=bestScore(heardAll(),w),toks=String(w[0]).split(/\s+/).filter(Boolean);
+  return `<div class="spMarks">${toks.map((x,i)=>`<span class="${s.marks[i]?'mOk':'mNo'}">${esc(x)}</span>`).join(' ')}</div><div class="spPct"><span style="width:${Math.round(s.pct*100)}%"></span></div>`;
+}
+window.__sc=(l,w,x)=>{const o=tl;tl=l;try{const s=spScore(x,w);return [Math.round(s.pct*100),spPass(s,w)]}finally{tl=o}};
 window.__spk=(l,w,x)=>{const o=tl;tl=l;try{return speakOne(x,w)}finally{tl=o}};
 function speakOne(h,w=cur().w){
   if(tl==='ja'){
@@ -2423,7 +2457,8 @@ $('checkBtn').onclick=()=>{
   const e=cur();let ok=false;
   if(e.k==='pm'||e.k==='pe'||e.k==='li'||e.k==='sm')ok=sel===e.w[0];
   else if(e.k==='bu')ok=norm(built.map(i=>e.tiles[i]).join(' '))===norm(e.ans.join(' '));
-  else if(e.k==='sp'){stopMic();ok=speakOk(heardTxt)}
+  else if(e.k==='sp'){stopMic();ok=speakOk(heardTxt);
+    if(!ok&&(e.spTry||0)<2){e.spTry=(e.spTry||0)+1;e.spLast=spMarkHTML();heardTxt='';partial='';window.yohoAlts=[];sfx.bad();showHeard();micUI();const sb=document.querySelector('#lb .spk');if(sb)sb.click();return}}
   grade(ok);
 };
 function grade(ok){
