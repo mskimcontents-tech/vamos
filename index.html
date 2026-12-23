@@ -581,9 +581,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798010992"></script>
+<script src="config.js?v=1798035312"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798010992"></script>
+<script src="shim.js?v=1798035312"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2206,8 +2206,8 @@ function wordEx(w,pool,kind){
 const INFO={tip:1,nw:1,ns:1};
 function exampleFor(w){const k=norm(w[0]);if(!k)return null;if(CJK()){const u=UNITS.find(u=>u.w.includes(w));return [...(u?u.s:[]),...ALLS].find(s=>norm(s[0]).includes(k))||null}const re=new RegExp('(^| )'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)');
   const u=UNITS.find(u=>u.w.includes(w));const c=[...(u?u.s:[]),...ALLS];return c.find(s=>re.test(norm(s[0])))||null}
-function tipFmt(x){let main=x,ex='';const m=x.match(/^(.*?)[:：]\s+(.+)$/);if(m&&m[1].length<70){main=m[1];ex=m[2]}
-  const hl=s=>{let e=esc(s);if(S.lang!=='ko')return e;const re=CJK()?/([\u3040-\u30ff\u3400-\u9fff〜][\u3040-\u30ff\u3400-\u9fff〜・ー]*)/g:/([A-Za-zÀ-ÿß¿¡'’○~][A-Za-zÀ-ÿß¿¡'’○~ ,.!?-]*[A-Za-zÀ-ÿß!?○])/g;return e.replace(re,'<b class="tw">$1</b>')};
+function tipFmt(x){x=String(x).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/"([^"]+)"/g,'“$1”');let main=x,ex='';const m=x.match(/^(.*?)[:：]\s+(.+)$/);if(m&&m[1].length<70){main=m[1];ex=m[2]}
+  const hl=s=>{if(S.lang!=='ko')return esc(s);const re=CJK()?/([\u3040-\u30ff\u3400-\u9fff〜][\u3040-\u30ff\u3400-\u9fff〜・ー]*)/g:/([A-Za-zÀ-ÿß¿¡'’○~][A-Za-zÀ-ÿß¿¡'’○~ ,.!?-]*[A-Za-zÀ-ÿß!?○])/g;let out='',last=0;s=String(s);for(const m of s.matchAll(re)){out+=esc(s.slice(last,m.index))+'<b class="tw">'+esc(m[1])+'</b>';last=m.index+m[0].length}return out+esc(s.slice(last))};
   return `<div class="tMain">${hl(main)}</div>${ex?`<div class="tEx">${hl(ex)}</div>`:''}`}
 function tipHTML(id){return `<ol class="tipList">${(TIPS[id]?.[S.lang]||[]).map((x,i)=>`<li><span class="tNum">${i+1}</span><div>${tipFmt(x)}</div></li>`).join('')}</ol>`}
 function sentEx(s,pool){return {k:'sm',w:s,o:optsFor(s,pool,1)}}
