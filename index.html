@@ -577,9 +577,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798002796"></script>
+<script src="config.js?v=1798002946"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798002796"></script>
+<script src="shim.js?v=1798002946"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1532,7 +1532,8 @@ zh:`一个|한 개|one
 const GLOSS={};for(const k in GLOSS_RAW){GLOSS[k]={};for(const line of GLOSS_RAW[k].split('\n')){const [w,ko,en]=line.split('|');if(w)GLOSS[k][w.toLowerCase()]=[w,ko,en]}}
 /* ---------- extra levels: English intermediate, Japanese kana for absolute beginners ---------- */
 function mkLevel(pre,metas,data,long,tips){
-  return data.map((d,i)=>{const m=metas[i];const u={id:pre+(i+1),emo:m[0],es:m[1],ko:m[2],en:m[3],c:m[4]||'#2d8fd6',w:d[0],s:d[1],ls:long[i]||[]};TIPS_X[u.id]=tips[i];return u});
+  const fx=a=>a.map(x=>x[2]===''?[x[0],x[1],x[0],...x.slice(3)]:x);
+  return data.map((d,i)=>{const m=metas[i];const u={id:pre+(i+1),emo:m[0],es:m[1],ko:m[2],en:m[3],c:m[4]||'#2d8fd6',w:fx(d[0]),s:fx(d[1]),ls:fx(long[i]||[])};TIPS_X[u.id]=tips[i];return u});
 }
 /* English — intermediate: [en, ko, en-explanation] */
 const UNITS_EN2=mkLevel('en2_',[
@@ -1616,8 +1617,49 @@ const UNITS_JA0=mkLevel('jk',[
  {ko:['가타카나는 히라가나와 소리는 같고 모양만 달라요. 주로 외래어에 써요.','ア(아) イ(이) ウ(우) エ(에) オ(오) — 히라가나보다 각진 모양이에요.'],en:['Katakana has the same sounds, different shapes — used for loanwords.','ア イ ウ エ オ are more angular than hiragana.']},
  {ko:['ー(긴 줄)는 앞 소리를 길게 늘이라는 뜻이에요: コーヒー(코-히-).','작은 ュ ャ ョ는 앞 글자와 합쳐서 한 소리로 읽어요: メニュー(메뉴-).'],en:['ー makes the sound long: コーヒー = ko-o-hi-i.','Small ュャョ blend with the letter before: メニュー = me-nyu-u.']}
 ]);
+/* English — advanced */
+const UNITS_EN3=mkLevel('en3_',[
+ ['💬','Idioms','관용 표현','Idioms'],['🧩','Phrasal verbs','구동사','Phrasal verbs'],['🤝','Negotiating','협상하기','Negotiating'],['🔮','What if','가정해서 말하기','Hypotheticals'],
+ ['🪶','Softening','부드럽게 말하기','Softening'],['📰','Debating','토론하기','Debating'],['📖','Storytelling','경험 이야기하기','Storytelling'],['🎯','Persuading','설득하기','Persuading']
+],[
+ [[['piece of cake','식은 죽 먹기','very easy'],['under the weather','몸이 좀 안 좋은','slightly sick'],['break the ice','어색함을 깨다','start a conversation'],['hit the sack','자러 가다','go to bed'],['on the fence','결정을 못 한','undecided'],['cost an arm and a leg','엄청 비싸다','very expensive'],['call it a day','오늘은 그만하다','stop working for today'],['the last straw','더는 못 참는 마지막 일','the final problem']],
+  [['That exam was a piece of cake.','그 시험은 식은 죽 먹기였어.',''],['I\'m feeling a bit under the weather today.','오늘 몸이 좀 안 좋아.',''],['I\'m still on the fence about the job offer.','그 일자리 제안은 아직 결정을 못 했어.',''],['That bag must have cost an arm and a leg.','그 가방 엄청 비쌌겠다.',''],['It\'s late, let\'s call it a day.','늦었다, 오늘은 여기까지 하자.',''],['Being late again was the last straw.','또 늦은 게 결정타였어.','']]],
+ [[['put off','미루다','postpone'],['come up with','생각해 내다','think of'],['run out of','다 떨어지다','have none left'],['figure out','알아내다','understand'],['look forward to','고대하다','be excited about'],['get along with','잘 지내다','have a good relationship'],['turn down','거절하다','refuse'],['bring up','(화제를) 꺼내다','mention']],
+  [['Stop putting off your homework.','숙제 그만 미뤄.',''],['She came up with a brilliant idea.','그녀가 기발한 아이디어를 냈어.',''],['We\'ve run out of milk again.','우유가 또 떨어졌어.',''],['I can\'t figure out how this works.','이게 어떻게 되는 건지 모르겠어.',''],['I\'m really looking forward to seeing you.','너 만나는 거 정말 기대돼.',''],['He turned down the promotion.','그는 승진을 거절했어.','']]],
+ [[['budget','예산','budget'],['offer','제안','offer'],['compromise','타협','compromise'],['flexible','유연한','flexible'],['terms','조건','terms'],['counteroffer','역제안','counteroffer'],['meet halfway','서로 양보하다','compromise'],['non-negotiable','양보할 수 없는','not open to change']],
+  [['That\'s a bit outside our budget.','그건 저희 예산을 좀 넘어요.',''],['Is there any flexibility on the price?','가격 조정이 가능할까요?',''],['Could we meet halfway on this?','이건 서로 조금씩 양보할 수 있을까요?',''],['The deadline is non-negotiable.','마감일은 조정할 수 없어요.',''],['Let me run it by my manager first.','먼저 매니저한테 확인해 볼게요.',''],['We\'d need that in writing.','그건 서면으로 받아야 해요.','']]],
+ [[['if I were you','내가 너라면','if I were you'],['would have','~했을 텐데','would have'],['wish','바라다(아쉬움)','wish'],['otherwise','그렇지 않으면','otherwise'],['as long as','~하기만 하면','on condition that'],['unless','~하지 않는 한','if not'],['in case','~할 경우에 대비해','as a precaution'],['regret','후회하다','regret']],
+  [['If I were you, I\'d take the job.','내가 너라면 그 일 할 거야.',''],['I wish I had studied harder.','공부를 더 열심히 했으면 좋았을 텐데.',''],['If I had known, I would have called you.','알았더라면 전화했을 텐데.',''],['Take an umbrella in case it rains.','비 올지 모르니 우산 챙겨.',''],['You can borrow it as long as you return it.','돌려주기만 하면 빌려 가도 돼.',''],['Unless you hurry, you\'ll miss the bus.','서두르지 않으면 버스 놓칠 거야.','']]],
+ [[['I was wondering','혹시 ~할까 해서요','polite request'],['would you mind','~해 주시겠어요','polite request'],['a bit','조금','slightly'],['it seems','~인 것 같아요','it appears'],['I\'m afraid','유감이지만','sadly'],['not exactly','꼭 그렇진 않은','not really'],['to be fair','공정하게 말하면','to be fair'],['if possible','가능하면','if possible']],
+  [['I was wondering if you could help me.','혹시 좀 도와주실 수 있을까 해서요.',''],['Would you mind closing the window?','창문 좀 닫아 주시겠어요?',''],['I\'m afraid I can\'t make it.','유감이지만 못 갈 것 같아요.',''],['It seems there\'s been a misunderstanding.','오해가 좀 있었던 것 같아요.',''],['It\'s not exactly what I expected.','제가 기대한 거랑은 좀 달라요.',''],['To be fair, he did apologize.','공정하게 말하면 그는 사과하긴 했어.','']]],
+ [[['argue','주장하다','argue'],['evidence','증거','evidence'],['on the other hand','반면에','however'],['whereas','~인 반면','while'],['overall','전반적으로','in general'],['point out','지적하다','mention'],['assume','가정하다','suppose'],['controversial','논란이 많은','debated']],
+  [['Some people argue that it\'s a waste of money.','어떤 사람들은 그게 돈 낭비라고 주장해요.',''],['On the other hand, it creates jobs.','반면에 일자리를 만들어요.',''],['There\'s no clear evidence for that.','그걸 뒷받침할 확실한 증거는 없어요.',''],['As you pointed out, costs are rising.','지적하신 대로 비용이 오르고 있어요.',''],['It\'s a pretty controversial topic.','꽤 논란이 많은 주제예요.',''],['Overall, I think it\'s worth it.','전반적으로 그럴 가치가 있다고 생각해요.','']]],
+ [[['all of a sudden','갑자기','suddenly'],['had already','이미 ~했었다','had already'],['it turned out','알고 보니','in the end'],['eventually','결국','finally'],['meanwhile','그동안','at the same time'],['used to','~하곤 했다','did regularly before'],['by the time','~할 무렵','when'],['ended up','결국 ~하게 됐다','finally did']],
+  [['All of a sudden, the lights went out.','갑자기 불이 나갔어.',''],['By the time we arrived, the movie had already started.','우리가 도착했을 땐 영화가 이미 시작했었어.',''],['It turned out she was right.','알고 보니 그녀 말이 맞았어.',''],['We ended up staying until midnight.','결국 자정까지 있게 됐어.',''],['I used to live near the beach.','예전엔 바닷가 근처에 살았어.',''],['Meanwhile, my sister was waiting outside.','그동안 언니는 밖에서 기다리고 있었어.','']]],
+ [[['convince','설득하다','persuade'],['benefit','이점','advantage'],['in the long run','장기적으로','over time'],['worth it','그럴 가치가 있는','worth it'],['trust me','내 말 믿어','believe me'],['the bottom line','결론은','the main point'],['give it a shot','한번 해 보다','try it'],['what\'s the harm','손해 볼 게 뭐 있어','why not']],
+  [['Trust me, you won\'t regret it.','내 말 믿어, 후회 안 할 거야.',''],['It\'ll save you money in the long run.','장기적으로 돈을 아끼게 될 거야.',''],['Why don\'t you give it a shot?','한번 해 보는 게 어때?',''],['The bottom line is we need more time.','결론은 시간이 더 필요하다는 거예요.',''],['I\'m trying to convince her to come.','그녀가 오도록 설득하는 중이야.',''],['It\'s definitely worth it.','확실히 그럴 가치가 있어.','']]]
+],[
+ [['I was so nervous at first, but she really helped break the ice.','처음엔 너무 긴장했는데 그녀 덕분에 어색함이 풀렸어.',''],['I\'ve been working since seven, so I think I\'ll hit the sack early.','7시부터 일해서 일찍 자러 갈 것 같아.',''],['Fixing the car cost an arm and a leg, and it still makes that noise.','차 고치는 데 엄청 들었는데 아직도 그 소리가 나.','']],
+ [['If we run out of time, we can always bring it up at the next meeting.','시간이 부족하면 다음 회의 때 다시 꺼내면 돼.',''],['I don\'t really get along with my roommate, so I\'m looking for a new place.','룸메이트랑 잘 안 맞아서 새 집을 알아보고 있어.',''],['It took me a while to figure out what she actually meant.','그녀가 진짜 무슨 뜻이었는지 알아내는 데 한참 걸렸어.','']],
+ [['We\'re happy to move forward if you can be a little more flexible on the terms.','조건을 조금만 유연하게 해 주시면 기꺼이 진행할게요.',''],['I understand your position, but this price doesn\'t really work for us.','입장은 이해하지만 이 가격은 저희한테 맞지 않아요.',''],['What if we split the difference and call it a deal?','차이를 반반 나누고 거래하는 건 어때요?','']],
+ [['If I hadn\'t missed the train, I would never have met her.','기차를 놓치지 않았더라면 그녀를 절대 못 만났을 거야.',''],['I wish I could tell you, but I promised not to say anything.','말해 주고 싶지만 아무 말도 안 하기로 약속했어.',''],['Save the file now, otherwise you might lose everything.','지금 파일 저장해, 안 그러면 다 날릴 수도 있어.','']],
+ [['I was wondering whether we could possibly push the meeting to Thursday.','혹시 회의를 목요일로 미룰 수 있을까 해서요.',''],['I\'m afraid there might be a small problem with your order.','유감이지만 주문에 작은 문제가 있는 것 같아요.',''],['It\'s not that I don\'t like it, it\'s just not really my style.','싫은 건 아닌데 그냥 제 스타일이 아니에요.','']],
+ [['While I see why people support it, I\'m not convinced it will work.','사람들이 왜 지지하는지는 알지만 효과가 있을지 확신이 안 서요.',''],['The evidence suggests that the problem is bigger than we assumed.','증거를 보면 문제가 생각보다 커요.',''],['Whereas cities are getting more expensive, small towns are shrinking.','도시는 점점 비싸지는 반면 작은 마을은 줄어들고 있어요.','']],
+ [['We had been driving for hours when we finally realized we were lost.','몇 시간째 운전하다가 마침내 길을 잃었다는 걸 깨달았어.',''],['I used to hate vegetables, but now I can\'t imagine a meal without them.','예전엔 채소를 싫어했는데 이제는 채소 없는 식사를 상상할 수 없어.',''],['It turned out the restaurant had closed years ago.','알고 보니 그 식당은 몇 년 전에 문을 닫았더라.','']],
+ [['I know it sounds expensive, but in the long run it\'ll pay for itself.','비싸게 들리는 거 알지만 장기적으로는 본전 뽑을 거야.',''],['If you give it a shot and hate it, at least you\'ll know.','한번 해 보고 싫으면 적어도 알게 되잖아.',''],['The bottom line is that we can\'t afford to wait any longer.','결론은 더 이상 기다릴 여유가 없다는 거예요.','']]
+],[
+ {ko:['관용 표현은 단어 뜻 그대로가 아니에요. piece of cake는 "케이크 한 조각"이 아니라 "아주 쉬운 일"이에요.','통째로 외우고, 문장 안에서 어떻게 쓰이는지 같이 익히세요.'],en:['Idioms don\'t mean their literal words.','Learn them as whole chunks.']},
+ {ko:['구동사는 동사+전치사가 합쳐져 새 뜻이 돼요: turn(돌다) + down → 거절하다.','목적어가 대명사면 가운데 들어가요: turn it down (O), turn down it (X).'],en:['Verb + particle = new meaning.','Pronouns go in the middle: turn it down.']},
+ {ko:['협상에선 직접 "No"보다 "That doesn\'t really work for us"처럼 말해요.','run it by someone은 "누구한테 확인받다"라는 뜻이에요.'],en:['Avoid a flat "no" — say "That doesn\'t work for us".','"Run it by" = check with someone.']},
+ {ko:['현재 사실과 반대: If I were you, I would... (was 대신 were)','과거 사실과 반대: If I had known, I would have... "알았더라면 ~했을 텐데"'],en:['Present unreal: If I were...','Past unreal: If I had known, I would have...']},
+ {ko:['I was wondering if...는 부탁을 아주 공손하게 만드는 표현이에요.','Would you mind ~ing?에 "괜찮아요"라고 답할 땐 "Not at all"이라고 해요.'],en:['"I was wondering if..." makes requests very polite.','Answer "Would you mind...?" with "Not at all."']},
+ {ko:['whereas, on the other hand로 두 가지를 대조해요.','argue는 "싸우다" 말고 "주장하다"라는 뜻으로도 많이 써요.'],en:['Use whereas / on the other hand to contrast.','"Argue" also means "claim".']},
+ {ko:['과거보다 더 과거는 had + p.p.(과거완료)를 써요: the movie had already started.','used to는 "예전엔 ~했는데 지금은 안 한다"는 뜻이에요.'],en:['Past perfect (had + p.p.) = earlier past.','"Used to" = a past habit that stopped.']},
+ {ko:['in the long run, the bottom line 같은 표현은 말에 무게를 실어 줘요.','Why don\'t you...?는 질문이 아니라 "~해 보는 게 어때?"라는 제안이에요.'],en:['Phrases like "the bottom line" add weight.','"Why don\'t you...?" is a suggestion.']}
+]);
+
 const LEVELS={
- en:[{id:'1',ko:'기초',en:'Beginner',units:()=>UNITS_EN},{id:'2',ko:'중급',en:'Intermediate',units:()=>UNITS_EN2}],
+ en:[{id:'1',ko:'기초',en:'Beginner',units:()=>UNITS_EN},{id:'2',ko:'중급',en:'Intermediate',units:()=>UNITS_EN2},{id:'3',ko:'고급',en:'Advanced',units:()=>UNITS_EN3}],
  ja:[{id:'0',ko:'완전 처음 (히라가나·가타카나)',en:'Absolute beginner (kana)',units:()=>UNITS_JA0},{id:'1',ko:'초급',en:'Beginner',units:()=>UNITS_JA}]
 };
 const DEF_LV={en:'1',ja:'0'};
