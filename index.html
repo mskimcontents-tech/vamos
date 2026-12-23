@@ -280,6 +280,10 @@ small.rd{display:block;font-size:12px}
 .fBox{color-scheme:light}.fBox input{background:#fff!important;color:#1f2340!important;-webkit-text-fill-color:#1f2340}
 @media (max-width:520px){.acct .em{display:none}#intro .acct{padding:0 12px;min-height:42px}.itop .ilang button{min-height:34px;padding:0 11px;font-size:13px}}
 .acct .em{display:none!important}#intro .acct{padding:0 14px}
+
+.lvBox{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}.lvT{font-weight:800;font-size:15px;margin-bottom:8px}
+.lvRow{display:flex;flex-wrap:wrap;gap:8px}.lvB{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:700 15px inherit;cursor:pointer;min-height:44px}
+.lvB.on{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
 <body data-p="hing">
@@ -573,9 +577,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1797916427"></script>
+<script src="config.js?v=1798002662"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1797916427"></script>
+<script src="shim.js?v=1798002662"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1526,6 +1530,97 @@ zh:`一个|한 개|one
 饿|배고픈|hungry
 高兴|기쁜|happy`};
 const GLOSS={};for(const k in GLOSS_RAW){GLOSS[k]={};for(const line of GLOSS_RAW[k].split('\n')){const [w,ko,en]=line.split('|');if(w)GLOSS[k][w.toLowerCase()]=[w,ko,en]}}
+/* ---------- extra levels: English intermediate, Japanese kana for absolute beginners ---------- */
+function mkLevel(pre,metas,data,long,tips){
+  return data.map((d,i)=>{const m=metas[i];const u={id:pre+(i+1),emo:m[0],es:m[1],ko:m[2],en:m[3],c:m[4]||'#2d8fd6',w:d[0],s:d[1],ls:long[i]||[]};TIPS_X[u.id]=tips[i];return u});
+}
+/* English — intermediate: [en, ko, en-explanation] */
+const UNITS_EN2=mkLevel('en2_',[
+ ['🙋','Small talk','스몰토크','Small talk'],['☕','At work','회사에서','At work'],['📅','Making plans','약속 잡기','Making plans'],['🎨','Opinions','의견 말하기','Opinions'],
+ ['✈️','Travel problems','여행 중 문제','Travel problems'],['🍎','Health','건강','Health'],['🛍️','Shopping & returns','쇼핑과 환불','Shopping & returns'],['🌦️','Feelings','감정 표현','Feelings']
+],[
+ [[['by the way','그런데, 그나저나','by the way'],['catch up','근황 이야기하다','catch up'],['lately','요즘','lately'],['busy','바쁜','busy'],['hang out','같이 놀다','hang out'],['weekend plans','주말 계획','weekend plans'],['actually','사실은','actually'],['anyway','어쨌든','anyway']],
+  [['How have you been lately?','요즘 어떻게 지냈어요?','How have you been lately?'],['It\'s been a while!','오랜만이에요!','It\'s been a while!'],['We should catch up soon.','조만간 만나서 이야기해요.','We should catch up soon.'],['Any plans for the weekend?','주말에 계획 있어요?','Any plans for the weekend?'],['I\'ve been pretty busy with work.','일 때문에 꽤 바빴어요.','I\'ve been pretty busy with work.'],['By the way, how\'s your sister?','그나저나 언니는 잘 지내요?','By the way, how\'s your sister?']]],
+ [[['meeting','회의','meeting'],['deadline','마감','deadline'],['schedule','일정','schedule'],['coworker','동료','coworker'],['report','보고서','report'],['follow up','후속 조치하다','follow up'],['on time','제시간에','on time'],['day off','쉬는 날','day off']],
+  [['Can we move the meeting to Friday?','회의를 금요일로 옮길 수 있을까요?','Can we move the meeting to Friday?'],['The deadline is next Monday.','마감은 다음 주 월요일이에요.','The deadline is next Monday.'],['I\'ll follow up by email.','이메일로 다시 연락드릴게요.','I\'ll follow up by email.'],['Sorry, I\'m running a little late.','죄송해요, 조금 늦을 것 같아요.','Sorry, I\'m running a little late.'],['Could you send me the report?','보고서 좀 보내 주실 수 있어요?','Could you send me the report?'],['I\'m taking a day off tomorrow.','내일 하루 쉬어요.','I\'m taking a day off tomorrow.']]],
+ [[['free','시간이 되는','free'],['available','가능한','available'],['instead','대신에','instead'],['cancel','취소하다','cancel'],['reschedule','일정을 바꾸다','reschedule'],['let me know','알려 줘','let me know'],['sounds good','좋아요','sounds good'],['works for me','저는 괜찮아요','works for me']],
+  [['Are you free this Saturday?','이번 토요일에 시간 돼요?','Are you free this Saturday?'],['How about Sunday instead?','대신 일요일은 어때요?','How about Sunday instead?'],['That works for me.','저는 그거 괜찮아요.','That works for me.'],['Let me know when you\'re available.','언제 시간 되는지 알려 줘요.','Let me know when you\'re available.'],['I have to cancel, something came up.','일이 생겨서 취소해야 해요.','I have to cancel, something came up.'],['Sounds good, see you then!','좋아요, 그때 봐요!','Sounds good, see you then!']]],
+ [[['I think','내 생각엔','I think'],['agree','동의하다','agree'],['disagree','반대하다','disagree'],['in my opinion','내 의견으로는','in my opinion'],['to be honest','솔직히','to be honest'],['depends','~에 따라 다르다','depends'],['prefer','더 좋아하다','prefer'],['makes sense','이해가 되다','makes sense']],
+  [['I totally agree with you.','완전 동의해요.','I totally agree with you.'],['To be honest, I didn\'t like it.','솔직히 저는 별로였어요.','To be honest, I didn\'t like it.'],['It depends on the weather.','날씨에 따라 달라요.','It depends on the weather.'],['I prefer tea to coffee.','저는 커피보다 차가 좋아요.','I prefer tea to coffee.'],['That makes sense.','그거 말이 되네요.','That makes sense.'],['In my opinion, it\'s too expensive.','제 생각엔 너무 비싸요.','In my opinion, it\'s too expensive.']]],
+ [[['delayed','지연된','delayed'],['lost','잃어버린','lost'],['luggage','짐','luggage'],['reservation','예약','reservation'],['refund','환불','refund'],['passport','여권','passport'],['missed','놓친','missed'],['help desk','안내 데스크','help desk']],
+  [['My flight was delayed.','제 비행기가 지연됐어요.','My flight was delayed.'],['I think I lost my luggage.','짐을 잃어버린 것 같아요.','I think I lost my luggage.'],['I have a reservation under Kim.','김으로 예약했어요.','I have a reservation under Kim.'],['I missed my connecting flight.','환승 비행기를 놓쳤어요.','I missed my connecting flight.'],['Where is the help desk?','안내 데스크가 어디예요?','Where is the help desk?'],['Can I get a refund?','환불받을 수 있어요?','Can I get a refund?']]],
+ [[['headache','두통','headache'],['fever','열','fever'],['sore throat','목 아픔','sore throat'],['medicine','약','medicine'],['appointment','예약(진료)','appointment'],['feel better','나아지다','feel better'],['allergic','알레르기가 있는','allergic'],['rest','쉬다','rest']],
+  [['I have a terrible headache.','머리가 너무 아파요.','I have a terrible headache.'],['I think I have a fever.','열이 있는 것 같아요.','I think I have a fever.'],['I\'d like to make an appointment.','진료 예약을 하고 싶어요.','I\'d like to make an appointment.'],['I\'m allergic to peanuts.','저는 땅콩 알레르기가 있어요.','I\'m allergic to peanuts.'],['Get some rest and feel better!','푹 쉬고 얼른 나아요!','Get some rest and feel better!'],['Take this medicine twice a day.','이 약을 하루에 두 번 드세요.','Take this medicine twice a day.']]],
+ [[['receipt','영수증','receipt'],['return','반품하다','return'],['exchange','교환하다','exchange'],['size','사이즈','size'],['on sale','할인 중인','on sale'],['try on','입어 보다','try on'],['fitting room','탈의실','fitting room'],['too tight','너무 꽉 끼는','too tight']],
+  [['Can I try this on?','이거 입어 봐도 돼요?','Can I try this on?'],['Where is the fitting room?','탈의실이 어디예요?','Where is the fitting room?'],['It\'s a little too tight.','조금 꽉 껴요.','It\'s a little too tight.'],['Do you have this in a larger size?','이거 더 큰 사이즈 있어요?','Do you have this in a larger size?'],['I\'d like to return this.','이거 반품하고 싶어요.','I\'d like to return this.'],['Here is my receipt.','여기 영수증이요.','Here is my receipt.']]],
+ [[['excited','신나는','excited'],['nervous','긴장되는','nervous'],['tired','피곤한','tired'],['proud','자랑스러운','proud'],['upset','속상한','upset'],['relieved','안심한','relieved'],['bored','지루한','bored'],['grateful','감사하는','grateful']],
+  [['I\'m so excited about the trip!','여행이 너무 기대돼요!','I\'m so excited about the trip!'],['I was really nervous before the test.','시험 전에 정말 긴장했어요.','I was really nervous before the test.'],['I\'m proud of you.','네가 자랑스러워.','I\'m proud of you.'],['What\'s wrong? You look upset.','무슨 일 있어요? 속상해 보여요.','What\'s wrong? You look upset.'],['I\'m relieved it\'s over.','끝나서 다행이에요.','I\'m relieved it\'s over.'],['I\'m really grateful for your help.','도와줘서 정말 고마워요.','I\'m really grateful for your help.']]]
+],[
+ [['I\'ve been meaning to call you, but things have been crazy at work.','전화하려고 했는데 회사 일이 정신없었어요.','I\'ve been meaning to call you, but things have been crazy at work.'],['We should grab coffee sometime next week.','다음 주에 언제 커피 한잔해요.','We should grab coffee sometime next week.'],['Anyway, it was really nice running into you.','어쨌든 우연히 만나서 정말 반가웠어요.','Anyway, it was really nice running into you.']],
+ [['Could we push the deadline back a couple of days?','마감을 이틀 정도 미룰 수 있을까요?','Could we push the deadline back a couple of days?'],['I\'ll send you the updated schedule after the meeting.','회의 끝나고 수정된 일정을 보내 드릴게요.','I\'ll send you the updated schedule after the meeting.'],['Let\'s go over the details on Monday.','월요일에 자세한 내용을 같이 봐요.','Let\'s go over the details on Monday.']],
+ [['I\'m sorry, I can\'t make it on Friday after all.','미안한데 결국 금요일엔 못 갈 것 같아요.','I\'m sorry, I can\'t make it on Friday after all.'],['Would it be okay if we rescheduled for next week?','다음 주로 일정을 바꿔도 괜찮을까요?','Would it be okay if we rescheduled for next week?'],['Just text me whenever you\'re free.','시간 될 때 아무 때나 문자해 줘요.','Just text me whenever you\'re free.']],
+ [['I see your point, but I\'m not sure I agree.','무슨 말인지 알지만 동의하는지는 잘 모르겠어요.','I see your point, but I\'m not sure I agree.'],['Honestly, I think the first one was better.','솔직히 첫 번째가 더 나았던 것 같아요.','Honestly, I think the first one was better.'],['It really depends on what you\'re looking for.','네가 뭘 찾는지에 따라 정말 달라요.','It really depends on what you\'re looking for.']],
+ [['My bag didn\'t come out at baggage claim.','수하물 찾는 곳에서 제 가방이 안 나왔어요.','My bag didn\'t come out at baggage claim.'],['Is there any way I could get on an earlier flight?','더 이른 비행기를 탈 방법이 있을까요?','Is there any way I could get on an earlier flight?'],['The room you gave us doesn\'t match our reservation.','주신 방이 저희 예약이랑 달라요.','The room you gave us doesn\'t match our reservation.']],
+ [['I\'ve had a sore throat for about three days.','3일 정도 목이 아팠어요.','I\'ve had a sore throat for about three days.'],['Do I need a prescription for this medicine?','이 약은 처방전이 필요해요?','Do I need a prescription for this medicine?'],['You should stay home until you feel better.','나을 때까지 집에 있는 게 좋아요.','You should stay home until you feel better.']],
+ [['I bought this last week, but it doesn\'t fit.','지난주에 샀는데 안 맞아요.','I bought this last week, but it doesn\'t fit.'],['Could I exchange it for a different color?','다른 색으로 교환할 수 있을까요?','Could I exchange it for a different color?'],['Is this jacket still on sale?','이 재킷 아직 할인 중이에요?','Is this jacket still on sale?']],
+ [['I was so nervous that I couldn\'t sleep last night.','너무 긴장돼서 어젯밤에 잠을 못 잤어요.','I was so nervous that I couldn\'t sleep last night.'],['It\'s been a long week, and I\'m exhausted.','긴 한 주였어서 완전 지쳤어요.','It\'s been a long week, and I\'m exhausted.'],['I really appreciate everything you\'ve done for me.','저한테 해 준 모든 것에 정말 감사해요.','I really appreciate everything you\'ve done for me.']]
+],[
+ {ko:['"How have you been?"은 오랜만에 만난 사람한테 쓰는 인사예요. "How are you?"보다 친근해요.','by the way는 화제를 바꿀 때, anyway는 이야기를 마무리하거나 원래 이야기로 돌아갈 때 써요.'],en:['"How have you been?" is for someone you haven\'t seen for a while.','Use "by the way" to change topic and "anyway" to wrap up.']},
+ {ko:['부탁할 때는 "Can you...?"보다 "Could you...?"가 더 공손해요.','follow up은 "다시 연락해서 확인하다"라는 뜻으로 회사에서 정말 많이 써요.'],en:['"Could you...?" is more polite than "Can you...?"','"Follow up" means to check back later — very common at work.']},
+ {ko:['"Sounds good", "Works for me"는 약속에 동의할 때 쓰는 짧고 자연스러운 표현이에요.','something came up은 "일이 생겼어요"라는 뜻이에요. 이유를 자세히 말하지 않아도 돼요.'],en:['"Sounds good" and "Works for me" are easy ways to agree.','"Something came up" = an unexpected thing happened.']},
+ {ko:['prefer A to B는 "B보다 A가 좋다"예요. 순서에 주의하세요.','반대할 때는 "I see your point, but..."으로 시작하면 부드러워요.'],en:['prefer A to B = like A more than B.','Soften disagreement with "I see your point, but..."']},
+ {ko:['under + 이름은 "~ 이름으로 (예약)"이라는 뜻이에요: a reservation under Kim.','missed는 "놓쳤다", lost는 "잃어버렸다"예요.'],en:['"A reservation under Kim" = booked with the name Kim.','missed = didn\'t catch; lost = can\'t find.']},
+ {ko:['아픈 곳은 "I have a + 증상"으로 말해요: I have a headache.','I\'ve had ~ for 3 days는 "3일째 ~이에요"라는 뜻이에요.'],en:['Use "I have a + symptom".','"I\'ve had it for 3 days" = it started 3 days ago and continues.']},
+ {ko:['try on은 옷을 "입어 보다"예요. 입어 볼 옷이 중간에 들어가요: try this on.','return은 돈을 돌려받는 반품, exchange는 다른 물건으로 바꾸는 교환이에요.'],en:['"Try it on" — the object goes in the middle.','return = get money back; exchange = swap for another item.']},
+ {ko:['-ed로 끝나면 내 기분(I\'m bored), -ing로 끝나면 그 대상의 성질(It\'s boring)이에요.','grateful은 thankful보다 조금 더 깊은 감사 표현이에요.'],en:['-ed = how you feel (bored); -ing = what causes it (boring).','"Grateful" is a deeper "thank you".']}
+]);
+
+/* Japanese — kana from zero: [kana, ko, en, romaji] */
+const UNITS_JA0=mkLevel('jk',[
+ ['👋','あいうえお','히라가나 1: 아 줄','Hiragana 1: a-row'],['🔢','かきくけこ','히라가나 2: 카·사 줄','Hiragana 2: k/s rows'],['☕','たちつてと','히라가나 3: 타·나 줄','Hiragana 3: t/n rows'],
+ ['🍎','はひふへほ','히라가나 4: 하·마 줄','Hiragana 4: h/m rows'],['🧭','やゆよ らりるれろ わをん','히라가나 5: 야·라·와 줄','Hiragana 5: y/r/w rows'],['🎨','がぎぐ ぱぴぷ','히라가나 6: 탁음','Hiragana 6: dakuten'],
+ ['🛍️','アイウエオ','가타카나 1','Katakana 1'],['✈️','コーヒー','가타카나 2: 외래어','Katakana 2: loanwords']
+],[
+ [[['あ','아 (a)','a','a'],['い','이 (i)','i','i'],['う','우 (u)','u','u'],['え','에 (e)','e','e'],['お','오 (o)','o','o'],['あい','사랑','love','ai'],['うえ','위','above','ue'],['いえ','집','house','ie']],
+  [['あい うえ','사랑, 위','love, above','ai ue'],['いえ あお','집, 파랑','house, blue','ie ao'],['あお いえ','파란 집','blue house','ao ie'],['いい いえ','좋은 집','good house','ii ie'],['おい あお','이봐, 파랑','hey, blue','oi ao'],['え あい','그림, 사랑','picture, love','e ai']]],
+ [[['か','카 (ka)','ka','ka'],['き','키 (ki)','ki','ki'],['く','쿠 (ku)','ku','ku'],['け','케 (ke)','ke','ke'],['こ','코 (ko)','ko','ko'],['さ','사 (sa)','sa','sa'],['し','시 (shi)','shi','shi'],['す','스 (su)','su','su']],
+  [['あか いえ','빨간 집','red house','aka ie'],['かお あい','얼굴, 사랑','face, love','kao ai'],['すし いい','초밥 좋아','sushi is good','sushi ii'],['きく かさ','국화, 우산','chrysanthemum, umbrella','kiku kasa'],['こえ すき','목소리 좋아','I like the voice','koe suki'],['あさ おいしい','아침, 맛있어','morning, tasty','asa oishii']]],
+ [[['た','타 (ta)','ta','ta'],['ち','치 (chi)','chi','chi'],['つ','츠 (tsu)','tsu','tsu'],['て','테 (te)','te','te'],['と','토 (to)','to','to'],['な','나 (na)','na','na'],['に','니 (ni)','ni','ni'],['ね','네 (ne)','ne','ne']],
+  [['ねこ いた','고양이가 있었어','there was a cat','neko ita'],['て あし','손, 다리','hand, leg','te ashi'],['なつ あつい','여름은 더워','summer is hot','natsu atsui'],['くち ちいさい','입이 작아','small mouth','kuchi chiisai'],['いぬ と ねこ','개와 고양이','dog and cat','inu to neko'],['なに すき','뭐 좋아해?','what do you like?','nani suki']]],
+ [[['は','하 (ha)','ha','ha'],['ひ','히 (hi)','hi','hi'],['ふ','후 (fu)','fu','fu'],['へ','헤 (he)','he','he'],['ほ','호 (ho)','ho','ho'],['ま','마 (ma)','ma','ma'],['み','미 (mi)','mi','mi'],['も','모 (mo)','mo','mo']],
+  [['はな きれい','꽃이 예뻐','the flower is pretty','hana kirei'],['ひと おおい','사람이 많아','many people','hito ooi'],['ふね うみ','배, 바다','ship, sea','fune umi'],['ほし みた','별을 봤어','I saw stars','hoshi mita'],['まめ もち','콩, 떡','beans, rice cake','mame mochi'],['みみ ほそい','귀가 가늘어','thin ears','mimi hosoi']]],
+ [[['や','야 (ya)','ya','ya'],['ゆ','유 (yu)','yu','yu'],['よ','요 (yo)','yo','yo'],['ら','라 (ra)','ra','ra'],['り','리 (ri)','ri','ri'],['る','루 (ru)','ru','ru'],['わ','와 (wa)','wa','wa'],['ん','응 (n)','n','n']],
+  [['やま たかい','산이 높아','the mountain is high','yama takai'],['ゆき しろい','눈은 하얘','snow is white','yuki shiroi'],['よる ねる','밤에 자','sleep at night','yoru neru'],['りんご あかい','사과는 빨개','apples are red','ringo akai'],['わたし ほん','나, 책','me, book','watashi hon'],['さくら きれい','벚꽃이 예뻐','cherry blossoms are pretty','sakura kirei']]],
+ [[['が','가 (ga)','ga','ga'],['ぎ','기 (gi)','gi','gi'],['ざ','자 (za)','za','za'],['じ','지 (ji)','ji','ji'],['だ','다 (da)','da','da'],['ば','바 (ba)','ba','ba'],['ぱ','파 (pa)','pa','pa'],['ぽ','포 (po)','po','po']],
+  [['がっこう いく','학교 가','go to school','gakkou iku'],['ごはん たべる','밥 먹어','eat a meal','gohan taberu'],['ぶた かわいい','돼지 귀여워','pigs are cute','buta kawaii'],['でんわ する','전화해','make a call','denwa suru'],['ぱん すき','빵 좋아해','I like bread','pan suki'],['じかん ない','시간 없어','no time','jikan nai']]],
+ [[['ア','아 (a)','a','a'],['イ','이 (i)','i','i'],['ウ','우 (u)','u','u'],['エ','에 (e)','e','e'],['オ','오 (o)','o','o'],['カ','카 (ka)','ka','ka'],['サ','사 (sa)','sa','sa'],['タ','타 (ta)','ta','ta']],
+  [['アイス たべる','아이스크림 먹어','eat ice cream','aisu taberu'],['カメラ ある','카메라 있어','there is a camera','kamera aru'],['タクシー のる','택시 타','take a taxi','takushii noru'],['サラダ すき','샐러드 좋아해','I like salad','sarada suki'],['ケーキ おいしい','케이크 맛있어','the cake is tasty','keeki oishii'],['テスト ある','시험 있어','there is a test','tesuto aru']]],
+ [[['コーヒー','커피','coffee','koohii'],['パン','빵','bread','pan'],['テレビ','텔레비전','TV','terebi'],['バス','버스','bus','basu'],['ホテル','호텔','hotel','hoteru'],['メニュー','메뉴','menu','menyuu'],['ゲーム','게임','game','geemu'],['スマホ','스마트폰','smartphone','sumaho']],
+  [['コーヒー ください','커피 주세요','coffee, please','koohii kudasai'],['メニュー ください','메뉴 주세요','the menu, please','menyuu kudasai'],['ホテル どこ','호텔 어디야?','where is the hotel?','hoteru doko'],['バス くる','버스 와','the bus is coming','basu kuru'],['ゲーム する','게임해','play a game','geemu suru'],['スマホ ない','스마트폰 없어','no smartphone','sumaho nai']]]
+],[
+ [['あい','사랑','love','ai'],['あおい いえ','파란 집','blue house','aoi ie'],['いい え','좋은 그림','nice picture','ii e']],
+ [['あかい かさ','빨간 우산','red umbrella','akai kasa'],['すし すき','초밥 좋아해','I like sushi','sushi suki'],['おいしい さけ','맛있는 연어','tasty salmon','oishii sake']],
+ [['ちいさい ねこ','작은 고양이','small cat','chiisai neko'],['あつい なつ','더운 여름','hot summer','atsui natsu'],['いぬ が すき','개를 좋아해','I like dogs','inu ga suki']],
+ [['きれい な はな','예쁜 꽃','pretty flower','kirei na hana'],['うみ の ふね','바다의 배','a ship on the sea','umi no fune'],['ほし が みえる','별이 보여','I can see stars','hoshi ga mieru']],
+ [['たかい やま','높은 산','high mountain','takai yama'],['しろい ゆき','하얀 눈','white snow','shiroi yuki'],['わたし の ほん','내 책','my book','watashi no hon']],
+ [['がっこう に いく','학교에 가','go to school','gakkou ni iku'],['ごはん を たべる','밥을 먹어','eat a meal','gohan o taberu'],['ぱん が すき','빵을 좋아해','I like bread','pan ga suki']],
+ [['アイス が すき','아이스크림 좋아해','I like ice cream','aisu ga suki'],['タクシー に のる','택시를 타','take a taxi','takushii ni noru'],['ケーキ を たべる','케이크를 먹어','eat cake','keeki o taberu']],
+ [['コーヒー を ください','커피 주세요','coffee, please','koohii o kudasai'],['ホテル は どこ','호텔은 어디야?','where is the hotel?','hoteru wa doko'],['バス で いく','버스로 가','go by bus','basu de iku']]
+],[
+ {ko:['일본어는 글자 하나가 소리 하나예요. 먼저 모음 5개 あ(아) い(이) う(우) え(에) お(오)부터 외워요.','글자 밑에 작게 나오는 알파벳(로마자)을 보면서 소리를 따라 읽어 보세요.'],en:['Each kana is one sound. Start with the five vowels あいうえお.','Use the small romaji under each letter to read along.']},
+ {ko:['か줄은 ㅋ 소리 + 모음이에요: か(카) き(키) く(쿠) け(케) こ(코).','し는 "시"로 읽고 "si"가 아니라 "shi"라고 써요.'],en:['The k-row is k + vowel: ka ki ku ke ko.','し is "shi", not "si".']},
+ {ko:['ち는 "치", つ는 "츠"로 읽어요. つ는 한국어에 없는 소리라 연습이 필요해요.','ね(네)와 れ(레), わ(와)는 모양이 비슷하니 주의하세요.'],en:['ち = chi, つ = tsu.','ね, れ and わ look alike — watch the right side.']},
+ {ko:['ふ는 "후"와 "푸" 중간 소리예요. 입술을 살짝만 오므려요.','は는 단어 안에서는 "하", 조사로 쓰일 때는 "와"로 읽어요.'],en:['ふ is between "hu" and "fu".','は is "ha" in words but "wa" as a particle.']},
+ {ko:['ら줄은 한국어 "ㄹ"과 비슷해요: ら(라) り(리) る(루) れ(레) ろ(로).','ん은 받침 "ㄴ/ㅇ/ㅁ"처럼 앞 글자에 붙어서 소리가 나요.'],en:['The r-row sounds like a soft l/r.','ん is like a final n sound.']},
+ {ko:['글자 오른쪽 위에 점 두 개(゛)가 붙으면 흐린 소리가 돼요: か→が(가), さ→ざ(자).','동그라미(゜)가 붙으면 ㅍ 소리예요: は→ぱ(파).'],en:['Two dots (゛) make it voiced: か→が.','A small circle (゜) makes a p sound: は→ぱ.']},
+ {ko:['가타카나는 히라가나와 소리는 같고 모양만 달라요. 주로 외래어에 써요.','ア(아) イ(이) ウ(우) エ(에) オ(오) — 히라가나보다 각진 모양이에요.'],en:['Katakana has the same sounds, different shapes — used for loanwords.','ア イ ウ エ オ are more angular than hiragana.']},
+ {ko:['ー(긴 줄)는 앞 소리를 길게 늘이라는 뜻이에요: コーヒー(코-히-).','작은 ュ ャ ョ는 앞 글자와 합쳐서 한 소리로 읽어요: メニュー(메뉴-).'],en:['ー makes the sound long: コーヒー = ko-o-hi-i.','Small ュャョ blend with the letter before: メニュー = me-nyu-u.']}
+]);
+const LEVELS={
+ en:[{id:'1',ko:'기초',en:'Beginner',units:()=>UNITS_EN},{id:'2',ko:'중급',en:'Intermediate',units:()=>UNITS_EN2}],
+ ja:[{id:'0',ko:'완전 처음 (히라가나·가타카나)',en:'Absolute beginner (kana)',units:()=>UNITS_JA0},{id:'1',ko:'초급',en:'Beginner',units:()=>UNITS_JA}]
+};
+const DEF_LV={en:'1',ja:'0'};
 
 const COURSES={
  en:{ko:'영어',en:'English',flag:'🇺🇸',units:UNITS_EN,tips:TIPS_EN,bcp:'en-US',hi:'Hello!',hello:"Hi! How are you? Let's learn English."},
@@ -1549,7 +1644,12 @@ function setCourse(id,l){
   document.body.dataset.p=who;document.body.dataset.tl=tl;document.body.dataset.bcp=c.bcp;
   const k=slotOf(f,tl);if(!ALL.p[k])ALL.p[k]=Object.assign(fresh(),{lang:iLang(),onboarded:!!(ALL.p[f.id]&&ALL.p[f.id].onboarded),goalMin:(ALL.p[f.id]&&ALL.p[f.id].goalMin)||15});
   S=ALL.p[k];
+  const lvs=LEVELS[tl],cur=lvs&&(lvs.find(x=>x.id===(S.lvl||DEF_LV[tl]))||lvs[0]);
+  if(cur){UNITS=cur.units();TIPS=Object.assign({},c.tips,TIPS_X)}
+  ALLW=UNITS.flatMap(u=>u.w);ALLS=UNITS.flatMap(u=>[...u.s,...u.ls]);
 }
+const curLv=()=>{const lvs=LEVELS[tl];return lvs?(lvs.find(x=>x.id===(S.lvl||DEF_LV[tl]))||lvs[0]):null};
+function setLevel(id){if(!LEVELS[tl])return;S.lvl=id;S.inprog=null;save();setCourse(fid,tl);renderHome();scrollTo(0,0)}
 const hueOf=f=>f&&f.hue?`filter:hue-rotate(${f.hue}deg) saturate(1.15);`:'';
 const FCHAR=(f,mood,cls='')=>{const s=CHAR(f.kind,mood,[],cls);return f.hue?s.replace('<svg ',`<svg style="${hueOf(f)}" `):s};
 
@@ -1970,7 +2070,7 @@ function nextLesson(){
 function renderHome(){
   document.documentElement.lang=S.lang;
   try{renderLoginTop()}catch(e){}
-  $('meAv').innerHTML=FCHAR(FR(),'happy');$('meName').textContent=FR().name;$('meLang').textContent=COURSES[tl][S.lang==='en'?'en':'ko'];$('tlBtn').textContent=COURSES[tl][S.lang==='en'?'en':'ko']+' ▾';$('tlBtn').setAttribute('aria-label',S.lang==='en'?'Change language':'언어 바꾸기');
+  $('meAv').innerHTML=FCHAR(FR(),'happy');$('meName').textContent=FR().name;$('meLang').textContent=COURSES[tl][S.lang==='en'?'en':'ko'];$('tlBtn').textContent=COURSES[tl][S.lang==='en'?'en':'ko']+(curLv()&&LEVELS[tl].length>1?' · '+(S.lang==='en'?curLv().en:curLv().ko).replace(/ \(.*\)/,''):'')+' ▾';$('tlBtn').setAttribute('aria-label',S.lang==='en'?'Change language':'언어 바꾸기');
   applyFont();
   $('langBtn').textContent=S.lang==='ko'?'EN':'한국어';
   $('sStreak').textContent=innerWidth<520?String(curStreak()):t().streakChip(curStreak());
@@ -2445,7 +2545,7 @@ const auth=()=>window.yohoAuth||null;
 function renderAcct(){const a=auth(),T=IT();const em=a&&a.email;
   const web=!!window.VAMOS_CONFIG,wait=web&&!a;
   $('acctBtn').innerHTML=a||wait?`<span aria-hidden="true">👤</span><span class="em">${esc(wait?'…':(em||T.login))}</span><span aria-hidden="true">▾</span>`:`<span aria-hidden="true">☰</span><span class="em">${esc(T.menu)}</span>`;
-  $('acMenu').innerHTML=`${a||wait?`<div class="acHead">${esc(wait?'…':(em||T.notIn))}</div>`:''}${!a&&!window.VAMOS_CONFIG?`<button data-ac="web">🌐 ${esc(iLang()==='en'?'Open the app (login, share with family)':'앱에서 열기 (로그인, 가족 공유)')}</button>`:''}${a&&em&&window.yohoFamily?`<button data-ac="fam">👨‍👩‍👧 ${esc(iLang()==='en'?'Share with family':'가족이랑 같이 쓰기')}</button>`:''}${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
+  $('acMenu').innerHTML=`${a||wait?`<div class="acHead">${esc(wait?'…':(em||T.notIn))}</div>`:''}${!a&&!window.VAMOS_CONFIG?`<button data-ac="web">🌐 ${esc(iLang()==='en'?'Open the app (login, groups)':'앱에서 열기 (로그인, 그룹)')}</button>`:''}${a&&em&&window.yohoFamily?`<button data-ac="fam">👥 ${esc(iLang()==='en'?'Share with a group':'그룹으로 같이 쓰기')}</button>`:''}${ALL.friends.length>1?`<button data-ac="del">🗑️ ${esc(T.del)}</button>`:''}${a?(em?`<button data-ac="out">🚪 ${esc(T.out)}</button>`:`<button data-ac="in">🔑 ${esc(T.login)}</button>`):''}`}
 window.addEventListener('yoho-auth',()=>{try{renderAcct()}catch(e){}
   try{const fc=new URLSearchParams(location.search).get('fam'),F=window.yohoFamily,a=auth();if(fc&&F&&a&&a.email){setTimeout(()=>{if(F.code===fc.toUpperCase())return;openFamily();const i=$('famIn');if(i)i.value=fc.toUpperCase()},2500)}}catch(e){}});
 function showIntro(){
@@ -2473,12 +2573,12 @@ let nf={kind:'yoho',hue:0,lang:'ja'};
 const HUES=[0,140,220,300];
 
 function openFamily(msg){const F=window.yohoFamily,en=iLang()==='en';if(!F)return;const code=F.code;
-  $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(en?'Share with family':'가족이랑 같이 쓰기')}</h3>
-   ${code?`<p class="famP">${esc(en?'Everyone who joins with this code sees the same characters and progress.':'이 코드로 들어온 사람은 모두 같은 캐릭터랑 기록을 봐요.')}</p><div class="famCode">${esc(code)}</div><button class="famBig" data-fam="share">📤 ${esc(en?'Send invite link':'초대 링크 보내기')}</button><p class="famP">${esc(en?'Your family opens the link, logs in with their own email, and taps Join.':'언니가 링크를 열고 자기 이메일로 로그인한 다음 들어가기만 누르면 돼요.')}</p><div class="fL">${esc(en?'Got a code from someone else?':'다른 사람한테 코드를 받았어요')}</div><div style="display:flex;gap:8px"><input id="famIn" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" style="flex:1;min-width:0;box-sizing:border-box;border:2px solid #dfe3f2;border-radius:14px;padding:10px;font:700 18px Fredoka,monospace;letter-spacing:.15em;text-transform:uppercase"><button class="fMake" data-fam="switch" style="flex:none;min-height:46px;border-radius:14px;padding:0 16px;font-weight:700">${esc(en?'Join':'들어가기')}</button></div><p class="famP" style="font-size:13px">${esc(en?'Joining another family switches you to their characters.':'다른 가족에 들어가면 그 가족 캐릭터로 바뀌어요.')}</p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(en?'Close':'닫기')}</button><button class="fMake" data-fam="leave" style="background:#d6336c">${esc(en?'Leave':'나가기')}</button></div>`
-   :`<p class="famP">${esc(en?'Make a family code, or type a code you got.':'가족 코드를 새로 만들거나, 받은 코드를 넣어 주세요.')}</p><button class="famBig" data-fam="new">${esc(en?'Make a new family code':'새 가족 코드 만들기')}</button><div class="fL">${esc(en?'Got a code?':'코드를 받았어요')}</div><input id="famIn" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" style="width:100%;box-sizing:border-box;border:2px solid #dfe3f2;border-radius:14px;padding:12px;font:700 20px Fredoka,monospace;letter-spacing:.2em;text-transform:uppercase"><p class="famP">${esc(en?'Your own characters come along into the family.':'들어가면 내가 공부하던 캐릭터도 가족에 같이 추가돼요.')}</p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(en?'Cancel':'취소')}</button><button class="fMake" data-fam="join">${esc(en?'Join':'들어가기')}</button></div>`}
+  $('fMod').innerHTML=`<div class="fBox" role="dialog" aria-modal="true"><h3>${esc(en?'Share with a group':'그룹으로 같이 쓰기')}</h3>
+   ${code?`<p class="famP">${esc(en?'Everyone who joins with this code sees the same characters and progress.':'이 코드로 들어온 사람은 모두 같은 캐릭터랑 기록을 봐요.')}</p><div class="famCode">${esc(code)}</div><button class="famBig" data-fam="share">📤 ${esc(en?'Send invite link':'초대 링크 보내기')}</button><p class="famP">${esc(en?'Your friend opens the link, logs in with their own email, and taps Join.':'친구가 링크를 열고 자기 이메일로 로그인한 다음 들어가기만 누르면 돼요.')}</p><div class="fL">${esc(en?'Got a code from someone else?':'다른 사람한테 코드를 받았어요')}</div><div style="display:flex;gap:8px"><input id="famIn" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" style="flex:1;min-width:0;box-sizing:border-box;border:2px solid #dfe3f2;border-radius:14px;padding:10px;font:700 18px Fredoka,monospace;letter-spacing:.15em;text-transform:uppercase"><button class="fMake" data-fam="switch" style="flex:none;min-height:46px;border-radius:14px;padding:0 16px;font-weight:700">${esc(en?'Join':'들어가기')}</button></div><p class="famP" style="font-size:13px">${esc(en?'Joining another group switches you to its characters.':'다른 그룹에 들어가면 그 그룹 캐릭터로 바뀌어요.')}</p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(en?'Close':'닫기')}</button><button class="fMake" data-fam="leave" style="background:#d6336c">${esc(en?'Leave':'나가기')}</button></div>`
+   :`<p class="famP">${esc(en?'Make a group, or type a code you got.':'그룹을 새로 만들거나, 받은 코드를 넣어 주세요.')}</p><button class="famBig" data-fam="new">${esc(en?'Make a new group':'새 그룹 만들기')}</button><div class="fL">${esc(en?'Got a code?':'코드를 받았어요')}</div><input id="famIn" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" style="width:100%;box-sizing:border-box;border:2px solid #dfe3f2;border-radius:14px;padding:12px;font:700 20px Fredoka,monospace;letter-spacing:.2em;text-transform:uppercase"><p class="famP">${esc(en?'Your own characters come along into the group.':'들어가면 내가 공부하던 캐릭터도 그룹에 같이 추가돼요.')}</p><div class="fBtns"><button class="fCancel" id="fCancel">${esc(en?'Cancel':'취소')}</button><button class="fMake" data-fam="join">${esc(en?'Join':'들어가기')}</button></div>`}
    <p class="fErr">${esc(msg||'')}</p></div>`;$('fMod').classList.remove('hide')}
 $('intro').addEventListener('click',async e=>{const b=e.target.closest('[data-fam]');if(!b)return;const F=window.yohoFamily,en=iLang()==='en',k=b.dataset.fam;b.disabled=true;
-  if(k==='share'){b.disabled=false;const url=`https://mskimcontents-tech.github.io/vamos/?fam=${F.code}`,text=en?`Let's study together on Vamos! Family code: ${F.code}`:`바모스에서 같이 공부해요! 가족 코드: ${F.code}`;
+  if(k==='share'){b.disabled=false;const url=`https://mskimcontents-tech.github.io/vamos/?fam=${F.code}`,text=en?`Let's study together on Vamos! Group code: ${F.code}`:`바모스에서 같이 공부해요! 그룹 코드: ${F.code}`;
     try{if(navigator.share){await navigator.share({title:'Vamos',text,url});return}}catch(x){if(x&&x.name==='AbortError')return}
     try{await navigator.clipboard.writeText(text+'\n'+url);openFamily(en?'Link copied. Paste it in a message.':'링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.')}catch(x){openFamily(url)}return}
   try{if(k==='new'){await F.create();openFamily()}else if(k==='join'){await F.join($('famIn').value)}else if(k==='leave'){await F.leave()}else if(k==='switch'){await F.switchTo($('famIn').value)}}
@@ -2535,8 +2635,9 @@ function openLangs(edit){lEdit=!!edit;const f=FR(),L1=S.lang==='en';
   $('tipH').textContent=L1?`${f.name}'s languages`:`${f.name}의 언어`;
   $('tipB').innerHTML=`<div class="lList">${LORDER.map(l=>{const c=COURSES[l],has=f.langs.includes(l),n=has?lessonsOf(ALL.p[slotOf(f,l)]):0;
     const st=has?(l===tl?(L1?'Studying now':'지금 공부 중'):(L1?`${n} ${n===1?'lesson':'lessons'} done`:`레슨 ${n}개 완료`)):(L1?'+ Add':'+ 추가하기');
-    return `<div class="lRowW"><button class="lRow ${l===tl?'on':''} ${has?'':'add'}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${esc(st)}</span></button>${lEdit&&has&&f.langs.length>1?`<button class="lDel" data-dell="${l}" aria-label="${L1?'remove':'빼기'}">${L1?'Remove':'빼기'}</button>`:''}</div>`}).join('')}</div>${f.langs.length>1?`<button class="lEditBtn" data-ledit="1">${lEdit?(L1?'Done':'완료'):(L1?'Edit languages':'언어 편집')}</button>`:''}`;
+    return `<div class="lRowW"><button class="lRow ${l===tl?'on':''} ${has?'':'add'}" data-swl="${l}"><span class="fl">${c.flag}</span><span class="nm">${esc(c[L1?'en':'ko'])}</span><span class="st">${esc(st)}</span></button>${lEdit&&has&&f.langs.length>1?`<button class="lDel" data-dell="${l}" aria-label="${L1?'remove':'빼기'}">${L1?'Remove':'빼기'}</button>`:''}</div>`}).join('')}</div>${LEVELS[tl]?`<div class="lvBox"><div class="lvT">${esc(COURSES[tl][L1?'en':'ko'])} · ${L1?'Level':'난이도'}</div><div class="lvRow">${LEVELS[tl].map(x=>`<button class="lvB ${curLv().id===x.id?'on':''}" data-lv="${x.id}">${esc(L1?x.en:x.ko)}</button>`).join('')}</div></div>`:''}${f.langs.length>1?`<button class="lEditBtn" data-ledit="1">${lEdit?(L1?'Done':'완료'):(L1?'Edit languages':'언어 편집')}</button>`:''}`;
   $('tipClose').textContent=L1?'Close':'닫기';$('tipM').classList.remove('hide')}
+$('tipB').addEventListener('click',e=>{const lb=e.target.closest('[data-lv]');if(lb){e.stopImmediatePropagation();setLevel(lb.dataset.lv);openLangs();return}});
 $('tipB').addEventListener('click',e=>{if(e.target.closest('[data-ledit]')){e.stopImmediatePropagation();openLangs(!lEdit)}});
 $('tipB').addEventListener('click',e=>{const d=e.target.closest('[data-dell]');if(!d)return;e.stopImmediatePropagation();const l=d.dataset.dell,f=FR(),L1=S.lang==='en',c=COURSES[l];
   $('tipB').innerHTML=`<p style="font-size:18px;font-weight:700;margin:0 0 6px">${esc(L1?`Remove ${c.en}?`:`${c.ko}를 뺄까요?`)}</p><p style="color:var(--soft);margin:0 0 14px">${esc(L1?'Your progress stays saved. Add it again anytime to continue.':'공부한 기록은 그대로 남아요. 다시 추가하면 이어서 할 수 있어요.')}</p><div style="display:flex;gap:10px"><button class="btn ghost" data-nol="1" style="flex:1">${L1?'Cancel':'취소'}</button><button class="btn" data-yesl="${l}" style="flex:1;background:#d6336c;box-shadow:0 4px 0 #a51f4d">${L1?'Remove':'빼기'}</button></div>`});
