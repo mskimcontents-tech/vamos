@@ -288,6 +288,7 @@ small.rd{display:block;font-size:12px}
 .spMarks{font-size:22px;font-weight:800;line-height:1.5;margin-bottom:6px}.spMarks .mOk{color:#1f9d55}.spMarks .mNo{color:#e0475b;text-decoration:underline wavy rgba(224,71,91,.5)}
 .spPct{height:8px;background:var(--line);border-radius:9px;overflow:hidden;max-width:260px;margin:0 auto 8px}.spPct span{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#1f9d55);border-radius:9px;transition:width .25s}
 .spHeard{font-size:15px;color:var(--soft)}.spTry{font-size:15px;color:#e0475b;font-weight:700;margin:4px 0}
+.prevSc{font-weight:800;font-size:18px;color:var(--blue2);margin:-4px 0 14px}
 </style>
 </head>
 <body data-p="hing">
@@ -581,9 +582,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798091678"></script>
+<script src="config.js?v=1798092123"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798091678"></script>
+<script src="shim.js?v=1798092123"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -1808,6 +1809,11 @@ function save(){
   try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}
   push();
 }
+function cleanInprog(s){try{const ip=s&&s.inprog;if(!ip)return s;const all=Object.values(LEVELS).flatMap(l=>l.flatMap(x=>x.units())).concat(Object.values(COURSES).flatMap(c=>c.units||[]));
+  const id=ip.uid||(UNITS[ip.ui]&&UNITS[ip.ui].id);if(!id)return s;
+  if(ip.li>=0&&(s.done||{})[id]>ip.li)s.inprog=null;
+  else if(ip.li===-2&&(s.testAt||{})[id]&&(s.testAt[id]>(ip.t0||0)))s.inprog=null;
+  else if(ip.li===-2&&(s.tests||{})[id]!=null&&!ip.t0)s.inprog=null;}catch(e){}return s}
 function mergeSlot(a,b){if(!a)return Object.assign(fresh(),JSON.parse(JSON.stringify(b)));
   const nb=(b.updated||0)>(a.updated||0),base=JSON.parse(JSON.stringify(nb?b:a)),o=nb?a:b,r=Object.assign(fresh(),base);
   r.done=Object.assign({},a.done||{});for(const k in b.done||{})r.done[k]=Math.max(r.done[k]||0,b.done[k]);
@@ -1815,6 +1821,9 @@ function mergeSlot(a,b){if(!a)return Object.assign(fresh(),JSON.parse(JSON.strin
   r.mist=Object.assign({},o.mist||{},base.mist||{});r.xp=Math.max(a.xp||0,b.xp||0);
   if(Array.isArray(a.stones)||Array.isArray(b.stones)){const seen=new Set(),all=[...(a.stones||[]),...(b.stones||[])].filter(s=>!seen.has(s.ts)&&seen.add(s.ts)).sort((x,y)=>x.ts-y.ts);r.stones=all}
   if(!r.inprog&&o.inprog)r.inprog=o.inprog;
+  r.tests=Object.assign({},o.tests||{},base.tests||{});r.testAt=Object.assign({},a.testAt||{},b.testAt||{});for(const k in o.testAt||{})if((o.testAt[k]||0)>((base.testAt||{})[k]||0)&&o.tests&&o.tests[k]!=null){r.tests[k]=o.tests[k];r.testAt[k]=o.testAt[k]}
+  r.lsc=Object.assign({},a.lsc||{});for(const k in b.lsc||{})if(!r.lsc[k]||(b.lsc[k].t||0)>(r.lsc[k].t||0))r.lsc[k]=b.lsc[k];
+  cleanInprog(r);
   r.onboarded=!!(a.onboarded||b.onboarded);if((o.lastDay||'')>(r.lastDay||'')){r.lastDay=o.lastDay;r.streak=o.streak}
   r.updated=Math.max(a.updated||0,b.updated||0);return r}
 const used=s=>!!s&&(Object.keys(s.done||{}).length>0||Object.keys(s.sec||{}).length>0||(s.stones||[]).length>0);
@@ -2134,6 +2143,7 @@ function renderHome(){
   $('goalBar').style.width=Math.min(100,tm/gm*100)+'%';
   $('goalTxt').textContent=tm>=gm?t().goalDone(tm):t().goal(tm,gm);
   renderStats();renderCal();
+  cleanInprog(S);
   {const ip=S.inprog,nx=ip?[ip.ui,ip.li]:nextLesson(),un=UNITS[nx[0]],ln=LNAMES[S.lang==='en'?'en':'ko'][nx[1]]||'';
    $('contBtn').innerHTML=`<b>${esc(S.lang==='en'?(ip?'Keep going':'Start lesson'):(ip?'이어서 하기':'오늘 공부 시작'))}</b><small>${un?esc((S.lang==='en'?un.en:un.ko)+' · '+ln):''}</small>`}
   const mc=Object.keys(S.mist).length;
@@ -2163,7 +2173,7 @@ function renderHome(){
       [0,1,2,3].map(li=>{
         const ok=unlocked(ui,li),dn=li<d,nx=ui===nu&&li===nl&&!dn;
         const ip=S.inprog&&S.inprog.ui===ui&&S.inprog.li===li&&!dn?S.inprog:null,pc=ip?Math.round((ip.pos||0)/Math.max(1,ip.q?ip.q.length:ip.total||1)*100):0;
-        const rg=ip||dn;return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${rg?'prog':''}">${rg?`<span class="ring" style="--p:${dn?100:pc}%">`:''}<button data-u="${ui}" data-l="${li}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?'100%':ip?pc+'%':li+1}</button>${rg?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
+        const rg=ip||dn,ls=((S.lsc||{})[u.id+'_'+li]||{}).s;return `<div class="node ${dn?'done':ok?'':'lock'} ${nx?'next':''} ${rg?'prog':''}">${rg?`<span class="ring" style="--p:${dn?(ls!=null?ls:100):pc}%">`:''}<button data-u="${ui}" data-l="${li}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${esc(u.es+' '+LNAMES[S.lang][li])}">${dn?(ls!=null?ls+(S.lang==='en'?'':'점'):'100%'):ip?pc+'%':li+1}</button>${rg?'</span>':''}${esc(LNAMES[S.lang][li])}${ip?`<small class="pgT">${esc(S.lang==='en'?'In progress':'하는 중')}</small>`:''}</div>`
       }).join('')}${(()=>{const ok=d>=NL,sc=(S.tests||{})[u.id],ipT=S.inprog&&S.inprog.ui===ui&&S.inprog.li===-2;
         return `<div class="node test ${ok?'':'lock'} ${sc!=null?'done':''}">${sc!=null?`<span class="ring" style="--p:${sc}%">`:''}<button data-u="${ui}" data-l="-2" ${ok?'':'disabled aria-disabled="true"'} aria-label="unit test">${sc!=null?sc+'':ipT?'…':'TEST'}</button>${sc!=null?'</span>':''}${esc(S.lang==='en'?(sc!=null?'Score':'Unit test'):(sc!=null?'점수':'단원 테스트'))}</div>`})()}</div></section></div>`
   }).join('');
@@ -2294,7 +2304,7 @@ $('quit').onclick=()=>{
 };
 function cur(){return L.q[L.pos]}
 let inprogT=0;
-function keepInprog(now){if(!L||L.ui<0||phase==='end'||L.pos>=L.q.length)return;S.inprog=JSON.parse(JSON.stringify(L));clearTimeout(inprogT);if(now)save();else inprogT=setTimeout(save,1500)}
+function keepInprog(now){if(!L||L.ui<0||phase==='end'||L.pos>=L.q.length)return;L.uid=UNITS[L.ui]&&UNITS[L.ui].id;if(!L.t0)L.t0=Date.now();S.inprog=JSON.parse(JSON.stringify(L));clearTimeout(inprogT);if(now)save();else inprogT=setTimeout(save,1500)}
 addEventListener('pagehide',()=>keepInprog(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)keepInprog(true)});
 function showEx(){if(L&&L.pos>0)keepInprog();
   if(L.pos>=L.q.length)return finish();
@@ -2516,15 +2526,15 @@ function finish(){
   const td=day();
   S.inprog=null;
   if(S.lastDay!==td){S.streak=S.lastDay===day(-1)?S.streak+1:1;S.lastDay=td}
-  let tsc=null;if(L.test){const id=UNITS[L.ui].id;tsc=Math.round(L.firstTry/Math.max(1,L.total)*100);S.tests=S.tests||{};S.testBest=S.testBest||{};S.testBest[id]=Math.max(S.testBest[id]||S.tests[id]||0,tsc);S.tests[id]=tsc}
-  else if(L.ui>=0){const id=UNITS[L.ui].id;S.done[id]=Math.max(S.done[id]||0,L.li+1)}
+  let tsc=null;if(L.test){const id=UNITS[L.ui].id;tsc=Math.round(L.firstTry/Math.max(1,L.total)*100);S.tests=S.tests||{};S.testBest=S.testBest||{};S.testBest[id]=Math.max(S.testBest[id]||S.tests[id]||0,tsc);S.tests[id]=tsc;S.testAt=S.testAt||{};S.testAt[id]=Date.now()}
+  else if(L.ui>=0){const id=UNITS[L.ui].id;S.done[id]=Math.max(S.done[id]||0,L.li+1);S.lsc=S.lsc||{};const k=id+'_'+L.li;L.prevSc=S.lsc[k]?S.lsc[k].s:null;L.sc=Math.round(L.firstTry/Math.max(1,L.total)*100);S.lsc[k]={s:L.sc,t:Date.now()}}
   ensureStones();S.stones.push({d:td,m:Math.min(60,Math.max(1,Math.round((Date.now()-(L.t0||Date.now()))/60000))),k:L.ui>=0?'les':'rev',u:L.ui>=0?UNITS[L.ui].id:'',l:L.li+1,ts:Date.now()});
   save();
   sfx.done();
   const acc=Math.round(L.firstTry/Math.max(1,L.tries)*100);
   $('pbar').style.width='100%';
   if(tsc!=null){const en=S.lang==='en',pass=tsc>=80;$('lb').innerHTML=`<div class="end"><div class="confetti">${sol(pass?'party':'happy',150)}</div><h2>${esc(en?(pass?'Unit test passed!':'Nice try!'):(pass?'단원 테스트 통과!':'잘했어요!'))}</h2><div class="testScore">${tsc}<small>${en?'points':'점'}</small></div><p class="testMsg">${esc(en?(pass?'You really know this unit.':'Review the words and try again for 80+.'):(pass?'이 단원은 완벽해요.':'단어장을 한 번 보고 다시 도전해 봐요. 80점 넘으면 통과예요.'))}</p></div>`}
-  else $('lb').innerHTML=`<div class="end"><div class="confetti">${sol('party',150)}</div><h2>${esc(t().done)}</h2><div class="endStats"><div><b>${acc}%</b>${esc(t().acc)}</div><div><b>${todayMin()}${esc(t().minU)}</b>${esc(S.lang==='en'?'Studied today':'오늘 공부')}</div><div><b>${curStreak()}${esc(t().dayU)}</b>${esc(t().stStreak)}</div></div></div>`;
+  else $('lb').innerHTML=`<div class="end"><div class="confetti">${sol('party',150)}</div><h2>${esc(t().done)}</h2>${L.prevSc!=null?`<div class="prevSc">${esc(S.lang==='en'?`Last time ${L.prevSc} → now ${L.sc}`:`지난번 ${L.prevSc}점 → 이번 ${L.sc}점`)}</div>`:''}<div class="endStats"><div><b>${acc}%</b>${esc(t().acc)}</div><div><b>${todayMin()}${esc(t().minU)}</b>${esc(S.lang==='en'?'Studied today':'오늘 공부')}</div><div><b>${curStreak()}${esc(t().dayU)}</b>${esc(t().stStreak)}</div></div></div>`;
   const foot=$('foot');foot.className='foot';$('fb').classList.add('hide');
   const cb=$('checkBtn');cb.disabled=false;cb.className='btn';cb.textContent=t().home;
   phase='end';cb.onclick=null;
