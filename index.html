@@ -581,9 +581,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798090832"></script>
+<script src="config.js?v=1798091678"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798090832"></script>
+<script src="shim.js?v=1798091678"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2380,12 +2380,12 @@ function micUI(){const b=$('micBtn');if(b)b.classList.toggle('on',micOn);const c
 function hookDict(){
   if(dictHooked||!dict)return;dictHooked=true;
   const safe=f=>(...a)=>{try{f(...a)}catch(err){console.error(err)}};
-  dict.onPartial(safe(({text})=>{if(!micOn)return;partial=text||'';showHeard();micUI();if(speakOk(heardAll()))autoPass();else armQuiet()}));
-  dict.onFinal(safe(({text})=>{if(!micOn)return;heardTxt=(heardTxt+' '+(text||'')).trim();partial='';showHeard();micUI();if(speakOk(heardTxt))autoPass();else armQuiet()}));
+  dict.onPartial(safe(({text})=>{if(!micOn)return;partial=text||'';showHeard();micUI();if(speakFull(heardAll()))autoPass();else armQuiet()}));
+  dict.onFinal(safe(({text})=>{if(!micOn)return;heardTxt=(heardTxt+' '+(text||'')).trim();partial='';showHeard();micUI();if(speakFull(heardTxt))autoPass();else armQuiet()}));
   dict.onState(safe(({state})=>{if((state==='idle'||state==='stopped'||state==='error')&&micOn){micOn=false;if(partial){heardTxt=heardAll();partial=''}showHeard();micUI();autoCheck()}}));
 }
 let quietT=0,maxT=0;
-function armQuiet(){clearTimeout(quietT);if(!micOn||!heardAll())return;quietT=setTimeout(()=>{if(micOn&&heardAll()){stopMic();showHeard();micUI();autoCheck()}},2200)}
+function armQuiet(){clearTimeout(quietT);if(!micOn||!heardAll())return;quietT=setTimeout(()=>{if(micOn&&heardAll()){stopMic();showHeard();micUI();autoCheck()}},3000)}
 function autoCheck(){try{if(!L||phase!=='answer'||cur().k!=='sp')return;if(!heardAll()){const el=$('heard');if(el)el.innerHTML=`<div class="spTry">${esc(S.lang==='en'?"I couldn't hear you. Tap the mic and try again.":'잘 안 들렸어요. 마이크를 다시 누르고 말해 보세요.')}</div>`;return}const cb=$('checkBtn');if(cb&&!cb.disabled)cb.click()}catch(e){console.error(e)}}
 function stopMic(){clearTimeout(quietT);clearTimeout(maxT);if(micOn&&dict){dict.stop().catch(()=>{})}micOn=false;if(partial){heardTxt=heardAll();partial=''}}
 function autoPass(){if(!L||phase!=='answer'||cur().k!=='sp')return;stopMic();micUI();grade(true)}
@@ -2436,6 +2436,7 @@ function spScore(heard,w){
 }
 const spPass=(s,w)=>s.pct>=(String(w[0]).trim().split(/\s+/).length<=2?.6:.75);
 function bestScore(h,w){let best=spScore(h,w);for(const x of (window.yohoAlts||[]).filter(Boolean)){const s=spScore(x,w);if(s.pct>best.pct)best=s}return best}
+function speakFull(h){try{const w=cur().w,s=bestScore(h,w);return s.marks.length>0&&s.marks.every(Boolean)}catch(e){return false}}
 function speakOk(h){try{return speakOk0(h)}catch(e){console.error(e);return false}}
 function speakOk0(h){const w=cur().w;if(spPass(bestScore(h,w),w))return true;
   const alts=[h,...((window.yohoAlts||[]).filter(Boolean))];
