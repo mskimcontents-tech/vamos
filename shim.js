@@ -116,10 +116,15 @@
           try {
             rec = new SR();
             rec.lang = (o && o.language) || (document.body && document.body.dataset.bcp) || 'en-US';
+            const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
             rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5; window.yohoAlts = [];
-            rec.onresult = e => { let fin = '', inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) { fin += x[0].transcript; for (let k = 1; k < x.length; k++) window.yohoAlts.push(x[k].transcript); } else inter += x[0].transcript; } if (inter) emit(P, { text: inter }); if (fin) emit(F, { text: fin }); };
-            rec.onerror = ev => { emit(St, { state: 'idle', reason: ev.error }); rej({ code: /not-allowed|service-not-allowed|audio-capture/.test(ev.error) ? 'not_granted' : ev.error }); };
-            rec.onend = () => emit(St, { state: 'idle', reason: 'stopped' });
+            let full = '', sent = false;
+            const low = x => x.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
+            const collapse = parts => { let acc = ''; for (const t0 of parts) { const t = String(t0 || '').trim(); if (!t) continue; const A = low(acc), T = low(t); if (!A) acc = t; else if (T.startsWith(A)) acc = t; else if (A.endsWith(T) || A.includes(T)) { } else acc = acc + ' ' + t; } const w = acc.split(/\s+/); if (w.length % 2 === 0 && w.length > 1) { const h = w.length / 2; if (low(w.slice(0, h).join(' ')) === low(w.slice(h).join(' '))) acc = w.slice(0, h).join(' '); } return acc; };
+            rec.onresult = e => { const parts = []; const alts = []; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; parts.push(x[0].transcript); if (x.isFinal) for (let k = 1; k < x.length; k++) alts.push(x[k].transcript); } full = collapse(parts); window.yohoAlts = alts.length ? [collapse(alts)] .concat(alts) : []; if (full) emit(P, { text: full }); };
+            const fin = () => { if (!sent) { sent = true; if (full) emit(F, { text: full }); } };
+            rec.onerror = ev => { fin(); emit(St, { state: 'idle', reason: ev.error }); rej({ code: /not-allowed|service-not-allowed|audio-capture/.test(ev.error) ? 'not_granted' : ev.error }); };
+            rec.onend = () => { fin(); emit(St, { state: 'idle', reason: 'stopped' }); };
             rec.onstart = () => { emit(St, { state: 'listening' }); res(); };
             rec.start();
           } catch (e) { rej(e); }
