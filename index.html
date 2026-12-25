@@ -289,6 +289,9 @@ small.rd{display:block;font-size:12px}
 .spPct{height:8px;background:var(--line);border-radius:9px;overflow:hidden;max-width:260px;margin:0 auto 8px}.spPct span{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#1f9d55);border-radius:9px;transition:width .25s}
 .spHeard{font-size:15px;color:var(--soft)}.spTry{font-size:15px;color:#e0475b;font-weight:700;margin:4px 0}
 .prevSc{font-weight:800;font-size:18px;color:var(--blue2);margin:-4px 0 14px}
+.micCtl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;min-height:0}
+.mcB{border:2px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:99px;padding:10px 18px;font:800 15px inherit;cursor:pointer;min-height:44px}
+.mcB.stop{border-color:#e0475b;color:#e0475b}
 </style>
 </head>
 <body data-p="hing">
@@ -582,9 +585,9 @@ small.rd{display:block;font-size:12px}
   <form id="cForm"><textarea id="cIn" rows="1" placeholder=""></textarea><button class="btn" id="cSend" type="submit">↑</button></form>
 </aside>
 
-<script src="config.js?v=1798178483"></script>
+<script src="config.js?v=1798178583"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="shim.js?v=1798178483"></script>
+<script src="shim.js?v=1798178583"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 {
@@ -2182,6 +2185,7 @@ function renderHome(){
   }).join('');
   requestAnimationFrame(()=>drawRiver(here,passed));
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b||!L||phase!=='answer')return;if(b.dataset.mc==='stop'){if(micOn)micTap()}else micRedo()});
 $('units').addEventListener('click',e=>{const us=e.target.closest('.uSay');if(us){say(us.dataset.say);return}const tb=e.target.closest('[data-tip]');if(tb){openTip(tb.dataset.tip);return}const vb=e.target.closest('[data-vocab]');if(vb){openVocab(vb.dataset.vocab);return}const b=e.target.closest('button[data-u]');if(b&&!b.disabled)startLesson(+b.dataset.u,+b.dataset.l)});
 $('contBtn').onclick=()=>{if(S.inprog){startLesson(S.inprog.ui,S.inprog.li);return}const [u,l]=nextLesson();startLesson(u,l)};
 $('revBtn').onclick=()=>startReview();
@@ -2345,7 +2349,7 @@ function showEx(){if(L&&L.pos>0)keepInprog();
     lb.innerHTML=`<div class="prompt">${esc(t().match)}</div><div class="opts" id="mg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${left.map((w,i)=>`<button class="opt" data-side="l" data-k="${esc(w[0])}">${esc(w[0])}${RD(w)?`<small class="rd">${esc(RD(w))}</small>`:''}</button><button class="opt" data-side="r" data-k="${esc(right[i][0])}">${esc(mean(right[i]))}</button>`).join('')}</div>`;
     foot.classList.add('hide');
   }else if(e.k==='sp'){
-    lb.innerHTML=`<div class="prompt">${esc(t().speak)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div style="color:var(--soft)">${esc(mean(e.w))}</div></div>`)}${dict?`<button class="mic" id="micBtn" aria-label="mic">${ICON_MIC}</button><div class="heard" id="heard">${esc(t().tapMic)}</div>`:`<p class="kbHint">${esc(t().kbHint)}</p><input id="kbIn" lang="${tl}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t().kbPh)}">`}<button class="skip" id="skipSp">${esc(t().noSpeak)}</button>`;
+    lb.innerHTML=`<div class="prompt">${esc(t().speak)}</div>${scene(`<button class="spk" data-say="${esc(e.w[0])}" aria-label="play">${ICON_SPK}</button><div><span class="big">${TX(e.w[0])}</span>${rdH(e.w)}<div style="color:var(--soft)">${esc(mean(e.w))}</div></div>`)}${dict?`<button class="mic" id="micBtn" aria-label="mic">${ICON_MIC}</button><div class="heard" id="heard">${esc(t().tapMic)}</div><div class="micCtl" id="micCtl"></div>`:`<p class="kbHint">${esc(t().kbHint)}</p><input id="kbIn" lang="${tl}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t().kbPh)}">`}<button class="skip" id="skipSp">${esc(t().noSpeak)}</button>`;
     const kb=$('kbIn');if(kb)kb.addEventListener('input',()=>{heardTxt=kb.value.trim();$('checkBtn').disabled=!heardTxt});
   }
   lb.scrollTop=0;
@@ -2389,12 +2393,12 @@ function showHeard(){try{showHeard0()}catch(e){console.error(e);const el=$('hear
 function showHeard0(){const el=$('heard');if(!el)return;const e=L&&cur();const tryMsg=e&&e.spTry&&!heardAll()?`<div class="spTry">${esc(S.lang==='en'?'Almost! Listen again and try once more.':'아깝다! 한 번 더 듣고 다시 말해 보세요.')}</div>`:'';
   if(heardAll()&&e&&e.k==='sp')el.innerHTML=spMarkHTML()+`<div class="spHeard">${esc(t().heard+heardAll())}</div>`;
   else el.innerHTML=(e&&e.spLast?e.spLast:'')+tryMsg+`<div>${esc(micOn?t().listening:t().tapMic)}</div>`}
-function micUI(){const b=$('micBtn');if(b)b.classList.toggle('on',micOn);const cb=$('checkBtn');if(L&&phase==='answer'&&cur().k==='sp')cb.disabled=!heardAll()}
+function micUI(){const b=$('micBtn');if(b)b.classList.toggle('on',micOn);const mc=$('micCtl');if(mc){const en=S.lang==='en';const want=micOn?'on':heardAll()?'heard':'';if(mc.dataset.st!==want){mc.dataset.st=want;mc.innerHTML=micOn?`<button class="mcB stop" data-mc="stop">■ ${en?'Stop & check':'멈추고 채점'}</button><button class="mcB" data-mc="redo">↺ ${en?'Start over':'처음부터 다시'}</button>`:heardAll()?`<button class="mcB" data-mc="redo">↺ ${en?'Say it again':'다시 말하기'}</button>`:''}}const cb=$('checkBtn');if(L&&phase==='answer'&&cur().k==='sp')cb.disabled=!heardAll()}
 function hookDict(){
   if(dictHooked||!dict)return;dictHooked=true;
   const safe=f=>(...a)=>{try{f(...a)}catch(err){console.error(err)}};
-  dict.onPartial(safe(({text})=>{if(!micOn)return;partial=text||'';showHeard();micUI();if(speakFull(heardAll()))autoPass();else armQuiet()}));
-  dict.onFinal(safe(({text})=>{if(!micOn)return;heardTxt=(heardTxt+' '+(text||'')).trim();partial='';showHeard();micUI();if(speakFull(heardTxt))autoPass();else armQuiet()}));
+  dict.onPartial(safe(({text})=>{if(!micOn||Date.now()<ignoreUntil)return;partial=text||'';showHeard();micUI();if(speakFull(heardAll()))autoPass();else armQuiet()}));
+  dict.onFinal(safe(({text})=>{if(!micOn||Date.now()<ignoreUntil)return;heardTxt=(heardTxt+' '+(text||'')).trim();partial='';showHeard();micUI();if(speakFull(heardTxt))autoPass();else armQuiet()}));
   dict.onState(safe(({state})=>{if((state==='idle'||state==='stopped'||state==='error')&&micOn){micOn=false;if(partial){heardTxt=heardAll();partial=''}showHeard();micUI();autoCheck()}}));
 }
 let quietT=0,maxT=0;
@@ -2402,6 +2406,8 @@ function armQuiet(){clearTimeout(quietT);if(!micOn||!heardAll())return;quietT=se
 function autoCheck(){try{if(!L||phase!=='answer'||cur().k!=='sp')return;if(!heardAll()){const el=$('heard');if(el)el.innerHTML=`<div class="spTry">${esc(S.lang==='en'?"I couldn't hear you. Tap the mic and try again.":'잘 안 들렸어요. 마이크를 다시 누르고 말해 보세요.')}</div>`;return}const cb=$('checkBtn');if(cb&&!cb.disabled)cb.click()}catch(e){console.error(e)}}
 function stopMic(){clearTimeout(quietT);clearTimeout(maxT);if(micOn&&dict){dict.stop().catch(()=>{})}micOn=false;if(partial){heardTxt=heardAll();partial=''}}
 function autoPass(){if(!L||phase!=='answer'||cur().k!=='sp')return;stopMic();micUI();grade(true)}
+let ignoreUntil=0;
+function micRedo(){const e=cur();if(e)e.spLast='';if(micOn)stopMic();heardTxt='';partial='';window.yohoAlts=[];showHeard();micUI();setTimeout(()=>{if(!micOn)micTap()},450)}
 function micTap(){
   if(!dict)return;
   hookDict();
@@ -2409,7 +2415,7 @@ function micTap(){
   heardTxt='';partial='';window.yohoAlts=[];
   let p;
   try{p=dict.start({language:COURSES[tl].bcp})}catch(e){try{p=dict.start()}catch(e2){return}}
-  micOn=true;showHeard();micUI();
+  micOn=true;ignoreUntil=Date.now()+350;showHeard();micUI();
   clearTimeout(maxT);maxT=setTimeout(()=>{if(micOn){stopMic();showHeard();micUI();autoCheck()}},15000);
   Promise.resolve(p).catch(()=>{micOn=false;showHeard();micUI()});
 }
